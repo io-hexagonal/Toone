@@ -63,7 +63,7 @@ export default async function PricingPage({ params }: Props) {
           paidEntry={features.paid_entry}
           freeCreations={TOONE_PRO_FREE_ROUTINE_CREATIONS}
           refundDays={TOONE_PRO_WITHDRAWAL_DAYS}
-          showBlackFridayNotice={false}
+          showSeasonalNotice={false}
           afterStripe={<NewcomerIdeasCards />}
         />
       </main>

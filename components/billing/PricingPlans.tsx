@@ -1,5 +1,6 @@
 "use client";
 
+import { seasonalThemeForPromotion } from "@/lib/seasonal/themes";
 import { activeCheckoutPromotion, checkoutPromotionEnds, discountedLifetimePrice, rememberCheckoutPromotion } from "@/lib/billing/checkout-promo";
 import { affiliateAppliesTo, percentOffPrice, rememberedAffiliate, type RememberedAffiliate } from "@/lib/affiliates";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -60,7 +61,7 @@ export default function PricingPlans({
   freeCreations,
   refundDays,
   paidEntry = false,
-  showBlackFridayNotice = true,
+  showSeasonalNotice = true,
   afterStripe,
 }: {
   prices: Price[];
@@ -69,7 +70,8 @@ export default function PricingPlans({
   refundDays: number;
   /** Downloads need Pro for now: show the Free plan, closed, beside the paid ones. */
   paidEntry?: boolean;
-  showBlackFridayNotice?: boolean;
+  /** Show the running seasonal offer as a notice above the cards (the pricing page shows it on the card only). */
+  showSeasonalNotice?: boolean;
   afterStripe?: ReactNode;
 }) {
   const entry = useTranslations("billing.paidEntry");
@@ -106,6 +108,11 @@ export default function PricingPlans({
         : null;
   /** "6 days left": whole days until the running offer ends, counting the last partial day as one. */
   const promoEnds = promo ? checkoutPromotionEnds(promo) : null;
+  /** The seasonal theme the code belongs to (Black Friday, Xmas...): it names the offer on the page. */
+  const season = seasonalThemeForPromotion(promo)?.pricing ?? null;
+  const promoUntilDate = promoEnds
+    ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", timeZone: "UTC" }).format(promoEnds)
+    : "";
   const promoDaysLeft = promoEnds ? Math.max(1, Math.ceil((promoEnds.getTime() - Date.now()) / 86_400_000)) : null;
   const promoUntil = promoDaysLeft ? t("promoDaysLeft", { count: promoDaysLeft }) : null;
   const initialParams = useRef<PricingParams | null>(null);
@@ -284,10 +291,10 @@ export default function PricingPlans({
               : t("affiliateNoteCode", { name: affiliate.name, code: affiliate.code })}
           </p>
         </div>
-      ) : promo && plans.length > 0 && (promo !== "BLACKFRIDAY" || showBlackFridayNotice) && (
+      ) : promo && plans.length > 0 && (!season || showSeasonalNotice) && (
         <div className="pricing-soon" role="status">
-          <h2>{promo === "BLACKFRIDAY" ? t("promoTitleBlackFriday") : t("promoTitle")}</h2>
-          <p>{promo === "BLACKFRIDAY" ? t("promoNoteBlackFriday", { code: promo }) : t("promoNote", { code: promo })}</p>
+          <h2>{season ? t(season.title) : t("promoTitle")}</h2>
+          <p>{season ? t(season.note, { code: promo, until: promoUntilDate }) : t("promoNote", { code: promo })}</p>
         </div>
       )}
 
@@ -309,8 +316,8 @@ export default function PricingPlans({
             >
               {offerPrice(price) && affiliateOffer(price.plan) && affiliate?.discount ? (
                 <span className="pricing-badge pricing-badge--offer">{t("affiliateBadge", { percent: affiliate.discount.percent })}</span>
-              ) : offerPrice(price) && promo === "BLACKFRIDAY" ? (
-                <span className="pricing-badge pricing-badge--offer">{t("promoBadgeBlackFriday")}</span>
+              ) : offerPrice(price) && season ? (
+                <span className="pricing-badge pricing-badge--offer">{t(season.badge)}</span>
               ) : offerPrice(price) ? (
                 <span className="pricing-badge pricing-badge--offer">
                   <svg viewBox="0 0 40 40" width="13" height="13" aria-hidden="true" focusable="false">

@@ -33,7 +33,7 @@ export default async function Footer({
           __html: `
             .ftr {
               position: relative; z-index: 5;
-              background: #1d1c19; color: rgba(255,255,255,0.55);
+              background: var(--season-surface, #1d1c19); color: rgba(255,255,255,0.55);
               border-top: 1px solid rgba(255,255,255,0.08);
               padding: 60px 24px 72px;
             }

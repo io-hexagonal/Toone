@@ -191,7 +191,7 @@ export default function SiteHeader({
               padding: 0.72rem 1.25rem; border-radius: 6px;
               background:
                 var(--holo-sheen) padding-box,
-                linear-gradient(#0b0c10, #0b0c10) padding-box,
+                linear-gradient(var(--holo-base, #0b0c10), var(--holo-base, #0b0c10)) padding-box,
                 var(--holo-edge) border-box;
               background-size: 200% 100%, 100% 100%, 200% 100%;
               background-position: 0% 50%, 0 0, 0% 50%;

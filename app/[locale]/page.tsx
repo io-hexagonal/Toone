@@ -11,7 +11,7 @@ import BuiltDifferentlySection from "@/components/BuiltDifferentlySection";
 import OutcomesSection from "@/components/OutcomesSection";
 import ClosingCtaBand from "@/components/ClosingCtaBand";
 import type { LandingAudience } from "@/components/LandingAudienceBar";
-import BlackFridayMarquee from "@/components/BlackFridayMarquee";
+import SeasonalTheme, { seasonalThemeColor } from "@/components/SeasonalTheme";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -31,11 +31,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /**
  * Safari (and Chrome where it tints) colours its toolbar from theme-color.
- * The landing opens with the Black Friday strip in the page's ink, so the
+ * The landing opens with the seasonal strip (lib/seasonal/themes.ts), so the
  * bar matches it; once the strip retires, its script switches the colour to
- * the light hero's (#f9f8f5).
+ * the light hero's (#f9f8f5), which is also the colour without a theme.
  */
-export const viewport: Viewport = { themeColor: "#1d1c19" };
+export const viewport: Viewport = { themeColor: seasonalThemeColor() };
 
 type TooneLandingPageProps = Props & {
   audience: LandingAudience;
@@ -72,8 +72,10 @@ export async function TooneLandingPage({
             /* The shared layout puts the system font and the old dark ground
                on <body> as an inline style; on the landing (the only page that
                loads this sheet) Hanken and the page's ink win over it. */
+            /* The ground is the strip's colour, not the footer's: Safari tints
+               its toolbar from the page ground, and the strip sits right under it. */
             html body {
-              background: #1d1c19 !important;
+              background: var(--season-ink, #1d1c19) !important;
               font-family: var(--font-ui), -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif !important;
             }
 
@@ -125,8 +127,8 @@ export async function TooneLandingPage({
         }}
       />
 
-      {/* Black Friday Week: a strip above the header until BLACKFRIDAY ends. */}
-      <BlackFridayMarquee />
+      {/* The seasonal strip, colours and effect, until the theme ends. */}
+      <SeasonalTheme />
       <SiteHeader
         landingPath={landingPath}
         tone="light"

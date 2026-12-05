@@ -11,7 +11,7 @@
  * Listed: the page, the components that render its main content, and the data
  * files that content is written in. Not listed: site chrome (SiteHeader,
  * Navigation, Footer, LocalePicker, LocaleSuggestion, cookie and privacy-choice
- * UI), shared page frames (TrustPage), styles, and the Black Friday strip above
+ * UI), shared page frames (TrustPage), styles, and the seasonal strip above
  * the landing header: a change there is not a change to the page's content.
  * Also not listed: messages/*.json, one file shared by every page (see the
  * known limit in app/sitemap.xml/route.ts).

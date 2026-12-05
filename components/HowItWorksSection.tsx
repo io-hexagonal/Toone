@@ -503,7 +503,7 @@ export default function HowItWorksSection() {
             /* the active step's bottom rule fills as the step plays */
             .hiw-bar {
               position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; z-index: 1;
-              background: #1d1c19; transform: scaleX(0); transform-origin: left;
+              background: var(--season-ink, #1d1c19); transform: scaleX(0); transform-origin: left;
             }
 
             /* --- the panel: the app's graph container, on cream --- */
@@ -609,7 +609,7 @@ export default function HowItWorksSection() {
               position: relative; width: 13px; height: 13px; flex-shrink: 0; display: grid; place-items: center;
             }
             .hiw-log-dot::before {
-              content: ''; width: 6px; height: 6px; border-radius: 50%; background: #1d1c19;
+              content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--season-ink, #1d1c19);
             }
             .hiw-log-dot::after {
               content: ''; position: absolute; inset: 1px; border-radius: 50%;

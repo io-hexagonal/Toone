@@ -1,16 +1,18 @@
+import { activeSeasonalTheme } from "@/lib/seasonal/themes";
+
 /**
  * Discount codes that belong on the Stripe payment page ("Add promotion
  * code"), not in Toone's own code box. Typed into the code box they are not
  * Toone codes, so the box explains where they go instead of refusing them.
  */
-const CHECKOUT_PROMOTION_CODES: readonly string[] = ["PRODUCTHUNT", "BLACKFRIDAY"];
+const CHECKOUT_PROMOTION_CODES: readonly string[] = ["PRODUCTHUNT", "BLACKFRIDAY", "XMAS"];
 
 /**
  * What each code takes off the lifetime plan, in percent. It mirrors the
  * coupon in Stripe and is only used to show the price before the payment
  * page; Stripe computes what is actually charged.
  */
-const LIFETIME_PERCENT_OFF: Readonly<Record<string, number>> = { PRODUCTHUNT: 81.5, BLACKFRIDAY: 80 };
+const LIFETIME_PERCENT_OFF: Readonly<Record<string, number>> = { PRODUCTHUNT: 81.5, BLACKFRIDAY: 80, XMAS: 80 };
 
 /**
  * The lifetime price with the code applied, written like `displayPrice`
@@ -36,6 +38,8 @@ const PROMOTION_ENDS: Readonly<Record<string, string>> = {
   PRODUCTHUNT: "2026-11-25T23:59:00Z",
   // Stripe promo_1Uf12zDlJ5eMLfNlZF1d1vxc (coupon WHRwp98m, 80% once, Lifetime minimum), expires 1796169599.
   BLACKFRIDAY: "2026-12-01T23:59:59Z",
+  // Stripe promo_1UjMYZDlJ5eMLfNlIExrFS4c (coupon GDEqT3Sr, 80% once, Lifetime minimum), expires 1798761599.
+  XMAS: "2026-12-31T23:59:59Z",
 };
 
 /** When the code stops being accepted; null for a code with no end date. */
@@ -89,10 +93,11 @@ export function rememberedCheckoutPromotion(now: Date = new Date()): string | nu
 
 /**
  * A code every visitor gets without a link or typing it, while it runs: the
- * pricing page shows it and the lifetime checkout sends it. Null when no
- * such offer is on.
+ * pricing page shows it and the lifetime checkout sends it. It is the active
+ * seasonal theme's code (lib/seasonal/themes.ts); null when no theme is on or
+ * the theme has no code.
  */
-const SITE_WIDE_PROMOTION: string | null = "BLACKFRIDAY";
+const SITE_WIDE_PROMOTION: string | null = activeSeasonalTheme()?.promotion ?? null;
 
 /** The site-wide code while it is still accepted; null otherwise. */
 export function siteWideCheckoutPromotion(now: Date = new Date()): string | null {

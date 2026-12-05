@@ -75,7 +75,7 @@ export default async function BuiltDifferentlySection() {
             /* a dot under every step that runs through a model */
             .bd-tile[data-t="ai"]::after {
               content: ''; position: absolute; bottom: -10px; left: 50%; width: 4px; height: 4px; margin-left: -2px;
-              border-radius: 50%; background: #1d1c19;
+              border-radius: 50%; background: var(--season-ink, #1d1c19);
             }
             .bd-count { color: rgba(29,28,25,0.55); font-size: 14px; font-variant-numeric: tabular-nums; }
             .bd-verdict { color: rgba(29,28,25,0.68); font-size: 16px; line-height: 1.55; text-wrap: pretty; }

@@ -140,7 +140,7 @@ export default async function HeroLanding({ audience = "business" }: Props) {
             .hl-accent {
               display: inline-flex; align-items: center; gap: 0.22em;
               padding: 0.02em 0.32em 0.06em 0.26em; border-radius: 0.24em;
-              background: #1d1c19; color: #f9f8f5;
+              background: var(--season-ink, #1d1c19); color: var(--season-on-ink, #f9f8f5);
               transform: rotate(-1.5deg);
             }
             .hl-accent-icon { width: 0.62em; height: 0.62em; flex: none; }
@@ -149,12 +149,13 @@ export default async function HeroLanding({ audience = "business" }: Props) {
                  right edge a little, so the graph sits slightly higher. */
               position: absolute; left: 100%; top: calc(50% - 0.07em); transform: translateY(-50%);
               width: 1.6em; height: 1.1em; overflow: visible; pointer-events: none;
+              color: var(--season-ink, #1d1c19);
             }
             @media (max-width: 900px) { .hl-accent-graph { display: none; } }
             /* A long phrase (other languages) wraps: a chip would stretch to
                the full width, so it gets a plain dark highlight per line. */
             .hl-accent-long {
-              background: #1d1c19; color: #f9f8f5;
+              background: var(--season-ink, #1d1c19); color: var(--season-on-ink, #f9f8f5);
               padding: 0 0.18em 0.04em; border-radius: 0.18em;
               -webkit-box-decoration-break: clone; box-decoration-break: clone;
             }
@@ -283,11 +284,11 @@ export default async function HeroLanding({ audience = "business" }: Props) {
                     </svg>
                     {chunks}
                   </span>
-                  <svg className="hl-accent-graph" viewBox="0 0 64 44" fill="none" stroke="#1d1c19"
+                  <svg className="hl-accent-graph" viewBox="0 0 64 44" fill="none" stroke="currentColor"
                     strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
                     <path d="M0 22h8c6 0 7-12 14-12h10M8 22c6 0 7 12 14 12h10" strokeDasharray="3.5 3.5" />
                     <rect x="34" y="4" width="28" height="12" rx="3.6" fill="#f9f8f5" />
-                    <rect x="34" y="28" width="28" height="12" rx="3.6" fill="#1d1c19" />
+                    <rect x="34" y="28" width="28" height="12" rx="3.6" fill="currentColor" />
                   </svg>
                 </span>
               ),
