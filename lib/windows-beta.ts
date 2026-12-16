@@ -12,7 +12,7 @@ export const WINDOWS_BETA = {
   fileName: "Toone_1.0.90_x64-setup.exe",
   downloadUrl:
     "https://github.com/io-hexagonal/Toone/releases/download/windows-v1.0.90-beta.1/Toone_1.0.90_x64-setup.exe",
-  sha256: "TBD",
+  sha256: "835e1c72adad6d023118c6960c16504a95aac805c645b854077f337ef8872f3d",
 } as const;
 
 /** The page every "Also on Windows" link points to. */

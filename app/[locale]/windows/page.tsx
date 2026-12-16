@@ -18,7 +18,7 @@ import { WINDOWS_BETA, WINDOWS_PATH } from "@/lib/windows-beta";
  */
 type Props = { params: Promise<{ locale: string }> };
 
-const SUPPORT_EMAIL = "support@trytoone.com";
+const SUPPORT_EMAIL = "hello@trytoone.com";
 const GIT_FOR_WINDOWS_URL = "https://git-scm.com/downloads/win";
 const CLAUDE_CODE_INSTALL = "irm https://claude.ai/install.ps1 | iex";
 
