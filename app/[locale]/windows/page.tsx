@@ -21,6 +21,8 @@ type Props = { params: Promise<{ locale: string }> };
 const SUPPORT_EMAIL = "hello@trytoone.com";
 const GIT_FOR_WINDOWS_URL = "https://git-scm.com/downloads/win";
 const CLAUDE_CODE_INSTALL = "irm https://claude.ai/install.ps1 | iex";
+const CODEX_INSTALL =
+  'powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"';
 
 const NEEDS = ["windows", "claude", "account", "git"] as const;
 const STEPS = [1, 2, 3, 4] as const;
@@ -154,6 +156,7 @@ export default async function WindowsPage({ params }: Props) {
               background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08);
               white-space: pre-wrap;
             }
+            .win-card p.win-alt { margin-top: 18px; }
             .win-note { margin-top: 18px !important; font-size: 13.5px !important; color: rgba(255,255,255,0.5) !important; }
 
             .win-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -226,6 +229,9 @@ export default async function WindowsPage({ params }: Props) {
                       <>
                         <code className="win-command">{CLAUDE_CODE_INSTALL}</code>
                         <p>{t("need.claudeAfter")}</p>
+                        <p className="win-alt">{t("need.codex")}</p>
+                        <code className="win-command">{CODEX_INSTALL}</code>
+                        <p>{t("need.codexAfter")}</p>
                       </>
                     )}
                   </div>

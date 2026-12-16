@@ -8,11 +8,11 @@
  * goes live.
  */
 export const WINDOWS_BETA = {
-  version: "1.0.90 beta 1",
+  version: "1.0.90 beta 2",
   fileName: "Toone_1.0.90_x64-setup.exe",
   downloadUrl:
-    "https://github.com/io-hexagonal/Toone/releases/download/windows-v1.0.90-beta.1/Toone_1.0.90_x64-setup.exe",
-  sha256: "835e1c72adad6d023118c6960c16504a95aac805c645b854077f337ef8872f3d",
+    "https://github.com/io-hexagonal/Toone/releases/download/windows-v1.0.90-beta.2/Toone_1.0.90_x64-setup.exe",
+  sha256: "005309a589213b8cfe8dbe117ea73aca3d04cbd65334d00409e764ee9da44e10",
 } as const;
 
 /** The page every "Also on Windows" link points to. */

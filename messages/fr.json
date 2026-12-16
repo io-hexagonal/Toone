@@ -1380,10 +1380,10 @@
   },
   "windowsPage": {
     "metaTitle": "Toone pour Windows (bêta) : télécharger et installer",
-    "metaDescription": "Toone pour Windows est en bêta publique. Transformez le travail que vous répétez en routines sur votre PC, avec Claude Code. Configuration requise, installation et contenu de la bêta.",
+    "metaDescription": "Toone pour Windows est en bêta publique. Transformez le travail que vous répétez en routines sur votre PC, avec Claude Code ou OpenAI Codex. Configuration requise, installation et contenu de la bêta.",
     "eyebrow": "Bêta publique",
     "title": "Toone pour Windows",
-    "subtitle": "Transformez le travail qui revient sans cesse en routines sur votre PC. Des scripts exécutent les étapes qui ne changent jamais, et Claude prend seulement celles qui demandent du jugement, avec votre propre abonnement Claude Code.",
+    "subtitle": "Transformez le travail qui revient sans cesse en routines sur votre PC. Des scripts exécutent les étapes qui ne changent jamais, et Claude ou Codex prend seulement celles qui demandent du jugement, avec votre propre abonnement Claude ou ChatGPT.",
     "download": "Télécharger pour Windows (bêta)",
     "requirementShort": "Windows 11, 64 bits, Intel ou AMD",
     "version": "Version {version}",
@@ -1392,8 +1392,10 @@
     "needTitle": "Ce qu’il vous faut",
     "need": {
       "windows": "Un PC sous Windows 11, 64 bits, avec un processeur Intel ou AMD.",
-      "claude": "Claude Code, installé et connecté, avant d’installer Toone. Il demande un abonnement Claude payant (Pro, Max, Team ou Enterprise) ou un compte Claude Console. Pour l’installer, ouvrez PowerShell et lancez :",
+      "claude": "Claude Code ou OpenAI Codex, installé et connecté, avant d’installer Toone. Claude Code demande un abonnement Claude payant (Pro, Max, Team ou Enterprise) ou un compte Claude Console. Pour l’installer, ouvrez PowerShell et lancez :",
       "claudeAfter": "Ouvrez ensuite une nouvelle fenêtre PowerShell, tapez claude, appuyez sur Entrée et connectez-vous.",
+      "codex": "Pour utiliser Codex à la place, ouvrez PowerShell et lancez :",
+      "codexAfter": "Ouvrez ensuite une nouvelle fenêtre PowerShell, tapez codex login, appuyez sur Entrée et connectez-vous avec votre compte ChatGPT.",
       "account": "Un compte Toone. Vous pouvez le créer dans l’application à la première ouverture.",
       "git": "<git>Git pour Windows</git>, recommandé. Toone s’en sert pour afficher les modifications et l’historique de votre projet."
     },
@@ -1413,7 +1415,7 @@
       },
       "4": {
         "title": "Ouvrez Toone et connectez-vous",
-        "body": "Toone se trouve dans le menu Démarrer. La configuration vous guide pour votre compte, Claude Code et un dossier de projet."
+        "body": "Toone se trouve dans le menu Démarrer. La configuration vous guide pour votre compte, Claude Code ou Codex, et un dossier de projet."
       }
     },
     "warningTitle": "Pourquoi Windows affiche un avertissement",
@@ -1422,14 +1424,14 @@
     "inTitle": "Dans la bêta",
     "in": {
       "signin": "Connexion avec votre compte Toone",
-      "chat": "Discussion avec Claude Code dans votre dossier de projet. Il demande avant de modifier un fichier ou de lancer une commande, sauf si vous choisissez un mode qui l’y autorise.",
-      "routines": "Des routines qui combinent des étapes Claude et des étapes de script en PowerShell ou Node, et en Python s’il est installé sur votre PC",
+      "chat": "Discussion avec Claude Code ou Codex dans votre dossier de projet. Claude demande avant de modifier un fichier ou de lancer une commande, sauf si vous choisissez un mode qui l’y autorise. Codex ne demande pas avant chaque action, choisissez donc Read only ou Project. En mode Project, il modifie des fichiers et lance des commandes dans le projet sans demander.",
+      "routines": "Des routines qui combinent des étapes Claude ou Codex et des étapes de script en PowerShell ou Node, et en Python s’il est installé sur votre PC. Les étapes Codex s’exécutent avec un accès complet.",
       "browser": "Le navigateur intégré",
       "editor": "L’éditeur de fichiers, ainsi que les modifications et l’historique de votre projet avec git"
     },
     "outTitle": "Pas encore dans la bêta",
     "out": {
-      "providers": "Codex et les autres fournisseurs d’IA. La bêta fonctionne avec Claude Code.",
+      "providers": "Gemini et les autres fournisseurs d’IA. La bêta fonctionne avec Claude Code et Codex.",
       "mac": "Réunions, calendrier, téléphone et Live Share",
       "explore": "Explore et le partage de routines",
       "arm": "Les PC à processeur ARM, comme les portables Snapdragon",
@@ -1438,10 +1440,10 @@
     "outNote": "Certains de ces boutons peuvent apparaître dans l’application. Ils ne sont pas encore prêts sous Windows.",
     "updatesTitle": "Mises à jour et bon à savoir",
     "updatesBody": "La bêta ne se met pas à jour toute seule. Les nouvelles versions sont publiées sur cette page : quittez Toone, puis lancez le nouveau programme d’installation par-dessus l’ancien. Vos projets et vos conversations sont conservés. Fermer la fenêtre laisse Toone ouvert à côté de l’horloge ; pour le quitter, faites un clic droit sur son icône et choisissez Quit Toone.",
-    "testFolder": "Claude travaille sur les vrais fichiers de votre projet. Tant que Toone pour Windows est en bêta, commencez avec un dossier de test ou un projet sauvegardé dans git.",
+    "testFolder": "L’IA travaille sur les vrais fichiers de votre projet. Tant que Toone pour Windows est en bêta, commencez avec un dossier de test ou un projet sauvegardé dans git.",
     "reportTitle": "Signaler un problème",
     "reportBody": "Écrivez à <mail>{email}</mail> : ce que vous avez fait, ce que vous attendiez et ce qui s’est passé à la place. Une capture d’écran aide (touche Windows + Maj + S), tout comme votre version de Windows et celle de Toone. N’envoyez pas de mots de passe, de clés d’API ni d’autres données sensibles.",
     "privacyTitle": "Confidentialité",
-    "privacyBody": "Toone garde vos conversations, vos routines et vos réglages sur votre PC. Quand Claude travaille, ce qu’il lit part chez Anthropic, sous votre propre compte Claude et ses conditions, comme quand vous utilisez Claude Code seul. Le serveur de Toone reçoit les informations de votre compte quand vous vous connectez, pas vos conversations ni vos fichiers. Les détails sont dans la <privacy>politique de confidentialité</privacy> (en anglais)."
+    "privacyBody": "Toone garde vos conversations, vos routines et vos réglages sur votre PC. Quand l’IA travaille, ce qu’elle lit part chez Anthropic (Claude) ou OpenAI (Codex), sous votre propre compte et ses conditions, comme quand vous utilisez Claude Code ou Codex seul. Le serveur de Toone reçoit les informations de votre compte quand vous vous connectez, pas vos conversations ni vos fichiers. Les détails sont dans la <privacy>politique de confidentialité</privacy> (en anglais)."
   }
 }
