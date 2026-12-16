@@ -1392,10 +1392,10 @@
     "needTitle": "Wat je nodig hebt",
     "need": {
       "windows": "Een pc met Windows 11, 64-bit, en een Intel- of AMD-processor.",
-      "claude": "Claude Code of OpenAI Codex, geïnstalleerd en aangemeld, voordat je Toone installeert. Voor Claude Code heb je een betaald Claude-abonnement nodig (Pro, Max, Team of Enterprise) of een Claude Console-account. Open PowerShell en voer uit om het te installeren:",
-      "claudeAfter": "Open daarna een nieuw PowerShell-venster, typ claude, druk op Enter en meld je aan.",
+      "claude": "Claude Code of OpenAI Codex, geïnstalleerd voordat je Toone installeert. Voor Claude Code heb je een betaald Claude-abonnement nodig (Pro, Max, Team of Enterprise) of een Claude Console-account. Open PowerShell en voer uit om het te installeren:",
+      "claudeAfter": "Zegt het installatieprogramma dat je een map aan je PATH moet toevoegen, dan kun je dat overslaan: Toone vindt Claude Code zelf. Je meldt je hier niet aan. Dat doe je in de installatie van Toone, in stap 4 hieronder.",
       "codex": "Gebruik je liever Codex? Open dan PowerShell en voer uit:",
-      "codexAfter": "Open daarna een nieuw PowerShell-venster, typ codex login, druk op Enter en meld je aan met je ChatGPT-account.",
+      "codexAfter": "Meld je daarna aan in de installatie van Toone, in stap 4, met je ChatGPT-account.",
       "account": "Een Toone-account. Je kunt er een aanmaken in de app wanneer je die voor het eerst opent.",
       "git": "<git>Git voor Windows</git>, aanbevolen. Toone gebruikt het om de wijzigingen en geschiedenis van je project te tonen."
     },
@@ -1403,11 +1403,11 @@
     "steps": {
       "1": {
         "title": "Download het installatieprogramma",
-        "body": "Klik op Downloaden voor Windows (bèta). Meldt je browser dat het bestand niet vaak wordt gedownload, kies dan Behouden. In Edge: klik op de drie puntjes naast de waarschuwing, dan op Behouden en daarna op Toch behouden."
+        "body": "Klik op Downloaden voor Windows (bèta). Meldt Edge dat het bestand niet vaak wordt gedownload, klik dan op de drie puntjes (…) naast de waarschuwing en daarna op Behouden. In het volgende venster is Verwijderen de hoofdknop: klik op het pijltje ernaast en daarna op Toch behouden. Andere browsers vragen je misschien om Behouden te kiezen."
       },
       "2": {
-        "title": "Open het en kies Toch uitvoeren",
-        "body": "Windows toont een blauw venster: ‘Windows heeft uw pc beschermd’. Klik op Meer informatie en daarna op Toch uitvoeren."
+        "title": "Open het installatieprogramma",
+        "body": "Windows kan een blauw venster tonen: ‘Windows heeft uw pc beschermd’. Als dat gebeurt, klik dan op Meer informatie en daarna op Toch uitvoeren."
       },
       "3": {
         "title": "Volg het installatieprogramma",
@@ -1415,11 +1415,11 @@
       },
       "4": {
         "title": "Open Toone en meld je aan",
-        "body": "Je vindt Toone in het Startmenu. De installatie leidt je langs je account, Claude Code of Codex en een projectmap."
+        "body": "Je vindt Toone in het Startmenu. De installatie vraagt eerst om je Toone-account. Klik in de stap AI Providers op Sign In naast Claude Code of Codex en meld je aan in de browser die opent. Toont de browser een code, plak die dan in Toone. Je kunt je ook later aanmelden via Settings > AI Providers."
       }
     },
     "warningTitle": "Waarom Windows een waarschuwing toont",
-    "warningBody": "Het installatieprogramma van de bèta heeft nog geen codehandtekening. Aan de handtekening herkent Windows wie een app heeft uitgegeven, dus voorlopig toont het deze waarschuwing voordat het installatieprogramma start. Het betekent dat Windows de uitgever nog niet herkent, niet dat het een probleem in het bestand heeft gevonden. Download Toone alleen via deze pagina.",
+    "warningBody": "Het installatieprogramma van de bèta heeft nog geen codehandtekening. Aan de handtekening herkent Windows wie een app heeft uitgegeven, dus voorlopig kan Windows deze waarschuwing tonen voordat het installatieprogramma start. Het betekent dat Windows de uitgever nog niet herkent, niet dat het een probleem in het bestand heeft gevonden. Download Toone alleen via deze pagina.",
     "checksumBody": "Wil je het bestand controleren, vergelijk dan de SHA-256 met die hierboven. Voer in PowerShell, in je map Downloads, uit:",
     "inTitle": "In de bèta",
     "in": {
@@ -1431,7 +1431,7 @@
     },
     "outTitle": "Nog niet in de bèta",
     "out": {
-      "providers": "Gemini en andere AI-aanbieders. De bèta werkt met Claude Code en Codex.",
+      "providers": "Gemini en andere AI-aanbieders. Gemini staat in de app, maar is in de bèta nog niet getest en wordt nog niet ondersteund. De bèta werkt met Claude Code en Codex.",
       "mac": "Vergaderingen, agenda, telefoon en Live Share",
       "explore": "Explore en routines delen",
       "arm": "Pc's met een ARM-processor, zoals Snapdragon-laptops",
@@ -1439,7 +1439,7 @@
     },
     "outNote": "Misschien zie je in de app al knoppen voor een paar hiervan. Op Windows zijn ze nog niet klaar.",
     "updatesTitle": "Updates en goed om te weten",
-    "updatesBody": "De bèta werkt zichzelf niet bij. Nieuwe versies verschijnen op deze pagina: sluit Toone af en voer het nieuwe installatieprogramma uit over het oude. Je projecten en gesprekken blijven bewaard. Als je het venster sluit, blijft Toone naast de klok draaien; klik daar met de rechtermuisknop op het pictogram en kies Quit Toone om af te sluiten.",
+    "updatesBody": "De bèta werkt zichzelf niet bij. Nieuwe versies verschijnen op deze pagina: sluit Toone af en voer het nieuwe installatieprogramma uit over het oude. Je projecten en gesprekken blijven bewaard. Als je het venster sluit, blijft Toone draaien. Het pictogram staat bij de verborgen pictogrammen: klik op de ^ naast de klok om het te vinden. Klik met de rechtermuisknop op het pictogram en kies Quit Toone om af te sluiten.",
     "testFolder": "De AI werkt met echte bestanden in je project. Zolang Toone voor Windows in bèta is, begin je het best met een testmap of een project dat in git staat.",
     "reportTitle": "Een probleem melden",
     "reportBody": "Mail naar <mail>{email}</mail> wat je deed, wat je verwachtte en wat er in plaats daarvan gebeurde. Een schermafbeelding helpt (Windows-toets + Shift + S), net als je Windows-versie en de versie van Toone. Stuur geen wachtwoorden, API-sleutels of andere gevoelige gegevens.",

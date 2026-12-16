@@ -1392,10 +1392,10 @@
     "needTitle": "O que você precisa",
     "need": {
       "windows": "Um PC com Windows 11 de 64 bits e processador Intel ou AMD.",
-      "claude": "O Claude Code ou o OpenAI Codex, instalado e com sessão iniciada, antes de instalar o Toone. O Claude Code precisa de um plano pago do Claude (Pro, Max, Team ou Enterprise) ou de uma conta do Claude Console. Para instalá-lo, abra o PowerShell e execute:",
-      "claudeAfter": "Depois abra uma nova janela do PowerShell, digite claude, pressione Enter e inicie sessão.",
+      "claude": "O Claude Code ou o OpenAI Codex, instalado antes de instalar o Toone. O Claude Code precisa de um plano pago do Claude (Pro, Max, Team ou Enterprise) ou de uma conta do Claude Console. Para instalá-lo, abra o PowerShell e execute:",
+      "claudeAfter": "Se o instalador pedir para adicionar uma pasta ao PATH, pode pular essa parte: o Toone encontra o Claude Code sozinho. Você não inicia sessão aqui. A sessão é iniciada na configuração do Toone, no passo 4 abaixo.",
       "codex": "Para usar o Codex, abra o PowerShell e execute:",
-      "codexAfter": "Depois abra uma nova janela do PowerShell, digite codex login, pressione Enter e inicie sessão com a sua conta do ChatGPT.",
+      "codexAfter": "Depois inicie sessão na configuração do Toone, no passo 4, com a sua conta do ChatGPT.",
       "account": "Uma conta Toone. Você pode criá-la no aplicativo na primeira vez que o abrir.",
       "git": "<git>Git para Windows</git>, recomendado. O Toone o usa para mostrar as alterações e o histórico do seu projeto."
     },
@@ -1403,11 +1403,11 @@
     "steps": {
       "1": {
         "title": "Baixe o instalador",
-        "body": "Clique em Baixar para Windows (beta). Se o navegador avisar que o arquivo não é baixado com frequência, escolha Manter. No Edge: clique nos três pontos ao lado do aviso, depois em Manter e em Manter assim mesmo."
+        "body": "Clique em Baixar para Windows (beta). Se o Edge avisar que o arquivo não é baixado com frequência, clique nos três pontos (…) ao lado do aviso e depois em Manter. Na caixa seguinte, o botão principal é Excluir: clique na seta ao lado dele e depois em Manter assim mesmo. Outros navegadores podem pedir que você escolha Manter."
       },
       "2": {
-        "title": "Abra-o e escolha Executar assim mesmo",
-        "body": "O Windows mostra uma caixa azul: “O Windows protegeu o computador”. Clique em Mais informações e depois em Executar assim mesmo."
+        "title": "Abra o instalador",
+        "body": "O Windows pode mostrar uma caixa azul: “O Windows protegeu o computador”. Se aparecer, clique em Mais informações e depois em Executar assim mesmo."
       },
       "3": {
         "title": "Siga o instalador",
@@ -1415,11 +1415,11 @@
       },
       "4": {
         "title": "Abra o Toone e inicie sessão",
-        "body": "Procure o Toone no menu Iniciar. A configuração guia você pela conta, pelo Claude Code ou Codex e por uma pasta de projeto."
+        "body": "Procure o Toone no menu Iniciar. A configuração pede primeiro a sua conta do Toone. No passo AI Providers, clique em Sign In ao lado do Claude Code ou do Codex e inicie sessão no navegador que abrir. Se o navegador mostrar um código, cole-o no Toone. Também é possível fazer isso depois em Settings > AI Providers."
       }
     },
     "warningTitle": "Por que o Windows mostra um aviso",
-    "warningBody": "O instalador da beta ainda não tem assinatura de código. A assinatura é como o Windows reconhece quem publicou um aplicativo, por isso, por enquanto, ele mostra este aviso antes de executar o instalador. Significa que o Windows ainda não reconhece o editor, não que encontrou um problema no arquivo. Baixe o Toone só desta página.",
+    "warningBody": "O instalador da beta ainda não tem assinatura de código. A assinatura é como o Windows reconhece quem publicou um aplicativo, por isso, por enquanto, o Windows pode mostrar este aviso antes de executar o instalador. Significa que o Windows ainda não reconhece o editor, não que encontrou um problema no arquivo. Baixe o Toone só desta página.",
     "checksumBody": "Para verificar o arquivo, compare o SHA-256 dele com o indicado acima. No PowerShell, na sua pasta Downloads, execute:",
     "inTitle": "Na beta",
     "in": {
@@ -1431,7 +1431,7 @@
     },
     "outTitle": "Ainda não na beta",
     "out": {
-      "providers": "Gemini e outros provedores de IA. A beta funciona com o Claude Code e o Codex.",
+      "providers": "Gemini e outros provedores de IA. O Gemini aparece no aplicativo, mas ainda não foi testado nem tem suporte na beta. A beta funciona com o Claude Code e o Codex.",
       "mac": "Reuniões, calendário, telefone e Live Share",
       "explore": "Explore e o compartilhamento de rotinas",
       "arm": "PCs com processador ARM, como notebooks Snapdragon",
@@ -1439,7 +1439,7 @@
     },
     "outNote": "Você pode ver botões de alguns destes recursos no aplicativo. Eles ainda não estão prontos no Windows.",
     "updatesTitle": "Atualizações e bom saber",
-    "updatesBody": "A beta não se atualiza sozinha. As novas versões são publicadas nesta página: feche o Toone e execute o novo instalador por cima do anterior. Seus projetos e conversas são mantidos. Fechar a janela mantém o Toone aberto ao lado do relógio; para sair, clique com o botão direito no ícone dele e escolha Quit Toone.",
+    "updatesBody": "A beta não se atualiza sozinha. As novas versões são publicadas nesta página: feche o Toone e execute o novo instalador por cima do anterior. Seus projetos e conversas são mantidos. Fechar a janela mantém o Toone aberto. O ícone dele fica entre os ícones ocultos: clique no ^ ao lado do relógio para encontrá-lo. Para sair, clique com o botão direito no ícone e escolha Quit Toone.",
     "testFolder": "A IA trabalha com os arquivos reais do seu projeto. Enquanto o Toone para Windows estiver em beta, comece com uma pasta de teste ou um projeto salvo no git.",
     "reportTitle": "Relatar um problema",
     "reportBody": "Escreva para <mail>{email}</mail> contando o que você fez, o que esperava e o que aconteceu. Uma captura de tela ajuda (tecla Windows + Shift + S), assim como a sua versão do Windows e a do Toone. Não envie senhas, chaves de API nem outros dados sensíveis.",

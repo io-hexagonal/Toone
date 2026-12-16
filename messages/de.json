@@ -1392,10 +1392,10 @@
     "needTitle": "Was Sie brauchen",
     "need": {
       "windows": "Einen PC mit Windows 11, 64 Bit, und einem Intel- oder AMD-Prozessor.",
-      "claude": "Claude Code oder OpenAI Codex, installiert und angemeldet, bevor Sie Toone installieren. Claude Code braucht einen bezahlten Claude-Plan (Pro, Max, Team oder Enterprise) oder ein Claude-Console-Konto. Zum Installieren öffnen Sie PowerShell und führen aus:",
-      "claudeAfter": "Öffnen Sie dann ein neues PowerShell-Fenster, tippen Sie claude, drücken Sie Enter und melden Sie sich an.",
+      "claude": "Claude Code oder OpenAI Codex, installiert, bevor Sie Toone installieren. Claude Code braucht einen bezahlten Claude-Plan (Pro, Max, Team oder Enterprise) oder ein Claude-Console-Konto. Zum Installieren öffnen Sie PowerShell und führen aus:",
+      "claudeAfter": "Wenn der Installer sagt, Sie sollen einen Ordner zu Ihrem PATH hinzufügen, können Sie das überspringen: Toone findet Claude Code selbst. Hier melden Sie sich nicht an. Das tun Sie in der Einrichtung von Toone, in Schritt 4 unten.",
       "codex": "Wenn Sie stattdessen Codex nutzen, öffnen Sie PowerShell und führen aus:",
-      "codexAfter": "Öffnen Sie dann ein neues PowerShell-Fenster, tippen Sie codex login, drücken Sie Enter und melden Sie sich mit Ihrem ChatGPT-Konto an.",
+      "codexAfter": "Melden Sie sich dann in der Einrichtung von Toone in Schritt 4 mit Ihrem ChatGPT-Konto an.",
       "account": "Ein Toone-Konto. Sie können es beim ersten Öffnen in der App anlegen.",
       "git": "<git>Git für Windows</git>, empfohlen. Toone zeigt damit die Änderungen und den Verlauf Ihres Projekts."
     },
@@ -1403,11 +1403,11 @@
     "steps": {
       "1": {
         "title": "Installer herunterladen",
-        "body": "Klicken Sie auf „Für Windows herunterladen (Beta)“. Meldet Ihr Browser, dass die Datei nicht häufig heruntergeladen wird, wählen Sie „Beibehalten“. In Edge: auf die drei Punkte neben der Warnung klicken, dann „Beibehalten“, dann „Trotzdem beibehalten“."
+        "body": "Klicken Sie auf „Für Windows herunterladen (Beta)“. Meldet Edge, dass die Datei nicht häufig heruntergeladen wird, klicken Sie auf die drei Punkte (…) neben der Warnung, dann auf „Beibehalten“. Im nächsten Fenster ist „Löschen“ die Hauptschaltfläche: Klicken Sie auf den Pfeil daneben, dann auf „Trotzdem beibehalten“. Andere Browser fragen eventuell nur nach „Beibehalten“."
       },
       "2": {
-        "title": "Öffnen und „Trotzdem ausführen“ wählen",
-        "body": "Windows zeigt ein blaues Fenster: „Der Computer wurde durch Windows geschützt“. Klicken Sie auf „Weitere Informationen“, dann auf „Trotzdem ausführen“."
+        "title": "Installer öffnen",
+        "body": "Windows zeigt eventuell ein blaues Fenster: „Der Computer wurde durch Windows geschützt“. Wenn ja, klicken Sie auf „Weitere Informationen“, dann auf „Trotzdem ausführen“."
       },
       "3": {
         "title": "Dem Installer folgen",
@@ -1415,11 +1415,11 @@
       },
       "4": {
         "title": "Toone öffnen und anmelden",
-        "body": "Sie finden Toone im Startmenü. Die Einrichtung führt Sie durch Konto, Claude Code oder Codex und einen Projektordner."
+        "body": "Sie finden Toone im Startmenü. Die Einrichtung fragt zuerst nach Ihrem Toone-Konto. Klicken Sie im Schritt „AI Providers“ neben Claude Code oder Codex auf „Sign In“ und melden Sie sich im Browser an, der sich öffnet. Zeigt der Browser einen Code, fügen Sie ihn in Toone ein. Sie können sich auch später unter „Settings > AI Providers“ anmelden."
       }
     },
     "warningTitle": "Warum Windows warnt",
-    "warningBody": "Der Beta-Installer ist noch nicht code-signiert. An der Signatur erkennt Windows, wer eine App veröffentlicht hat, deshalb zeigt es diese Warnung vorerst, bevor der Installer startet. Sie bedeutet, dass Windows den Herausgeber noch nicht kennt, nicht, dass es in der Datei ein Problem gefunden hat. Laden Sie Toone nur von dieser Seite herunter.",
+    "warningBody": "Der Beta-Installer ist noch nicht code-signiert. An der Signatur erkennt Windows, wer eine App veröffentlicht hat, deshalb zeigt Windows diese Warnung vorerst eventuell, bevor der Installer startet. Sie bedeutet, dass Windows den Herausgeber noch nicht kennt, nicht, dass es in der Datei ein Problem gefunden hat. Laden Sie Toone nur von dieser Seite herunter.",
     "checksumBody": "Zum Prüfen vergleichen Sie den SHA-256 der Datei mit dem oben angegebenen. Führen Sie in PowerShell in Ihrem Download-Ordner aus:",
     "inTitle": "In der Beta",
     "in": {
@@ -1431,7 +1431,7 @@
     },
     "outTitle": "Noch nicht in der Beta",
     "out": {
-      "providers": "Gemini und andere KI-Anbieter. Die Beta arbeitet mit Claude Code und Codex.",
+      "providers": "Gemini und andere KI-Anbieter. Gemini erscheint in der App, ist in der Beta aber noch nicht getestet und wird noch nicht unterstützt. Die Beta arbeitet mit Claude Code und Codex.",
       "mac": "Meetings, Kalender, Telefon und Live Share",
       "explore": "Explore und das Teilen von Routinen",
       "arm": "PCs mit ARM-Prozessor, etwa Snapdragon-Laptops",
@@ -1439,7 +1439,7 @@
     },
     "outNote": "Für einige davon sehen Sie vielleicht schon Schaltflächen in der App. Unter Windows sind sie noch nicht fertig.",
     "updatesTitle": "Updates und gut zu wissen",
-    "updatesBody": "Die Beta aktualisiert sich nicht selbst. Neue Versionen erscheinen auf dieser Seite: Beenden Sie Toone und führen Sie den neuen Installer über der alten Version aus. Ihre Projekte und Unterhaltungen bleiben erhalten. Wenn Sie das Fenster schließen, läuft Toone neben der Uhr weiter; zum Beenden klicken Sie dort mit der rechten Maustaste auf das Symbol und wählen „Quit Toone“.",
+    "updatesBody": "Die Beta aktualisiert sich nicht selbst. Neue Versionen erscheinen auf dieser Seite: Beenden Sie Toone und führen Sie den neuen Installer über der alten Version aus. Ihre Projekte und Unterhaltungen bleiben erhalten. Wenn Sie das Fenster schließen, läuft Toone weiter. Das Symbol liegt bei den ausgeblendeten Symbolen: Klicken Sie auf das ^ neben der Uhr, um es zu finden. Zum Beenden klicken Sie mit der rechten Maustaste auf das Symbol und wählen „Quit Toone“.",
     "testFolder": "Die KI arbeitet mit echten Dateien in Ihrem Projekt. Solange Toone für Windows in der Beta ist, beginnen Sie mit einem Testordner oder einem Projekt, das in Git gesichert ist.",
     "reportTitle": "Ein Problem melden",
     "reportBody": "Schreiben Sie an <mail>{email}</mail>: was Sie getan haben, was Sie erwartet haben und was stattdessen passiert ist. Ein Screenshot hilft (Windows-Taste + Umschalt + S), ebenso Ihre Windows-Version und die Version von Toone. Senden Sie keine Passwörter, API-Schlüssel oder andere sensible Daten.",

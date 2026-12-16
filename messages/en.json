@@ -1392,10 +1392,10 @@
     "needTitle": "What you need",
     "need": {
       "windows": "A PC with Windows 11, 64-bit, and an Intel or AMD processor.",
-      "claude": "Claude Code or OpenAI Codex, installed and signed in, before you install Toone. Claude Code needs a paid Claude plan (Pro, Max, Team or Enterprise) or a Claude Console account. To install it, open PowerShell and run:",
-      "claudeAfter": "Then open a new PowerShell window, type claude, press Enter and sign in.",
+      "claude": "Claude Code or OpenAI Codex, installed before you install Toone. Claude Code needs a paid Claude plan (Pro, Max, Team or Enterprise) or a Claude Console account. To install it, open PowerShell and run:",
+      "claudeAfter": "If the installer says to add a folder to your PATH, you can skip that: Toone finds Claude Code by itself. You don't sign in here. You sign in from Toone's setup, in step 4 below.",
       "codex": "To use Codex instead, open PowerShell and run:",
-      "codexAfter": "Then open a new PowerShell window, type codex login, press Enter and sign in with your ChatGPT account.",
+      "codexAfter": "Then sign in from Toone's setup in step 4, with your ChatGPT account.",
       "account": "A Toone account. You can create one in the app the first time you open it.",
       "git": "<git>Git for Windows</git>, recommended. Toone uses it to show your project's changes and history."
     },
@@ -1403,11 +1403,11 @@
     "steps": {
       "1": {
         "title": "Download the installer",
-        "body": "Click Download for Windows (beta). If your browser says the file isn't commonly downloaded, choose Keep. In Edge, click the three dots next to the warning, then Keep, then Keep anyway."
+        "body": "Click Download for Windows (beta). If Edge says the file isn't commonly downloaded, click the three dots (…) next to the warning, then Keep. In the next box the main button is Delete: click the arrow next to it, then Keep anyway. Other browsers may ask you to choose Keep."
       },
       "2": {
-        "title": "Open it and choose Run anyway",
-        "body": "Windows shows a blue box: “Windows protected your PC”. Click More info, then Run anyway."
+        "title": "Open the installer",
+        "body": "Windows may show a blue box: “Windows protected your PC”. If it does, click More info, then Run anyway."
       },
       "3": {
         "title": "Follow the installer",
@@ -1415,11 +1415,11 @@
       },
       "4": {
         "title": "Open Toone and sign in",
-        "body": "Find Toone in the Start menu. Setup takes you through your account, Claude Code or Codex, and a project folder."
+        "body": "Find Toone in the Start menu. Setup first asks for your Toone account. In its AI Providers step, click Sign In next to Claude Code or Codex and sign in in the browser that opens. If the browser shows a code, paste it into Toone. You can also sign in later in Settings > AI Providers."
       }
     },
     "warningTitle": "Why Windows shows a warning",
-    "warningBody": "The beta installer isn't code-signed yet. Signing is how Windows recognises who published an app, so for now it shows this warning before the installer runs. It means Windows doesn't recognise the publisher yet, not that it found a problem in the file. Download Toone only from this page.",
+    "warningBody": "The beta installer isn't code-signed yet. Signing is how Windows recognises who published an app, so for now Windows may show this warning before the installer runs. It means Windows doesn't recognise the publisher yet, not that it found a problem in the file. Download Toone only from this page.",
     "checksumBody": "To check the file, compare its SHA-256 with the one above. In PowerShell, in your Downloads folder, run:",
     "inTitle": "In the beta",
     "in": {
@@ -1431,7 +1431,7 @@
     },
     "outTitle": "Not in the beta yet",
     "out": {
-      "providers": "Gemini and other AI providers. The beta works with Claude Code and Codex.",
+      "providers": "Gemini and other AI providers. Gemini appears in the app, but it isn't tested or supported in the beta yet. The beta works with Claude Code and Codex.",
       "mac": "Meetings, calendar, phone and Live Share",
       "explore": "Explore and sharing routines",
       "arm": "PCs with an ARM processor, such as Snapdragon laptops",
@@ -1439,7 +1439,7 @@
     },
     "outNote": "You may see buttons for some of these in the app. They aren't ready on Windows yet.",
     "updatesTitle": "Updates and good to know",
-    "updatesBody": "The beta doesn't update itself. New versions are posted on this page: quit Toone, then run the new installer over the old one. Your projects and conversations are kept. Closing the window keeps Toone running next to the clock; to quit, right-click its icon there and choose Quit Toone.",
+    "updatesBody": "The beta doesn't update itself. New versions are posted on this page: quit Toone, then run the new installer over the old one. Your projects and conversations are kept. Closing the window keeps Toone running. Its icon sits with the hidden icons: click the ^ next to the clock to find it. To quit, right-click the icon and choose Quit Toone.",
     "testFolder": "The AI works on real files in your project. While Toone for Windows is in beta, start with a test folder or a project saved in git.",
     "reportTitle": "Report a problem",
     "reportBody": "Email <mail>{email}</mail> with what you did, what you expected and what happened instead. A screenshot helps (Windows key + Shift + S), and so do your Windows version and Toone's version. Don't send passwords, API keys or other sensitive data.",

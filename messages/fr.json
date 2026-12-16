@@ -1392,10 +1392,10 @@
     "needTitle": "Ce qu’il vous faut",
     "need": {
       "windows": "Un PC sous Windows 11, 64 bits, avec un processeur Intel ou AMD.",
-      "claude": "Claude Code ou OpenAI Codex, installé et connecté, avant d’installer Toone. Claude Code demande un abonnement Claude payant (Pro, Max, Team ou Enterprise) ou un compte Claude Console. Pour l’installer, ouvrez PowerShell et lancez :",
-      "claudeAfter": "Ouvrez ensuite une nouvelle fenêtre PowerShell, tapez claude, appuyez sur Entrée et connectez-vous.",
+      "claude": "Claude Code ou OpenAI Codex, installé avant d’installer Toone. Claude Code demande un abonnement Claude payant (Pro, Max, Team ou Enterprise) ou un compte Claude Console. Pour l’installer, ouvrez PowerShell et lancez :",
+      "claudeAfter": "Si le programme d’installation vous dit d’ajouter un dossier à votre PATH, vous pouvez l’ignorer : Toone trouve Claude Code tout seul. Vous ne vous connectez pas ici. La connexion se fait dans la configuration de Toone, à l’étape 4 ci-dessous.",
       "codex": "Pour utiliser Codex à la place, ouvrez PowerShell et lancez :",
-      "codexAfter": "Ouvrez ensuite une nouvelle fenêtre PowerShell, tapez codex login, appuyez sur Entrée et connectez-vous avec votre compte ChatGPT.",
+      "codexAfter": "Connectez-vous ensuite dans la configuration de Toone, à l’étape 4, avec votre compte ChatGPT.",
       "account": "Un compte Toone. Vous pouvez le créer dans l’application à la première ouverture.",
       "git": "<git>Git pour Windows</git>, recommandé. Toone s’en sert pour afficher les modifications et l’historique de votre projet."
     },
@@ -1403,11 +1403,11 @@
     "steps": {
       "1": {
         "title": "Téléchargez le programme d’installation",
-        "body": "Cliquez sur Télécharger pour Windows (bêta). Si votre navigateur indique que le fichier n’est pas souvent téléchargé, choisissez Conserver. Dans Edge : cliquez sur les trois points à côté de l’avertissement, puis Conserver, puis Conserver quand même."
+        "body": "Cliquez sur Télécharger pour Windows (bêta). Si Edge indique que le fichier n’est pas souvent téléchargé, cliquez sur les trois points (…) à côté de l’avertissement, puis sur Conserver. Dans la fenêtre suivante, le bouton principal est Supprimer : cliquez sur la flèche à côté, puis sur Conserver quand même. D’autres navigateurs peuvent vous demander de choisir Conserver."
       },
       "2": {
-        "title": "Ouvrez-le et choisissez Exécuter quand même",
-        "body": "Windows affiche une fenêtre bleue : « Windows a protégé votre ordinateur ». Cliquez sur Informations complémentaires, puis sur Exécuter quand même."
+        "title": "Ouvrez le programme d’installation",
+        "body": "Windows peut afficher une fenêtre bleue : « Windows a protégé votre ordinateur ». Si c’est le cas, cliquez sur Informations complémentaires, puis sur Exécuter quand même."
       },
       "3": {
         "title": "Suivez le programme d’installation",
@@ -1415,11 +1415,11 @@
       },
       "4": {
         "title": "Ouvrez Toone et connectez-vous",
-        "body": "Toone se trouve dans le menu Démarrer. La configuration vous guide pour votre compte, Claude Code ou Codex, et un dossier de projet."
+        "body": "Toone se trouve dans le menu Démarrer. La configuration demande d’abord votre compte Toone. À l’étape AI Providers, cliquez sur Sign In à côté de Claude Code ou de Codex et connectez-vous dans le navigateur qui s’ouvre. Si le navigateur affiche un code, collez-le dans Toone. Vous pouvez aussi vous connecter plus tard dans Settings > AI Providers."
       }
     },
     "warningTitle": "Pourquoi Windows affiche un avertissement",
-    "warningBody": "Le programme d’installation de la bêta n’est pas encore signé. La signature permet à Windows de reconnaître l’éditeur d’une application ; pour l’instant, il affiche donc cet avertissement avant de lancer l’installation. Cela veut dire que Windows ne reconnaît pas encore l’éditeur, pas qu’il a trouvé un problème dans le fichier. Téléchargez Toone uniquement depuis cette page.",
+    "warningBody": "Le programme d’installation de la bêta n’est pas encore signé. La signature permet à Windows de reconnaître l’éditeur d’une application ; pour l’instant, Windows peut donc afficher cet avertissement avant de lancer l’installation. Cela veut dire que Windows ne reconnaît pas encore l’éditeur, pas qu’il a trouvé un problème dans le fichier. Téléchargez Toone uniquement depuis cette page.",
     "checksumBody": "Pour vérifier le fichier, comparez son SHA-256 à celui indiqué plus haut. Dans PowerShell, depuis votre dossier Téléchargements, lancez :",
     "inTitle": "Dans la bêta",
     "in": {
@@ -1431,7 +1431,7 @@
     },
     "outTitle": "Pas encore dans la bêta",
     "out": {
-      "providers": "Gemini et les autres fournisseurs d’IA. La bêta fonctionne avec Claude Code et Codex.",
+      "providers": "Gemini et les autres fournisseurs d’IA. Gemini apparaît dans l’application, mais il n’est pas encore testé ni pris en charge dans la bêta. La bêta fonctionne avec Claude Code et Codex.",
       "mac": "Réunions, calendrier, téléphone et Live Share",
       "explore": "Explore et le partage de routines",
       "arm": "Les PC à processeur ARM, comme les portables Snapdragon",
@@ -1439,7 +1439,7 @@
     },
     "outNote": "Certains de ces boutons peuvent apparaître dans l’application. Ils ne sont pas encore prêts sous Windows.",
     "updatesTitle": "Mises à jour et bon à savoir",
-    "updatesBody": "La bêta ne se met pas à jour toute seule. Les nouvelles versions sont publiées sur cette page : quittez Toone, puis lancez le nouveau programme d’installation par-dessus l’ancien. Vos projets et vos conversations sont conservés. Fermer la fenêtre laisse Toone ouvert à côté de l’horloge ; pour le quitter, faites un clic droit sur son icône et choisissez Quit Toone.",
+    "updatesBody": "La bêta ne se met pas à jour toute seule. Les nouvelles versions sont publiées sur cette page : quittez Toone, puis lancez le nouveau programme d’installation par-dessus l’ancien. Vos projets et vos conversations sont conservés. Fermer la fenêtre laisse Toone ouvert. Son icône se trouve parmi les icônes cachées : cliquez sur le ^ à côté de l’horloge pour la trouver. Pour quitter, faites un clic droit sur l’icône et choisissez Quit Toone.",
     "testFolder": "L’IA travaille sur les vrais fichiers de votre projet. Tant que Toone pour Windows est en bêta, commencez avec un dossier de test ou un projet sauvegardé dans git.",
     "reportTitle": "Signaler un problème",
     "reportBody": "Écrivez à <mail>{email}</mail> : ce que vous avez fait, ce que vous attendiez et ce qui s’est passé à la place. Une capture d’écran aide (touche Windows + Maj + S), tout comme votre version de Windows et celle de Toone. N’envoyez pas de mots de passe, de clés d’API ni d’autres données sensibles.",
