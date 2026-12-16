@@ -205,10 +205,6 @@ export default async function WindowsPage({ params }: Props) {
           </a>
           <p className="win-meta">
             {t("requirementShort")} · {t("version", { version: WINDOWS_BETA.version })}
-            <br />
-            <code>{WINDOWS_BETA.fileName}</code>
-            <br />
-            {t("sha256Label")}: <code>{WINDOWS_BETA.sha256}</code>
           </p>
           <p className="win-mac">
             <Link href="/downloads">{t("macLink")}</Link>
@@ -252,8 +248,6 @@ export default async function WindowsPage({ params }: Props) {
             <div className="win-warning">
               <h3>{t("warningTitle")}</h3>
               <p>{t("warningBody")}</p>
-              <p>{t("checksumBody")}</p>
-              <code className="win-command">Get-FileHash {WINDOWS_BETA.fileName}</code>
             </div>
           </section>
 
