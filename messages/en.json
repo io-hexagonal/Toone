@@ -768,7 +768,8 @@
           "body": "Every step shows live on the graph, with what it did and why it stopped. Steps that send, post or pay can wait for your OK."
         }
       }
-    }
+    },
+    "alsoWindows": "Also on Windows (beta)"
   },
   "privacyChoices": {
     "title": "Cookies & analytics",
@@ -793,7 +794,8 @@
     "contact": "Contact",
     "rights": "All rights reserved.",
     "featuredOn": "Featured on",
-    "compare": "Compare"
+    "compare": "Compare",
+    "windows": "Windows (beta)"
   },
   "meta": {
     "siteTitle": "Toone | Routines that mix scripts and AI agents, on your Mac",
@@ -1375,5 +1377,71 @@
     "missingTitle": "This link is not active",
     "missingSub": "It may have ended. You can still try Toone.",
     "error": "We could not open this link. Try again in a moment."
+  },
+  "windowsPage": {
+    "metaTitle": "Toone for Windows (beta): download and install",
+    "metaDescription": "Toone for Windows is in public beta. Turn the work you repeat into routines on your PC with Claude Code. Requirements, install steps and what the beta includes.",
+    "eyebrow": "Public beta",
+    "title": "Toone for Windows",
+    "subtitle": "Turn the work you repeat into routines on your PC. Scripts run the steps that never change, and Claude takes only the ones that need judgment, on your own Claude Code plan.",
+    "download": "Download for Windows (beta)",
+    "requirementShort": "Windows 11, 64-bit, Intel or AMD",
+    "version": "Version {version}",
+    "sha256Label": "SHA-256",
+    "macLink": "On a Mac? Get Toone for Mac",
+    "needTitle": "What you need",
+    "need": {
+      "windows": "A PC with Windows 11, 64-bit, and an Intel or AMD processor.",
+      "claude": "Claude Code, installed and signed in, before you install Toone. It needs a paid Claude plan (Pro, Max, Team or Enterprise) or a Claude Console account. To install it, open PowerShell and run:",
+      "claudeAfter": "Then open a new PowerShell window, type claude, press Enter and sign in.",
+      "account": "A Toone account. You can create one in the app the first time you open it.",
+      "git": "<git>Git for Windows</git>, recommended. Toone uses it to show your project's changes and history."
+    },
+    "installTitle": "Install in four steps",
+    "steps": {
+      "1": {
+        "title": "Download the installer",
+        "body": "Click Download for Windows (beta). If your browser says the file isn't commonly downloaded, choose Keep. In Edge, click the three dots next to the warning, then Keep, then Keep anyway."
+      },
+      "2": {
+        "title": "Open it and choose Run anyway",
+        "body": "Windows shows a blue box: “Windows protected your PC”. Click More info, then Run anyway."
+      },
+      "3": {
+        "title": "Follow the installer",
+        "body": "It installs Toone for your Windows user only and doesn't ask for an administrator password."
+      },
+      "4": {
+        "title": "Open Toone and sign in",
+        "body": "Find Toone in the Start menu. Setup takes you through your account, Claude Code and a project folder."
+      }
+    },
+    "warningTitle": "Why Windows shows a warning",
+    "warningBody": "The beta installer isn't code-signed yet. Signing is how Windows recognises who published an app, so for now it shows this warning before the installer runs. It means Windows doesn't recognise the publisher yet, not that it found a problem in the file. Download Toone only from this page.",
+    "checksumBody": "To check the file, compare its SHA-256 with the one above. In PowerShell, in your Downloads folder, run:",
+    "inTitle": "In the beta",
+    "in": {
+      "signin": "Sign in with your Toone account",
+      "chat": "Chat with Claude Code in your project folder. It asks before it changes a file or runs a command, unless you choose a mode that allows it.",
+      "routines": "Routines that mix Claude steps with script steps in PowerShell or Node, and in Python if it's installed on your PC",
+      "browser": "The built-in browser",
+      "editor": "The file editor, and your project's changes and history with git"
+    },
+    "outTitle": "Not in the beta yet",
+    "out": {
+      "providers": "Codex and other AI providers. The beta works with Claude Code.",
+      "mac": "Meetings, calendar, phone and Live Share",
+      "explore": "Explore and sharing routines",
+      "arm": "PCs with an ARM processor, such as Snapdragon laptops",
+      "updates": "Automatic updates"
+    },
+    "outNote": "You may see buttons for some of these in the app. They aren't ready on Windows yet.",
+    "updatesTitle": "Updates and good to know",
+    "updatesBody": "The beta doesn't update itself. New versions are posted on this page: quit Toone, then run the new installer over the old one. Your projects and conversations are kept. Closing the window keeps Toone running next to the clock; to quit, right-click its icon there and choose Quit Toone.",
+    "testFolder": "Claude works on real files in your project. While Toone for Windows is in beta, start with a test folder or a project saved in git.",
+    "reportTitle": "Report a problem",
+    "reportBody": "Email <mail>{email}</mail> with what you did, what you expected and what happened instead. A screenshot helps (Windows key + Shift + S), and so do your Windows version and Toone's version. Don't send passwords, API keys or other sensitive data.",
+    "privacyTitle": "Privacy",
+    "privacyBody": "Toone keeps your conversations, routines and settings on your PC. When Claude works, what it reads goes to Anthropic under your own Claude account and its terms, as when you use Claude Code on its own. Toone's server receives your account details when you sign in, not your conversations or files. The details are in the <privacy>Privacy Policy</privacy>."
   }
 }

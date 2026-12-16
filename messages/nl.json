@@ -768,7 +768,8 @@
           "body": "Elke stap zie je live in de graaf, met wat hij deed en waarom hij stopte. Stappen die versturen, posten of betalen kunnen op jouw akkoord wachten."
         }
       }
-    }
+    },
+    "alsoWindows": "Ook voor Windows (bèta)"
   },
   "privacyChoices": {
     "title": "Cookies en analyse",
@@ -793,7 +794,8 @@
     "contact": "Contact",
     "rights": "Alle rechten voorbehouden.",
     "featuredOn": "Uitgelicht op",
-    "compare": "Vergelijking"
+    "compare": "Vergelijking",
+    "windows": "Windows (bèta)"
   },
   "meta": {
     "siteTitle": "Toone | Routines met scripts én AI-agents, op je Mac",
@@ -1375,5 +1377,71 @@
     "missingTitle": "Deze link is niet actief",
     "missingSub": "Hij is misschien verlopen. Je kunt Toone toch proberen.",
     "error": "We konden deze link niet openen. Probeer het zo opnieuw."
+  },
+  "windowsPage": {
+    "metaTitle": "Toone voor Windows (bèta): downloaden en installeren",
+    "metaDescription": "Toone voor Windows is in openbare bèta. Maak van werk dat je herhaalt routines op je pc, met Claude Code. Vereisten, installatiestappen en wat de bèta bevat.",
+    "eyebrow": "Openbare bèta",
+    "title": "Toone voor Windows",
+    "subtitle": "Maak van het werk dat steeds terugkomt routines op je pc. Scripts voeren de stappen uit die nooit veranderen, en Claude neemt alleen de stappen die oordeelsvermogen vragen, op je eigen Claude Code-abonnement.",
+    "download": "Downloaden voor Windows (bèta)",
+    "requirementShort": "Windows 11, 64-bit, Intel of AMD",
+    "version": "Versie {version}",
+    "sha256Label": "SHA-256",
+    "macLink": "Op een Mac? Download Toone voor Mac",
+    "needTitle": "Wat je nodig hebt",
+    "need": {
+      "windows": "Een pc met Windows 11, 64-bit, en een Intel- of AMD-processor.",
+      "claude": "Claude Code, geïnstalleerd en aangemeld, voordat je Toone installeert. Daarvoor heb je een betaald Claude-abonnement nodig (Pro, Max, Team of Enterprise) of een Claude Console-account. Open PowerShell en voer uit om het te installeren:",
+      "claudeAfter": "Open daarna een nieuw PowerShell-venster, typ claude, druk op Enter en meld je aan.",
+      "account": "Een Toone-account. Je kunt er een aanmaken in de app wanneer je die voor het eerst opent.",
+      "git": "<git>Git voor Windows</git>, aanbevolen. Toone gebruikt het om de wijzigingen en geschiedenis van je project te tonen."
+    },
+    "installTitle": "Installeren in vier stappen",
+    "steps": {
+      "1": {
+        "title": "Download het installatieprogramma",
+        "body": "Klik op Downloaden voor Windows (bèta). Meldt je browser dat het bestand niet vaak wordt gedownload, kies dan Behouden. In Edge: klik op de drie puntjes naast de waarschuwing, dan op Behouden en daarna op Toch behouden."
+      },
+      "2": {
+        "title": "Open het en kies Toch uitvoeren",
+        "body": "Windows toont een blauw venster: ‘Windows heeft uw pc beschermd’. Klik op Meer informatie en daarna op Toch uitvoeren."
+      },
+      "3": {
+        "title": "Volg het installatieprogramma",
+        "body": "Het installeert Toone alleen voor jouw Windows-gebruiker en vraagt niet om een beheerderswachtwoord."
+      },
+      "4": {
+        "title": "Open Toone en meld je aan",
+        "body": "Je vindt Toone in het Startmenu. De installatie leidt je langs je account, Claude Code en een projectmap."
+      }
+    },
+    "warningTitle": "Waarom Windows een waarschuwing toont",
+    "warningBody": "Het installatieprogramma van de bèta heeft nog geen codehandtekening. Aan de handtekening herkent Windows wie een app heeft uitgegeven, dus voorlopig toont het deze waarschuwing voordat het installatieprogramma start. Het betekent dat Windows de uitgever nog niet herkent, niet dat het een probleem in het bestand heeft gevonden. Download Toone alleen via deze pagina.",
+    "checksumBody": "Wil je het bestand controleren, vergelijk dan de SHA-256 met die hierboven. Voer in PowerShell, in je map Downloads, uit:",
+    "inTitle": "In de bèta",
+    "in": {
+      "signin": "Aanmelden met je Toone-account",
+      "chat": "Chatten met Claude Code in je projectmap. Claude vraagt het eerst voordat het een bestand wijzigt of een opdracht uitvoert, tenzij je een modus kiest die dat toestaat.",
+      "routines": "Routines die Claude-stappen combineren met scriptstappen in PowerShell of Node, en in Python als dat op je pc staat",
+      "browser": "De ingebouwde browser",
+      "editor": "De bestandseditor, en de wijzigingen en geschiedenis van je project met git"
+    },
+    "outTitle": "Nog niet in de bèta",
+    "out": {
+      "providers": "Codex en andere AI-aanbieders. De bèta werkt met Claude Code.",
+      "mac": "Vergaderingen, agenda, telefoon en Live Share",
+      "explore": "Explore en routines delen",
+      "arm": "Pc's met een ARM-processor, zoals Snapdragon-laptops",
+      "updates": "Automatische updates"
+    },
+    "outNote": "Misschien zie je in de app al knoppen voor een paar hiervan. Op Windows zijn ze nog niet klaar.",
+    "updatesTitle": "Updates en goed om te weten",
+    "updatesBody": "De bèta werkt zichzelf niet bij. Nieuwe versies verschijnen op deze pagina: sluit Toone af en voer het nieuwe installatieprogramma uit over het oude. Je projecten en gesprekken blijven bewaard. Als je het venster sluit, blijft Toone naast de klok draaien; klik daar met de rechtermuisknop op het pictogram en kies Quit Toone om af te sluiten.",
+    "testFolder": "Claude werkt met echte bestanden in je project. Zolang Toone voor Windows in bèta is, begin je het best met een testmap of een project dat in git staat.",
+    "reportTitle": "Een probleem melden",
+    "reportBody": "Mail naar <mail>{email}</mail> wat je deed, wat je verwachtte en wat er in plaats daarvan gebeurde. Een schermafbeelding helpt (Windows-toets + Shift + S), net als je Windows-versie en de versie van Toone. Stuur geen wachtwoorden, API-sleutels of andere gevoelige gegevens.",
+    "privacyTitle": "Privacy",
+    "privacyBody": "Toone bewaart je gesprekken, routines en instellingen op je pc. Als Claude werkt, gaat wat het leest naar Anthropic, onder je eigen Claude-account en de voorwaarden daarvan, net als wanneer je Claude Code los gebruikt. De server van Toone ontvangt je accountgegevens wanneer je je aanmeldt, niet je gesprekken of bestanden. De details staan in het <privacy>privacybeleid</privacy> (in het Engels)."
   }
 }

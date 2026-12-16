@@ -768,7 +768,8 @@
           "body": "Jeder Schritt erscheint live im Graphen, mit dem, was er getan hat und warum er angehalten hat. Schritte, die senden, posten oder zahlen, können auf Ihr OK warten."
         }
       }
-    }
+    },
+    "alsoWindows": "Auch für Windows (Beta)"
   },
   "privacyChoices": {
     "title": "Cookies und Analyse",
@@ -793,7 +794,8 @@
     "contact": "Kontakt",
     "rights": "Alle Rechte vorbehalten.",
     "featuredOn": "Vorgestellt auf",
-    "compare": "Vergleich"
+    "compare": "Vergleich",
+    "windows": "Windows (Beta)"
   },
   "meta": {
     "siteTitle": "Toone | Routinen aus Skripten und KI-Agenten, auf Ihrem Mac",
@@ -1375,5 +1377,71 @@
     "missingTitle": "Dieser Link ist nicht aktiv",
     "missingSub": "Er ist vielleicht abgelaufen. Du kannst Toone trotzdem ausprobieren.",
     "error": "Dieser Link konnte nicht geöffnet werden. Versuche es gleich noch einmal."
+  },
+  "windowsPage": {
+    "metaTitle": "Toone für Windows (Beta): herunterladen und installieren",
+    "metaDescription": "Toone für Windows ist in der öffentlichen Beta. Machen Sie aus wiederkehrender Arbeit Routinen auf Ihrem PC, mit Claude Code. Voraussetzungen, Installation und was die Beta enthält.",
+    "eyebrow": "Öffentliche Beta",
+    "title": "Toone für Windows",
+    "subtitle": "Machen Sie aus der Arbeit, die immer wiederkommt, Routinen auf Ihrem PC. Skripte führen die Schritte aus, die sich nie ändern, und Claude übernimmt nur die, die Urteilsvermögen brauchen, mit Ihrem eigenen Claude-Code-Plan.",
+    "download": "Für Windows herunterladen (Beta)",
+    "requirementShort": "Windows 11, 64 Bit, Intel oder AMD",
+    "version": "Version {version}",
+    "sha256Label": "SHA-256",
+    "macLink": "Sie nutzen einen Mac? Toone für Mac",
+    "needTitle": "Was Sie brauchen",
+    "need": {
+      "windows": "Einen PC mit Windows 11, 64 Bit, und einem Intel- oder AMD-Prozessor.",
+      "claude": "Claude Code, installiert und angemeldet, bevor Sie Toone installieren. Dafür brauchen Sie einen bezahlten Claude-Plan (Pro, Max, Team oder Enterprise) oder ein Claude-Console-Konto. Zum Installieren öffnen Sie PowerShell und führen aus:",
+      "claudeAfter": "Öffnen Sie dann ein neues PowerShell-Fenster, tippen Sie claude, drücken Sie Enter und melden Sie sich an.",
+      "account": "Ein Toone-Konto. Sie können es beim ersten Öffnen in der App anlegen.",
+      "git": "<git>Git für Windows</git>, empfohlen. Toone zeigt damit die Änderungen und den Verlauf Ihres Projekts."
+    },
+    "installTitle": "In vier Schritten installiert",
+    "steps": {
+      "1": {
+        "title": "Installer herunterladen",
+        "body": "Klicken Sie auf „Für Windows herunterladen (Beta)“. Meldet Ihr Browser, dass die Datei nicht häufig heruntergeladen wird, wählen Sie „Beibehalten“. In Edge: auf die drei Punkte neben der Warnung klicken, dann „Beibehalten“, dann „Trotzdem beibehalten“."
+      },
+      "2": {
+        "title": "Öffnen und „Trotzdem ausführen“ wählen",
+        "body": "Windows zeigt ein blaues Fenster: „Der Computer wurde durch Windows geschützt“. Klicken Sie auf „Weitere Informationen“, dann auf „Trotzdem ausführen“."
+      },
+      "3": {
+        "title": "Dem Installer folgen",
+        "body": "Er installiert Toone nur für Ihr Windows-Benutzerkonto und fragt nicht nach einem Administratorpasswort."
+      },
+      "4": {
+        "title": "Toone öffnen und anmelden",
+        "body": "Sie finden Toone im Startmenü. Die Einrichtung führt Sie durch Konto, Claude Code und einen Projektordner."
+      }
+    },
+    "warningTitle": "Warum Windows warnt",
+    "warningBody": "Der Beta-Installer ist noch nicht code-signiert. An der Signatur erkennt Windows, wer eine App veröffentlicht hat, deshalb zeigt es diese Warnung vorerst, bevor der Installer startet. Sie bedeutet, dass Windows den Herausgeber noch nicht kennt, nicht, dass es in der Datei ein Problem gefunden hat. Laden Sie Toone nur von dieser Seite herunter.",
+    "checksumBody": "Zum Prüfen vergleichen Sie den SHA-256 der Datei mit dem oben angegebenen. Führen Sie in PowerShell in Ihrem Download-Ordner aus:",
+    "inTitle": "In der Beta",
+    "in": {
+      "signin": "Anmeldung mit Ihrem Toone-Konto",
+      "chat": "Chat mit Claude Code in Ihrem Projektordner. Claude fragt, bevor es eine Datei ändert oder einen Befehl ausführt, außer Sie wählen einen Modus, der das erlaubt.",
+      "routines": "Routinen, die Claude-Schritte mit Skript-Schritten in PowerShell oder Node verbinden, und in Python, wenn es auf Ihrem PC installiert ist",
+      "browser": "Der eingebaute Browser",
+      "editor": "Der Datei-Editor sowie Änderungen und Verlauf Ihres Projekts mit Git"
+    },
+    "outTitle": "Noch nicht in der Beta",
+    "out": {
+      "providers": "Codex und andere KI-Anbieter. Die Beta arbeitet mit Claude Code.",
+      "mac": "Meetings, Kalender, Telefon und Live Share",
+      "explore": "Explore und das Teilen von Routinen",
+      "arm": "PCs mit ARM-Prozessor, etwa Snapdragon-Laptops",
+      "updates": "Automatische Updates"
+    },
+    "outNote": "Für einige davon sehen Sie vielleicht schon Schaltflächen in der App. Unter Windows sind sie noch nicht fertig.",
+    "updatesTitle": "Updates und gut zu wissen",
+    "updatesBody": "Die Beta aktualisiert sich nicht selbst. Neue Versionen erscheinen auf dieser Seite: Beenden Sie Toone und führen Sie den neuen Installer über der alten Version aus. Ihre Projekte und Unterhaltungen bleiben erhalten. Wenn Sie das Fenster schließen, läuft Toone neben der Uhr weiter; zum Beenden klicken Sie dort mit der rechten Maustaste auf das Symbol und wählen „Quit Toone“.",
+    "testFolder": "Claude arbeitet mit echten Dateien in Ihrem Projekt. Solange Toone für Windows in der Beta ist, beginnen Sie mit einem Testordner oder einem Projekt, das in Git gesichert ist.",
+    "reportTitle": "Ein Problem melden",
+    "reportBody": "Schreiben Sie an <mail>{email}</mail>: was Sie getan haben, was Sie erwartet haben und was stattdessen passiert ist. Ein Screenshot hilft (Windows-Taste + Umschalt + S), ebenso Ihre Windows-Version und die Version von Toone. Senden Sie keine Passwörter, API-Schlüssel oder andere sensible Daten.",
+    "privacyTitle": "Datenschutz",
+    "privacyBody": "Toone speichert Ihre Unterhaltungen, Routinen und Einstellungen auf Ihrem PC. Wenn Claude arbeitet, geht das, was es liest, an Anthropic, unter Ihrem eigenen Claude-Konto und dessen Bedingungen, wie wenn Sie Claude Code allein nutzen. Der Server von Toone erhält bei der Anmeldung Ihre Kontodaten, nicht Ihre Unterhaltungen oder Dateien. Die Einzelheiten stehen in der <privacy>Datenschutzerklärung</privacy> (auf Englisch)."
   }
 }

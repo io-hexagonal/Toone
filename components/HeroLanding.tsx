@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/lib/navigation";
 import CreateAccountLink from "@/components/CreateAccountLink";
+import WindowsBetaLink from "@/components/WindowsBetaLink";
 import MagneticPull from "@/components/MagneticPull";
 import { CLAUDE_SPARK } from "@/components/SupportBand";
 import type { LandingAudience } from "@/components/LandingAudienceBar";
@@ -175,6 +176,25 @@ export default async function HeroLanding({ audience = "business" }: Props) {
             /* The one button: .holo-btn (app/globals.css), hero size. */
             .hl-cta { will-change: translate; }
 
+            /* Under the button: the Windows beta, a quiet text link. On a
+               Windows PC it becomes a small chip, so it is easy to find;
+               the Mac button above never changes. */
+            .hl-windows {
+              display: inline-flex; align-items: center; gap: 7px; margin-top: 16px;
+              padding: 5px 12px; border-radius: 999px; border: 1px solid transparent;
+              color: rgba(29,28,25,0.66); font-size: 14px; font-weight: 500;
+              text-decoration: underline; text-decoration-color: rgba(29,28,25,0.28);
+              text-underline-offset: 3px;
+              transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+            }
+            .hl-windows:hover { color: #1d1c19; text-decoration-color: currentColor; }
+            .hl-windows .windows-glyph { width: 12px; height: 12px; flex: none; }
+            .hl-windows[data-windows-visitor] {
+              color: #1d1c19; font-weight: 600; text-decoration: none;
+              background: rgba(255,255,255,0.85); border-color: rgba(29,28,25,0.16);
+            }
+            .hl-windows[data-windows-visitor]:hover { border-color: rgba(29,28,25,0.34); background: #fff; }
+
             /* --- trust row --- */
             .hl-badges {
               display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
@@ -306,6 +326,9 @@ export default async function HeroLanding({ audience = "business" }: Props) {
           <CreateAccountLink className="hl-cta holo-btn" placement="hero">
             {t("heroCreate")}
           </CreateAccountLink>
+          <WindowsBetaLink className="hl-windows" placement="hero">
+            {t("alsoWindows")}
+          </WindowsBetaLink>
 
           <ul className="hl-badges">
             <li>

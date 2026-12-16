@@ -768,7 +768,8 @@
           "body": "Cada paso se ve en directo en el grafo, con lo que hizo y por qué se detuvo. Los pasos que envían, publican o pagan pueden esperar tu visto bueno."
         }
       }
-    }
+    },
+    "alsoWindows": "También en Windows (beta)"
   },
   "privacyChoices": {
     "title": "Cookies y análisis",
@@ -793,7 +794,8 @@
     "contact": "Contacto",
     "rights": "Todos los derechos reservados.",
     "featuredOn": "Destacado en",
-    "compare": "Comparativa"
+    "compare": "Comparativa",
+    "windows": "Windows (beta)"
   },
   "meta": {
     "siteTitle": "Toone | Rutinas que combinan scripts y agentes de IA, en tu Mac",
@@ -1375,5 +1377,71 @@
     "missingTitle": "Este enlace no está activo",
     "missingSub": "Puede que haya terminado. Aun así puedes probar Toone.",
     "error": "No pudimos abrir este enlace. Inténtalo de nuevo en un momento."
+  },
+  "windowsPage": {
+    "metaTitle": "Toone para Windows (beta): descarga e instalación",
+    "metaDescription": "Toone para Windows está en beta pública. Convierte el trabajo que repites en rutinas en tu PC, con Claude Code. Requisitos, pasos de instalación y qué incluye la beta.",
+    "eyebrow": "Beta pública",
+    "title": "Toone para Windows",
+    "subtitle": "Convierte el trabajo que se repite en rutinas en tu PC. Los scripts ejecutan los pasos que nunca cambian y Claude se encarga solo de los que requieren criterio, con tu propio plan de Claude Code.",
+    "download": "Descargar para Windows (beta)",
+    "requirementShort": "Windows 11, 64 bits, Intel o AMD",
+    "version": "Versión {version}",
+    "sha256Label": "SHA-256",
+    "macLink": "¿Usas Mac? Descarga Toone para Mac",
+    "needTitle": "Qué necesitas",
+    "need": {
+      "windows": "Un PC con Windows 11 de 64 bits y un procesador Intel o AMD.",
+      "claude": "Claude Code, instalado y con la sesión iniciada, antes de instalar Toone. Necesita un plan de pago de Claude (Pro, Max, Team o Enterprise) o una cuenta de Claude Console. Para instalarlo, abre PowerShell y ejecuta:",
+      "claudeAfter": "Después abre una ventana nueva de PowerShell, escribe claude, pulsa Intro e inicia sesión.",
+      "account": "Una cuenta de Toone. Puedes crearla en la aplicación la primera vez que la abras.",
+      "git": "<git>Git para Windows</git>, recomendado. Toone lo usa para mostrar los cambios y el historial de tu proyecto."
+    },
+    "installTitle": "Instalación en cuatro pasos",
+    "steps": {
+      "1": {
+        "title": "Descarga el instalador",
+        "body": "Haz clic en Descargar para Windows (beta). Si tu navegador avisa de que el archivo no se descarga con frecuencia, elige Conservar. En Edge: haz clic en los tres puntos junto al aviso, luego en Conservar y después en Conservar de todos modos."
+      },
+      "2": {
+        "title": "Ábrelo y elige Ejecutar de todas formas",
+        "body": "Windows muestra un recuadro azul: «Windows protegió su PC». Haz clic en Más información y luego en Ejecutar de todas formas."
+      },
+      "3": {
+        "title": "Sigue el instalador",
+        "body": "Instala Toone solo para tu usuario de Windows y no pide contraseña de administrador."
+      },
+      "4": {
+        "title": "Abre Toone e inicia sesión",
+        "body": "Busca Toone en el menú Inicio. La configuración te guía por tu cuenta, Claude Code y una carpeta de proyecto."
+      }
+    },
+    "warningTitle": "Por qué Windows muestra un aviso",
+    "warningBody": "El instalador de la beta aún no tiene firma de código. La firma es como Windows reconoce quién publicó una aplicación, así que por ahora muestra este aviso antes de ejecutar el instalador. Significa que Windows todavía no reconoce al editor, no que haya encontrado un problema en el archivo. Descarga Toone solo desde esta página.",
+    "checksumBody": "Para comprobar el archivo, compara su SHA-256 con el de arriba. En PowerShell, dentro de tu carpeta Descargas, ejecuta:",
+    "inTitle": "En la beta",
+    "in": {
+      "signin": "Inicio de sesión con tu cuenta de Toone",
+      "chat": "Chat con Claude Code en la carpeta de tu proyecto. Pregunta antes de cambiar un archivo o ejecutar un comando, salvo que elijas un modo que lo permita.",
+      "routines": "Rutinas que combinan pasos de Claude con pasos de script en PowerShell o Node, y en Python si está instalado en tu PC",
+      "browser": "El navegador integrado",
+      "editor": "El editor de archivos, y los cambios y el historial de tu proyecto con git"
+    },
+    "outTitle": "Aún no en la beta",
+    "out": {
+      "providers": "Codex y otros proveedores de IA. La beta funciona con Claude Code.",
+      "mac": "Reuniones, calendario, teléfono y Live Share",
+      "explore": "Explore y compartir rutinas",
+      "arm": "PC con procesador ARM, como los portátiles Snapdragon",
+      "updates": "Actualizaciones automáticas"
+    },
+    "outNote": "Puede que veas botones de algunas de estas funciones en la aplicación. Todavía no están listas en Windows.",
+    "updatesTitle": "Actualizaciones y conviene saber",
+    "updatesBody": "La beta no se actualiza sola. Las versiones nuevas se publican en esta página: cierra Toone y ejecuta el nuevo instalador encima del anterior. Tus proyectos y conversaciones se conservan. Al cerrar la ventana, Toone sigue abierto junto al reloj; para salir, haz clic derecho en su icono y elige Quit Toone.",
+    "testFolder": "Claude trabaja con los archivos reales de tu proyecto. Mientras Toone para Windows esté en beta, empieza con una carpeta de prueba o un proyecto guardado en git.",
+    "reportTitle": "Informar de un problema",
+    "reportBody": "Escribe a <mail>{email}</mail> con lo que hiciste, lo que esperabas y lo que pasó en su lugar. Una captura de pantalla ayuda (tecla Windows + Mayús + S), igual que tu versión de Windows y la de Toone. No envíes contraseñas, claves de API ni otros datos sensibles.",
+    "privacyTitle": "Privacidad",
+    "privacyBody": "Toone guarda tus conversaciones, rutinas y ajustes en tu PC. Cuando Claude trabaja, lo que lee va a Anthropic con tu propia cuenta de Claude y sus condiciones, igual que cuando usas Claude Code por tu cuenta. El servidor de Toone recibe los datos de tu cuenta al iniciar sesión, no tus conversaciones ni tus archivos. Los detalles están en la <privacy>política de privacidad</privacy> (en inglés)."
   }
 }
