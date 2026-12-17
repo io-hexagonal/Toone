@@ -333,7 +333,7 @@
   "landing": {
     "personal": {
       "heroTitle": "Utilisez votre IA <accent>comme un pro.</accent>",
-      "heroTag": "Toone transforme votre travail en workflows agentiques complexes, réutilisables et économiques. <b>Des scripts exécutent les étapes qui ne changent jamais</b>, sans consommer de tokens, pour que votre abonnement IA aille plus loin.",
+      "heroTag": "Toone transforme votre travail en workflows agentiques complexes, réutilisables et économiques.\n<b>Des scripts exécutent les étapes qui ne changent jamais</b>, sans consommer de tokens, pour que votre abonnement IA aille plus loin.",
       "featuresTitle": "Tout ce dont vos agents ont besoin pour faire le travail",
       "featuresSub": "Un espace pour vos agents, vos processus et vos résultats.",
       "seeAllFeatures": "Voir toutes les fonctionnalités",

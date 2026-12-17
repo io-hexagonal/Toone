@@ -130,15 +130,13 @@ export default async function HeroLanding({ audience = "business" }: Props) {
               color: #1d1c19; text-wrap: balance;
               margin-bottom: 26px;
             }
-            /* The emphasised phrase is plain ink, like the line above it. */
-            .hl-accent-node {
-              /* Its own line, shrunk to the phrase and centred. */
-              position: relative; display: table; margin: 0.1em auto 0;
-            }
-            .hl-accent { display: inline-block; color: #1d1c19; }
+            /* The emphasised phrase is plain ink, like the rest, and stays in the
+               sentence: one line where it fits, balanced wrapping where not. */
+            .hl-accent-node { display: inline; }
+            .hl-accent { color: #1d1c19; }
             /* A long phrase (other languages) wraps, so it stays in the
                sentence as plain ink. */
-            .hl-accent-long { display: block; color: #1d1c19; }
+            .hl-accent-long { color: #1d1c19; }
 
             .hl-tag {
               color: rgba(29,28,25,0.66); font-size: clamp(17px, 1.45vw, 20px); line-height: 1.55;
