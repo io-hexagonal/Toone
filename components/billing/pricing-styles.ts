@@ -60,24 +60,25 @@ export const PRICING_CSS = `
             }
             /* Always on its own line under the price, so no card wraps differently from its neighbour. */
             .pricing-per { display: block; margin-top: 4px; color: rgba(255,255,255,0.5); font-size: 14px; white-space: nowrap; }
-            /* The struck-through price and its badge: one quiet line above the price. */
-            .pricing-ref { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; min-height: 24px; }
+            /* The price before the offer sits right beside the new one, on its baseline. */
             .pricing-before {
-              color: rgba(255,255,255,0.5);
-              font-size: 18px; font-weight: 600; letter-spacing: -0.02em;
-              text-decoration-thickness: 1.5px;
+              color: rgba(255,255,255,0.5); margin-right: 1px;
+              font-size: 19px; font-weight: 600; letter-spacing: -0.02em;
+              text-decoration-thickness: 2px;
             }
             /* How much the price is under its struck-through reference: a small cream pill on the price's line. */
             .pricing-off {
-              padding: 4px 9px; border-radius: 999px;
+              display: inline-block; vertical-align: 8px; padding: 4px 6px; border-radius: 999px;
               background: #f0ede6; color: #1d1c19; white-space: nowrap;
-              font-size: 10px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase;
+              font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
             }
+            /* The struck-through price, the price and the badge stay on one line in every card. */
+            .pricing-price { white-space: nowrap; }
             /* When the offer ends: quiet, on the line the other cards use for "per month". */
             .pricing-was { margin: -4px 0 10px; color: rgba(255,255,255,0.5); font-size: 14px; }
             .pricing-desc { color: rgba(255,255,255,0.56); font-size: 15px; line-height: 1.55; margin: 0 0 26px; }
             .pricing-button {
-              margin-top: auto; display: flex; justify-content: center; align-items: center;
+              margin-top: auto; display: flex; justify-content: center; align-items: center; text-align: center;
               border-radius: 12px; padding: 14px 18px; border: 0;
               background: #f0ede6; color: #1d1c19; text-decoration: none;
               font: inherit; font-weight: 650; cursor: pointer; transition: transform 0.16s ease;
@@ -117,6 +118,12 @@ export const PRICING_CSS = `
               color: rgba(255,255,255,0.48); font-size: 12.5px; line-height: 1.7;
             }
             .pricing-terms a { color: rgba(255,255,255,0.8); text-underline-offset: 3px; }
+            /* Three narrow cards side by side: a smaller price keeps the struck-through price and the badge on its line. */
+            @media (min-width: 861px) and (max-width: 1100px) {
+              .pricing-grid:not(.pricing-grid--entry) .pricing-card { padding: 24px 20px; }
+              .pricing-grid:not(.pricing-grid--entry) .pricing-amount { font-size: 28px; }
+              .pricing-grid:not(.pricing-grid--entry) .pricing-before { font-size: 16px; }
+            }
             @media (max-width: 860px) {
               .pricing-grid { grid-template-columns: 1fr; }
               .pricing-card { min-height: 0; }
@@ -164,6 +171,13 @@ export const PRICING_CSS = `
             .pricing-fineprint .pricing-terms { margin-top: 14px; }
             .pricing-redeem { margin: 26px 0 0; text-align: center; color: rgba(255,255,255,0.62); font-size: 14px; }
             .pricing-redeem a { color: rgba(255,255,255,0.92); text-underline-offset: 3px; }
+            /* Four cards side by side: the same smaller price, for the same reason. */
+            @media (min-width: 1041px) {
+              .pricing-grid--entry .pricing-card { padding: 24px 18px; }
+              .pricing-grid--entry .pricing-amount { font-size: 24px; }
+              .pricing-grid--entry .pricing-before { font-size: 14px; }
+              .pricing-grid--entry .pricing-off { vertical-align: 4px; }
+            }
             @media (max-width: 1040px) { .pricing-grid--entry { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
             @media (max-width: 860px) { .pricing-grid--entry { grid-template-columns: 1fr; } }
           `;

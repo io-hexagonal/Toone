@@ -89,10 +89,13 @@ test("with checkout on, the plans render in order with the disclosures", () => {
   assert.ok(order.every((at) => at >= 0) && order[0] < order[1] && order[1] < order[2], "monthly, yearly, lifetime");
   // Each plan: its struck-through reference price, then the price charged.
   const card = (before: string, off: string, amount: string) => new RegExp(
-    `<span class="pricing-ref"><s class="pricing-before">${before}</s><span class="pricing-off">${off}% off</span></span><span class="pricing-amount">${amount}</span>`);
+    `<s class="pricing-before">${before}</s> <span class="pricing-amount">${amount}</span> <span class="pricing-off">−${off}%</span>`);
   assert.match(html, card("€40", "57", "€17"));
   assert.match(html, card("€204", "20", "€163\\.20"));
-  assert.match(html, card("€360", "81", "€67"));
+  // Lifetime is sold on AppSumo, in US dollars for every visitor, and its button goes there.
+  assert.match(html, card("\\$360", "81", "\\$67"));
+  assert.match(html, /<a class="pricing-button" href="https:\/\/appsumo\.com\/pl\/dqCSEZkGYF\/" target="_blank" rel="noopener"[^>]*>Get Lifetime on AppSumo<\/a>/);
+  assert.match(html, /Pay once on AppSumo, in US dollars, and redeem your code here\./);
   assert.match(html, /About €13\.60 a month/);
   assert.match(html, /Prices include VAT where applicable\. Checkout may show the price in your local currency, with any tax that applies there; it shows the exact amount before you pay\./);
   assert.match(html, /renew automatically until you cancel/);
@@ -101,7 +104,7 @@ test("with checkout on, the plans render in order with the disclosures", () => {
   assert.doesNotMatch(html, /refunded in full|first purchase/, "no automatic full refund is promised");
   assert.match(html, /href="\/en\/terms#toone-pro"/);
   // The session is only known in the browser: no buy button in the server HTML.
-  assert.doesNotMatch(html, /Get (Monthly|Yearly|Lifetime)/);
+  assert.doesNotMatch(html, /Get (Monthly|Yearly|Lifetime)</);
   // ...and no placeholder text either: the pending buttons are labelled for
   // screen readers only, so crawlers read no "Checking your account…" (A10).
   assert.doesNotMatch(html, />Checking your account…</);
