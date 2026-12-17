@@ -5,11 +5,11 @@ import { TOONE_PRO_FREE_ROUTINE_CREATIONS } from "@/lib/legal/terms";
 
 /**
  * Closing ask before the FAQ: start small. On the hero's dot field, one headline, three plain facts
- * that take the risk out of trying (free routines, unlimited runs, the AI
- * plan you already have), the primary button (same destination and
+ * that take the risk out of trying (the AI plan you already have first,
+ * then unlimited runs and free routines), set large as three chips, the primary button (same destination and
  * analytics event as the hero's) and a quieter way in.
  */
-const FACTS = ["free", "runs", "plan"] as const;
+const FACTS = ["plan", "runs", "free"] as const;
 
 export default async function ClosingCtaBand() {
   const t = await getTranslations("landing.closing");
@@ -63,11 +63,14 @@ export default async function ClosingCtaBand() {
             }
             .cta-sub { color: rgba(29,28,25,0.64); font-size: 17.5px; line-height: 1.55; max-width: 52ch; margin: 0 auto 26px; text-wrap: balance; }
             .cta-facts {
-              display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px;
-              list-style: none; margin: 0 0 30px; padding: 0;
+              display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px;
+              list-style: none; margin: 0 0 34px; padding: 0;
             }
-            .cta-facts li { display: inline-flex; align-items: center; gap: 7px; color: rgba(29,28,25,0.78); font-size: 15px; font-weight: 500; }
-            .cta-facts svg { width: 13px; height: 13px; color: rgba(29,28,25,0.55); }
+            .cta-facts li { display: inline-flex; align-items: center; gap: 9px; color: #1d1c19; font-size: 18px; font-weight: 600; letter-spacing: -0.01em;
+              padding: 12px 20px; border-radius: 999px; background: #fff; box-shadow: var(--e1);
+            }
+            .cta-facts svg { width: 16px; height: 16px; color: var(--season-ink, #1d1c19); }
+            @media (max-width: 640px) { .cta-facts li { font-size: 16px; padding: 10px 16px; } }
             .cta-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; }
 
           `,

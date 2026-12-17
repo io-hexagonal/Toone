@@ -116,6 +116,15 @@ export async function TooneLandingPage({
               color: rgba(29,28,25,0.62); font-size: 17.5px; line-height: 1.55;
               max-width: 60ch; margin-bottom: clamp(32px, 3.4vw, 48px); text-wrap: pretty;
             }
+            /* Every other section sits on a deeper band, edge to edge, so
+               the page reads as separate parts and not one long slab. */
+            .section.bd, .section.resource-preview { padding-bottom: clamp(72px, 8vw, 104px); }
+            .section:has(+ .section.bd), .section:has(+ .section.resource-preview) { padding-bottom: clamp(56px, 6vw, 80px); }
+            .section.bd::before, .section.resource-preview::before {
+              content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
+              width: 100vw; transform: translateX(-50%); z-index: -1;
+              background: #e6e2d8;
+            }
             /* Plain text links on the page: underlined, never an arrow. */
             .text-link {
               color: #1d1c19; font-size: 15.5px; font-weight: 500; text-decoration: underline;
