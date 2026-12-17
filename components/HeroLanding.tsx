@@ -131,10 +131,7 @@ export default async function HeroLanding({ audience = "business" }: Props) {
               margin-bottom: 26px;
             }
             /* The emphasised phrase sits in a dark chip with a repeat icon,
-               tilted slightly, and a small straight routine graph branches off it:
-               two step cards on dashed edges. The graph hangs outside the
-               chip (absolute), so the phrase stays centred; it is hidden
-               where there is no room beside the chip. */
+               tilted slightly. */
             .hl-accent-node {
               /* Its own line, shrunk to the chip and centred. */
               position: relative; display: table; margin: 0.1em auto 0;
@@ -146,14 +143,6 @@ export default async function HeroLanding({ audience = "business" }: Props) {
               transform: rotate(-1.5deg);
             }
             .hl-accent-icon { width: 0.62em; height: 0.62em; flex: none; }
-            .hl-accent-graph {
-              /* Straight, not tilted with the chip. The tilt lifts the chip's
-                 right edge a little, so the graph sits slightly higher. */
-              position: absolute; left: 100%; top: calc(50% - 0.07em); transform: translateY(-50%);
-              width: 1.6em; height: 1.1em; overflow: visible; pointer-events: none;
-              color: var(--season-ink, #1d1c19);
-            }
-            @media (max-width: 900px) { .hl-accent-graph { display: none; } }
             /* A long phrase (other languages) wraps: a chip would stretch to
                the full width, so it gets a plain dark highlight per line. */
             .hl-accent-long {
@@ -301,12 +290,6 @@ export default async function HeroLanding({ audience = "business" }: Props) {
                     </svg>
                     {chunks}
                   </span>
-                  <svg className="hl-accent-graph" viewBox="0 0 64 44" fill="none" stroke="currentColor"
-                    strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                    <path d="M0 22h8c6 0 7-12 14-12h10M8 22c6 0 7 12 14 12h10" strokeDasharray="3.5 3.5" />
-                    <rect x="34" y="4" width="28" height="12" rx="3.6" fill="#f9f8f5" />
-                    <rect x="34" y="28" width="28" height="12" rx="3.6" fill="currentColor" />
-                  </svg>
                 </span>
               ),
             })}
