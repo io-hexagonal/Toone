@@ -64,7 +64,7 @@ const THEMES: Partial<Record<SeasonalThemeId, SeasonalTheme>> = {
       { text: "Black Friday Week" },
       { text: "80% off Toone Lifetime", hot: true },
       { text: "Pay once, keep Toone for good" },
-      { text: "Hand off the work that comes back every week" },
+      { text: "Use your AI like a pro" },
       { text: "Claim 80% off →", hot: true },
     ],
     href: "/pricing",
@@ -82,12 +82,12 @@ const THEMES: Partial<Record<SeasonalThemeId, SeasonalTheme>> = {
   xmas: {
     id: "xmas",
     // The strip names no amount: the pricing page shows each visitor's currency.
-    label: "Xmas Sale: Toone Lifetime at its launch price",
+    label: "Winter Sale: Toone Lifetime at its launch price",
     strip: [
-      { text: "Xmas Sale" },
+      { text: "Winter Sale" },
       { text: "Toone Lifetime at its launch price", hot: true },
       { text: "Pay once, keep Toone for good" },
-      { text: "Hand off the work that comes back every week" },
+      { text: "Use your AI like a pro" },
       { text: "See the prices →", hot: true },
     ],
     href: "/pricing",

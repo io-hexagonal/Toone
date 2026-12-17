@@ -1,7 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/lib/navigation";
 import CreateAccountLink from "@/components/CreateAccountLink";
-import WindowsBetaLink from "@/components/WindowsBetaLink";
+import { WindowsGlyph } from "@/components/WindowsBetaLink";
+import AppleLogo from "@/components/AppleLogo";
 import MagneticPull from "@/components/MagneticPull";
 import { CLAUDE_SPARK } from "@/components/SupportBand";
 import type { LandingAudience } from "@/components/LandingAudienceBar";
@@ -68,7 +69,7 @@ function ClaudeSpark() {
   );
 }
 
-/** Longer emphasised phrases wrap, so they get a highlight instead of the chip. */
+/** Longer emphasised phrases wrap, so they stay in the sentence and do not take their own line. */
 const ACCENT_CHIP_MAX = 18;
 
 export default async function HeroLanding({ audience = "business" }: Props) {
@@ -129,45 +130,21 @@ export default async function HeroLanding({ audience = "business" }: Props) {
               color: #1d1c19; text-wrap: balance;
               margin-bottom: 26px;
             }
-            /* The emphasised phrase sits in a dark chip with a repeat icon,
-               tilted slightly, and a small straight routine graph branches off it:
-               two step cards on dashed edges. The graph hangs outside the
-               chip (absolute), so the phrase stays centred; it is hidden
-               where there is no room beside the chip. */
-            .hl-accent-node {
-              /* Its own line, shrunk to the chip and centred. */
-              position: relative; display: table; margin: 0.1em auto 0;
-            }
-            .hl-accent {
-              display: inline-flex; align-items: center; gap: 0.22em;
-              padding: 0.02em 0.32em 0.06em 0.26em; border-radius: 0.24em;
-              background: var(--season-ink, #1d1c19); color: var(--season-on-ink, #f9f8f5);
-              transform: rotate(-1.5deg);
-            }
-            .hl-accent-icon { width: 0.62em; height: 0.62em; flex: none; }
-            .hl-accent-graph {
-              /* Straight, not tilted with the chip. The tilt lifts the chip's
-                 right edge a little, so the graph sits slightly higher. */
-              position: absolute; left: 100%; top: calc(50% - 0.07em); transform: translateY(-50%);
-              width: 1.6em; height: 1.1em; overflow: visible; pointer-events: none;
-              color: var(--season-ink, #1d1c19);
-            }
-            @media (max-width: 900px) { .hl-accent-graph { display: none; } }
-            /* A long phrase (other languages) wraps: a chip would stretch to
-               the full width, so it gets a plain dark highlight per line. */
-            .hl-accent-long {
-              background: var(--season-ink, #1d1c19); color: var(--season-on-ink, #f9f8f5);
-              padding: 0 0.18em 0.04em; border-radius: 0.18em;
-              -webkit-box-decoration-break: clone; box-decoration-break: clone;
-            }
+            /* The emphasised phrase is plain ink, like the rest, and stays in the
+               sentence: one line where it fits, balanced wrapping where not. */
+            .hl-accent-node { display: inline; }
+            .hl-accent { color: #1d1c19; }
+            /* A long phrase (other languages) wraps, so it stays in the
+               sentence as plain ink. */
+            .hl-accent-long { color: #1d1c19; }
 
             .hl-tag {
               color: rgba(29,28,25,0.66); font-size: clamp(17px, 1.45vw, 20px); line-height: 1.55;
               max-width: 40ch; margin-bottom: 34px; text-wrap: balance;
               white-space: pre-line;
             }
-            /* No second accent: the dotted line is the only emphasis. */
-            .hl-tag strong { color: inherit; font-weight: inherit; }
+            /* One phrase in the line is set in ink and bold. */
+            .hl-tag strong { color: #1d1c19; font-weight: 600; }
             .hl-language {
               max-width: 46ch; margin: -18px 0 28px; color: rgba(29,28,25,0.6);
               font-size: 12.5px; line-height: 1.5;
@@ -176,9 +153,8 @@ export default async function HeroLanding({ audience = "business" }: Props) {
             /* The one button: .holo-btn (app/globals.css), hero size. */
             .hl-cta { will-change: translate; }
 
-            /* Under the button: the Windows beta, a quiet text link. On a
-               Windows PC it becomes a small chip, so it is easy to find;
-               the Mac button above never changes. */
+            /* Under the button: both platforms, a quiet text link to the
+               prices. */
             .hl-windows {
               display: inline-flex; align-items: center; gap: 7px; margin-top: 16px;
               padding: 5px 12px; border-radius: 999px; border: 1px solid transparent;
@@ -189,11 +165,8 @@ export default async function HeroLanding({ audience = "business" }: Props) {
             }
             .hl-windows:hover { color: #1d1c19; text-decoration-color: currentColor; }
             .hl-windows .windows-glyph { width: 12px; height: 12px; flex: none; }
-            .hl-windows[data-windows-visitor] {
-              color: #1d1c19; font-weight: 600; text-decoration: none;
-              background: rgba(255,255,255,0.85); border-color: rgba(29,28,25,0.16);
-            }
-            .hl-windows[data-windows-visitor]:hover { border-color: rgba(29,28,25,0.34); background: #fff; }
+            .hl-platform-apple { display: inline-flex; flex: none; }
+            .hl-platform-apple svg { width: 12px; height: 14px; fill: currentColor; position: relative; top: -1px; }
 
             /* --- trust row --- */
             .hl-badges {
@@ -297,19 +270,8 @@ export default async function HeroLanding({ audience = "business" }: Props) {
               ) : (
                 <span className="hl-accent-node">
                   <span className="hl-accent">
-                    <svg className="hl-accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M17 2l4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" />
-                      <path d="M7 22l-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" />
-                    </svg>
                     {chunks}
                   </span>
-                  <svg className="hl-accent-graph" viewBox="0 0 64 44" fill="none" stroke="currentColor"
-                    strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                    <path d="M0 22h8c6 0 7-12 14-12h10M8 22c6 0 7 12 14 12h10" strokeDasharray="3.5 3.5" />
-                    <rect x="34" y="4" width="28" height="12" rx="3.6" fill="#f9f8f5" />
-                    <rect x="34" y="28" width="28" height="12" rx="3.6" fill="currentColor" />
-                  </svg>
                 </span>
               ),
             })}
@@ -326,9 +288,11 @@ export default async function HeroLanding({ audience = "business" }: Props) {
           <CreateAccountLink className="hl-cta holo-btn" placement="hero">
             {t("heroCreate")}
           </CreateAccountLink>
-          <WindowsBetaLink className="hl-windows" placement="hero">
-            {t("alsoWindows")}
-          </WindowsBetaLink>
+          <Link className="hl-windows" href="/pricing" data-umami-event="hero-platforms">
+            <span className="hl-platform-apple"><AppleLogo /></span>
+            <WindowsGlyph className="windows-glyph" />
+            {t("platforms")}
+          </Link>
 
           <ul className="hl-badges">
             <li>

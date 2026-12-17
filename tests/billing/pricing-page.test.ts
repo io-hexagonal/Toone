@@ -94,7 +94,7 @@ test("with checkout on, the plans render in order with the disclosures", () => {
   assert.match(html, card("€204", "20", "€163"));
   // Lifetime is sold on AppSumo, in US dollars for every visitor, and its button goes there.
   assert.match(html, card("\\$360", "81", "\\$67"));
-  assert.match(html, /<a class="pricing-button" href="https:\/\/appsumo\.com\/pl\/dqCSEZkGYF\/" target="_blank" rel="noopener"[^>]*>Get Lifetime on AppSumo<\/a>/);
+  assert.match(html, /<a class="pricing-button" href="https:\/\/appsumo\.com\/pl\/dqCSEZkGYF\/" target="_blank" rel="noopener"[^>]*>Go to AppSumo<\/a>/);
   assert.match(html, /Pay once on AppSumo, in US dollars, and redeem your code here\./);
   assert.match(html, /About €14 a month/);
   assert.match(html, /Prices include VAT where applicable\. Checkout may show the price in your local currency, with any tax that applies there; it shows the exact amount before you pay\./);

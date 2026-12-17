@@ -11,7 +11,8 @@ import HowToLink from "@/components/HowToLink";
  */
 export default async function FaqSection() {
   const t = await getTranslations("faq");
-  const items = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"] as const;
+  /* 11 (Windows) sits right after "What is Toone?". */
+  const items = ["1", "11", "2", "3", "4", "5", "6", "7", "8", "9", "10"] as const;
   /** On the page: "coming soon" as a chip. In structured data: plain text. */
   const answer = (i: (typeof items)[number]) =>
     t.rich(`a${i}`, { free: TOONE_PRO_FREE_ROUTINE_CREATIONS, soon: (chunks) => <span className="soon-chip">{chunks}</span> });

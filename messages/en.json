@@ -332,8 +332,8 @@
   },
   "landing": {
     "personal": {
-      "heroTitle": "Hand off the work that comes back <accent>every week.</accent>",
-      "heroTag": "Describe it once and Toone turns it into a routine on your Mac: scripts run the steps that never change, and AI agents take only the ones that need judgment.",
+      "heroTitle": "Use your AI <accent>like a pro.</accent>",
+      "heroTag": "Toone turns your work into complex, reusable and economical agentic workflows.\n<b>Scripts run the steps that never change</b>, using no tokens, so your AI plan goes further.",
       "featuresTitle": "Everything your agents need to get work done",
       "featuresSub": "One workspace for your agents, your workflows, and the results that matter.",
       "seeAllFeatures": "See all features",
@@ -441,7 +441,7 @@
     "exploreLink": "Explore routines for:<br></br>Researchers, SEO, Content, Founders, Outreach, Filmmakers",
     "howItWorks": {
       "eyebrow": "How it works",
-      "title": "From plain words to a running routine",
+      "title": "From plain words to a running workflow",
       "sub": "Pick an example below and watch it go from a request to a finished run.",
       "steps": {
         "describe": {
@@ -709,6 +709,7 @@
       "sub": "Pick a ready-made routine or describe your own, and give it a week.",
       "facts": {
         "free": "Create {free} routines free",
+        "freeSoon": "Coming soon",
         "runs": "Unlimited runs",
         "plan": "Your own Claude Code or Codex"
       },
@@ -730,18 +731,18 @@
       "more": "Compare in detail",
       "ways": {
         "nodes": {
-          "name": "Node-based automation",
+          "name": "Off the shelf",
           "like": "Like n8n, Make or Zapier",
           "verdict": "Exact, but every node is wired <b>by hand</b>, and AI is one more node you configure."
         },
         "agents": {
-          "name": "Agents on a schedule",
+          "name": "Homebrew",
           "like": "Like a scheduled chat task or a coding agent on a timer",
           "verdict": "Flexible, but <b>expensive</b>: Every step runs through a model, so each one draws on your AI plan and can come out different."
         },
         "toone": {
           "name": "Toone",
-          "like": "Scripts plus agents, on your Mac",
+          "like": "Scripts plus agents, on your computer",
           "verdict": "Scripts run the fixed steps exactly; agents take only the steps that need <b>judgment</b>."
         }
       }
@@ -769,7 +770,8 @@
         }
       }
     },
-    "alsoWindows": "Also on Windows (beta)"
+    "alsoWindows": "Also on Windows",
+    "platforms": "For Mac and Windows"
   },
   "privacyChoices": {
     "title": "Cookies & analytics",
@@ -795,11 +797,11 @@
     "rights": "All rights reserved.",
     "featuredOn": "Featured on",
     "compare": "Compare",
-    "windows": "Windows (beta)"
+    "windows": "Windows"
   },
   "meta": {
-    "siteTitle": "Toone | Routines that mix scripts and AI agents, on your Mac",
-    "siteDescription": "Toone turns work you repeat into routines on your Mac: scripts run the steps that never change, AI agents only the ones that need judgment. Describe it in plain words and watch every run, on your own Claude Code or Codex.",
+    "siteTitle": "Toone | Routines that mix scripts and AI agents, on your Mac or PC",
+    "siteDescription": "Toone turns work you repeat into routines on your Mac or Windows PC: scripts run the steps that never change, AI agents only the ones that need judgment. Describe it in plain words and watch every run, on your own Claude Code or Codex.",
     "ogDescription": "Describe the work. Scripts run the fixed steps, agents the ones that need judgment, and you watch every run.",
     "ogTitle": "Toone | Agentic by default. Scripted where it counts."
   },
@@ -808,9 +810,9 @@
     "title": "What people ask us first",
     "sub": "Short answers. The <link>product guide</link> goes deeper.",
     "q1": "What is Toone?",
-    "a1": "Toone is a Mac app that turns work you repeat into routines. You describe the work in plain words; Toone drafts the routine, runs the steps that never change as scripts and gives the steps that need judgment to AI agents on your own Claude Code or Codex. You watch every run live and can pause, edit and resume it.",
+    "a1": "Toone is an app for Mac and Windows that turns work you repeat into routines. You describe the work in plain words; Toone drafts the routine, runs the steps that never change as scripts and gives the steps that need judgment to AI agents on your own Claude Code or Codex. You watch every run live and can pause, edit and resume it.",
     "q2": "Is Toone just n8n, Zapier or Make with AI?",
-    "a2": "No. In n8n, Make or Zapier you wire each node by hand, and AI is one node in the flow. In Toone you describe the work and it builds the routine: scripts for the parts that never change, agents for the parts that need judgment, and a contract on every output. Need routines running around the clock, even with your Mac closed? Hosted Toone runs them in the cloud. <soon>Coming soon</soon>",
+    "a2": "No. In n8n, Make or Zapier you wire each node by hand, and AI is one node in the flow. In Toone you describe the work and it builds the routine: scripts for the parts that never change, agents for the parts that need judgment, and a contract on every output. Need routines running around the clock, even with your computer off? Hosted Toone runs them in the cloud. <soon>Coming soon</soon>",
     "q3": "What does a run cost?",
     "a3": "Automatic steps are scripts, so they don’t touch your AI plan. Agent steps use the Claude or ChatGPT plan you already pay for, through Claude Code or Codex. There is no separate AI plan to buy from us. Paid services a step calls, like Semrush, bill you as usual. Running routines is never limited.",
     "q4": "Do I need to write code?",
@@ -820,13 +822,15 @@
     "q6": "What happens when a step fails or falls short?",
     "a6": "Contracts check each step’s output. A step that falls short retries, switches to a fallback or pauses and asks you, depending on the rule you set. Edit it in plain words and resume where it stopped; finished steps keep their results.",
     "q7": "Where does it run, and where is my data?",
-    "a7": "On your Mac. Routines, run history and project files stay on your machine. Agent steps send what they work on to Anthropic or OpenAI through your own Claude Code or Codex, under your plan’s terms. Steps that send, post or pay can wait for your approval.",
+    "a7": "On your own computer. Routines, run history and project files stay on your machine. Agent steps send what they work on to Anthropic or OpenAI through your own Claude Code or Codex, under your plan’s terms. Steps that send, post or pay can wait for your approval.",
     "q8": "What if my Mac is asleep when a routine is due?",
     "a8": "Hosted Toone will run your routines in the cloud, around the clock. <soon>Coming soon</soon> Until then, a run that falls due while your Mac sleeps isn’t lost: it runs once when the Mac is next awake with Toone open, then the routine goes back to its usual schedule.",
     "q9": "Is Toone free? What does Toone Pro add?",
     "a9": "Yes. Every account can create {free} routines for free, and running routines is never limited. Toone Pro removes the limit on creating routines, with a monthly, a yearly or a single lifetime payment. Plans and prices are on the pricing page.",
     "q10": "How do I get started?",
-    "a10": "Create an account on trytoone.com and download Toone for your Mac. Start from a ready-made routine on Explore or describe your own; the guided setup takes you to a first run in about fifteen minutes. If you have a code, redeem it at trytoone.com/redeem."
+    "a10": "Create an account on trytoone.com and download Toone for Mac or Windows. Start from a ready-made routine on Explore or describe your own; the guided setup takes you to a first run in about fifteen minutes. If you have a code, redeem it at trytoone.com/redeem.",
+    "q11": "Does Toone work on Windows?",
+    "a11": "Yes. Toone runs on Windows 11 PCs with an Intel or AMD processor, with your own Claude Code or Codex. A few things from the Mac app aren’t on Windows yet, such as meetings, calendar, phone and Explore. What’s included and how to install it are on trytoone.com/windows."
   },
   "billing": {
     "nav": "Pricing",
@@ -852,7 +856,7 @@
       "descLifetimeAppSumo": "Pay once on AppSumo, in US dollars, and redeem your code here. Pro stays on, with no renewal.",
       "selected": "Your choice",
       "buy": "Get {plan}",
-      "buyOnAppSumo": "Get Lifetime on AppSumo",
+      "buyOnAppSumo": "Go to AppSumo",
       "buyBusy": "Opening checkout…",
       "checking": "Checking your account…",
       "signInToBuy": "Sign in to buy",

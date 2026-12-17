@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Navigation from "@/components/Navigation";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { NewcomerIdeasCards } from "@/components/affiliates/CreatorIdeas";
 import PricingPlans from "@/components/billing/PricingPlans";
@@ -45,7 +45,7 @@ export default async function PricingPage({ params }: Props) {
           __html: PRICING_CSS,
         }}
       />
-      <Navigation />
+      <SiteHeader scrollThreshold={160} />
       <main className="pricing-page" data-page="pricing">
         <header className="pricing-head">
           <div className="pricing-eyebrow">{t("eyebrow")}</div>

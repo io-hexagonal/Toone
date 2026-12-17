@@ -49,7 +49,9 @@ export default async function BuiltDifferentlySection() {
             .bd-way {
               display: flex; flex-direction: column; gap: 18px;
               padding: 26px 26px 28px; border-radius: var(--r-m);
-              box-shadow: 0 0 0 1px rgba(29,28,25,0.09);
+              /* the page's light cream, so each reads as a card on the band;
+                 Toone's stays white and lifted */
+              background: #f3f1eb; box-shadow: 0 0 0 1px rgba(29,28,25,0.08);
             }
             .bd-way--toone { background: #fff; box-shadow: var(--e2); }
             .bd-head { display: flex; flex-direction: column; gap: 4px; }
