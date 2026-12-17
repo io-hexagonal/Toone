@@ -87,7 +87,7 @@ const DAY = 24 * 60 * 60 * 1000;
 
 const PRICES = [
   { plan: "pro_monthly", interval: "month", amount: 1700, currency: "eur", display_price: "€17.00", tax_inclusive: true },
-  { plan: "pro_yearly", interval: "year", amount: 16320, currency: "eur", display_price: "€163.20", tax_inclusive: true },
+  { plan: "pro_yearly", interval: "year", amount: 16300, currency: "eur", display_price: "€163.00", tax_inclusive: true },
   { plan: "pro_lifetime", interval: "lifetime", amount: 6700, currency: "eur", display_price: "€67.00", tax_inclusive: true },
 ];
 

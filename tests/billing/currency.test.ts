@@ -50,7 +50,7 @@ test("the percentage off comes from the two amounts, rounded down so it never ov
 test("amounts are written like the server's price, without empty cents", () => {
   assert.equal(formatLike("€17.00", 4000), "€40");
   assert.equal(formatLike("$163.20", 20400), "$204");
-  assert.equal(formatLike("£163.20", yearlyPerMonth(16320)), "£13.60");
+  assert.equal(formatLike("£163.00", yearlyPerMonth(16300)), "£14");
   assert.equal(formatLike("163,20 €", 1360), "13,60 €");
-  assert.equal(yearlyPerMonth(16300), 1358);
+  assert.equal(yearlyPerMonth(16300), 1400);
 });

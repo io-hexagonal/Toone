@@ -24,7 +24,7 @@ const LIFETIME_REFERENCE = 36000;
 /**
  * How much a price is under its reference, in whole percent, rounded down so
  * the badge never overstates: 67 against 360 is 81, 17 against 40 is 57
- * (57.5), 163.20 against 204 is 20 and against 480 is 66. The one place the
+ * (57.5), 163 against 204 is 20 and against 480 is 66. The one place the
  * percentage comes from; null when there is nothing off.
  */
 export function percentOff(amount: number, reference: number | null): number | null {
@@ -68,8 +68,8 @@ const PRICE_NUMBER = /\d[\d.,\u00a0\u202f ]*\d|\d/;
 
 /**
  * `amount` written like `displayPrice` (same symbol, position and decimal
- * separator), without empty cents: 4000 beside "€17.00" reads "€40", 1360
- * reads "€13.60".
+ * separator), without empty cents: 4000 beside "€17.00" reads "€40", 1400
+ * reads "€14".
  */
 export function formatLike(displayPrice: string, amount: number): string {
   const number = displayPrice.match(PRICE_NUMBER);
@@ -80,7 +80,7 @@ export function formatLike(displayPrice: string, amount: number): string {
   return displayPrice.replace(number[0], decimalComma ? text.replace(".", ",") : text);
 }
 
-/** The yearly price per month, in minor units, rounded to the nearest one. */
+/** The yearly price per month as a whole amount, in minor units: 163 a year reads "about 14 a month" (13.58). */
 export function yearlyPerMonth(amount: number): number {
-  return Math.round(amount / 12);
+  return Math.round(amount / 1200) * 100;
 }

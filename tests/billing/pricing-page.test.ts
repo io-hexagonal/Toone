@@ -32,7 +32,7 @@ const read = (path: string) => fs.readFileSync(path, "utf8");
 const PRICES: Price[] = normalizePrices([
   { plan: "pro_lifetime", interval: "lifetime", amount: 6700, currency: "eur", display_price: "€67.00", tax_inclusive: true },
   { plan: "pro_monthly", interval: "month", amount: 1700, currency: "eur", display_price: "€17.00", tax_inclusive: true },
-  { plan: "pro_yearly", interval: "year", amount: 16320, currency: "eur", display_price: "€163.20", tax_inclusive: true },
+  { plan: "pro_yearly", interval: "year", amount: 16300, currency: "eur", display_price: "€163.00", tax_inclusive: true },
 ]);
 
 function render(props: Partial<Parameters<typeof PricingPlans>[0]> = {}) {
@@ -91,12 +91,12 @@ test("with checkout on, the plans render in order with the disclosures", () => {
   const card = (before: string, off: string, amount: string) => new RegExp(
     `<s class="pricing-before">${before}</s> <span class="pricing-amount">${amount}</span> <span class="pricing-off">−${off}%</span>`);
   assert.match(html, card("€40", "57", "€17"));
-  assert.match(html, card("€204", "20", "€163\\.20"));
+  assert.match(html, card("€204", "20", "€163"));
   // Lifetime is sold on AppSumo, in US dollars for every visitor, and its button goes there.
   assert.match(html, card("\\$360", "81", "\\$67"));
   assert.match(html, /<a class="pricing-button" href="https:\/\/appsumo\.com\/pl\/dqCSEZkGYF\/" target="_blank" rel="noopener"[^>]*>Get Lifetime on AppSumo<\/a>/);
   assert.match(html, /Pay once on AppSumo, in US dollars, and redeem your code here\./);
-  assert.match(html, /About €13\.60 a month/);
+  assert.match(html, /About €14 a month/);
   assert.match(html, /Prices include VAT where applicable\. Checkout may show the price in your local currency, with any tax that applies there; it shows the exact amount before you pay\./);
   assert.match(html, /renew automatically until you cancel/);
   assert.match(html, /Withdraw from a subscription within 14 days and the unused part of the period is refunded\. Lifetime starts at once and isn&#x27;t refunded on withdrawal\. At full price you can ask for a goodwill refund within 14 days; Lifetime bought with a discount code, including the Product Hunt price, is final\./);
