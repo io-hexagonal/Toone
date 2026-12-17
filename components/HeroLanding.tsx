@@ -157,8 +157,8 @@ export default async function HeroLanding({ audience = "business" }: Props) {
               max-width: 40ch; margin-bottom: 34px; text-wrap: balance;
               white-space: pre-line;
             }
-            /* No second accent: the dotted line is the only emphasis. */
-            .hl-tag strong { color: inherit; font-weight: inherit; }
+            /* One phrase in the line is set in ink and bold. */
+            .hl-tag strong { color: #1d1c19; font-weight: 600; }
             .hl-language {
               max-width: 46ch; margin: -18px 0 28px; color: rgba(29,28,25,0.6);
               font-size: 12.5px; line-height: 1.5;
