@@ -136,11 +136,18 @@ export default async function HeroLanding({ audience = "business" }: Props) {
               /* Its own line, shrunk to the phrase and centred. */
               position: relative; display: table; margin: 0.1em auto 0;
             }
-            .hl-accent {
-              display: inline-flex; align-items: center; gap: 0.22em;
-              color: #1d1c19;
+            .hl-accent { position: relative; display: inline-block; color: #1d1c19; }
+            /* The icon hangs to the left of the words, so the words
+               themselves stay centred under the line above. */
+            .hl-accent-icon {
+              position: absolute; right: 100%; top: 50%; margin-right: 0.22em;
+              transform: translateY(-46%); width: 0.62em; height: 0.62em;
             }
-            .hl-accent-icon { width: 0.62em; height: 0.62em; flex: none; }
+            /* phones: no room to hang it, so it sits in the line */
+            @media (max-width: 640px) {
+              .hl-accent { display: inline-flex; align-items: center; gap: 0.22em; }
+              .hl-accent-icon { position: static; transform: none; margin: 0; flex: none; }
+            }
             /* A long phrase (other languages) wraps, so it stays in the
                sentence as plain ink, without the icon. */
             .hl-accent-long { color: #1d1c19; }
