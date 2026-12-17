@@ -3,6 +3,17 @@
 import { seasonalThemeForPromotion } from "@/lib/seasonal/themes";
 import { activeCheckoutPromotion, checkoutPromotionEnds, discountedLifetimePrice, rememberCheckoutPromotion } from "@/lib/billing/checkout-promo";
 import { affiliateAppliesTo, percentOffPrice, rememberedAffiliate, type RememberedAffiliate } from "@/lib/affiliates";
+import { LIFETIME_ON_APPSUMO } from "@/lib/billing/appsumo";
+import { DEFAULT_CURRENCY, currencyFromSearch, visitorCurrency, type DisplayCurrency } from "@/lib/billing/currency";
+import {
+  YEARLY_REFERENCE,
+  formatLike,
+  percentOff,
+  referenceAmount,
+  yearlyPerMonth,
+  yearlyReferenceFromSearch,
+  type YearlyReference,
+} from "@/lib/billing/reference-prices";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/lib/navigation";
@@ -15,6 +26,7 @@ import {
   startPortal,
   type BillingFailure,
   type Entitlement,
+  type LocalPrices,
   type Price,
   type ProPlanId,
 } from "@/lib/billing/api";
@@ -57,6 +69,7 @@ const NAME_KEY = { pro_monthly: "planMonthly", pro_yearly: "planYearly", pro_lif
  */
 export default function PricingPlans({
   prices,
+  localPrices,
   checkoutEnabled,
   freeCreations,
   refundDays,
@@ -64,7 +77,10 @@ export default function PricingPlans({
   showSeasonalNotice = true,
   afterStripe,
 }: {
+  /** The euro price list, rendered on the server. */
   prices: Price[];
+  /** The dollar and pound lists; the visitor whose local currency that is sees them instead. */
+  localPrices?: LocalPrices;
   checkoutEnabled: boolean;
   freeCreations: number;
   refundDays: number;
@@ -88,6 +104,10 @@ export default function PricingPlans({
   const [portalState, setPortalState] = useState<"idle" | "opening" | "failed">("idle");
   // A checkout that is already paid and being confirmed: read the plan again shortly.
   const [paymentPending, setPaymentPending] = useState(false);
+  /** The visitor's display currency: euros on the server and until the country is known. */
+  const [currency, setCurrency] = useState<DisplayCurrency>(DEFAULT_CURRENCY);
+  /** What the yearly plan's struck-through price is (`?yearlyRef=204|480` previews the other variant). */
+  const [yearlyReference, setYearlyReference] = useState<YearlyReference>(YEARLY_REFERENCE);
 
   // One-shot parameters: `plan` preselects a card, `from=app` is kept for the
   // success page in this tab, `checkout=cancelled` shows a notice once.
@@ -101,7 +121,9 @@ export default function PricingPlans({
   const affiliateOffer = (plan: string) => Boolean(affiliate?.discount) && affiliateAppliesTo(affiliate, plan);
   /** The price with the creator's or the launch code applied; null without a discount for this plan. */
   const offerPrice = (price: { plan: string; amount: number; display_price: string }) =>
-    affiliate?.discount && affiliateOffer(price.plan)
+    // Lifetime sold on AppSumo takes no Toone discount code: AppSumo's price is the price.
+    LIFETIME_ON_APPSUMO && price.plan === "pro_lifetime" ? null
+    : affiliate?.discount && affiliateOffer(price.plan)
       ? percentOffPrice(affiliate.discount.percent, price.amount, price.display_price)
       : !affiliate && promo && price.plan === "pro_lifetime"
         ? discountedLifetimePrice(promo, price.amount, price.display_price)
@@ -121,6 +143,10 @@ export default function PricingPlans({
     // Applied for every visitor while the offer runs, not only those who came through a launch link.
     setPromo(activeCheckoutPromotion());
     setAffiliate(rememberedAffiliate());
+    const previewCurrency = currencyFromSearch(window.location.search);
+    if (previewCurrency) setCurrency(previewCurrency);
+    else void visitorCurrency().then(setCurrency);
+    setYearlyReference(yearlyReferenceFromSearch(window.location.search) ?? YEARLY_REFERENCE);
     const params = (initialParams.current ??= readPricingParams(window.location.search));
     setSelected(params.plan);
     setCancelled(params.cancelled);
@@ -230,11 +256,43 @@ export default function PricingPlans({
     if (current) void logout(current);
   }
 
-  const plans = orderedPrices(prices);
+  const plans = orderedPrices(localPrices?.[currency] ?? prices).map(price =>
+    LIFETIME_ON_APPSUMO && price.plan === "pro_lifetime"
+      ? { ...price, amount: LIFETIME_ON_APPSUMO.amount, currency: "usd", display_price: LIFETIME_ON_APPSUMO.displayPrice }
+      : price);
+  /** The plans Toone's own checkout sells: the tax line and the checkout terms speak of these. */
+  const ownPlans = plans.filter(price => !(LIFETIME_ON_APPSUMO && price.plan === "pro_lifetime"));
+  const monthlyAmount = plans.find(price => price.plan === "pro_monthly")?.amount ?? null;
+  /** The reference amount of a plan without a running offer; null when there is none. */
+  const reference = (price: Price) => offerPrice(price) ? null : referenceAmount(price.plan, price.amount, monthlyAmount, yearlyReference);
+  /** The struck-through reference price, written like the price. */
+  const referencePrice = (price: Price) => {
+    const amount = reference(price);
+    return amount ? formatLike(price.display_price, amount) : null;
+  };
+  /** How much the price is under its struck-through reference, in whole percent rounded down; null without one. */
+  const referenceOff = (price: Price) => percentOff(price.amount, reference(price));
+  /** The yearly price per month is shown while the plan costs less than twelve monthly payments and no offer replaces its price. */
+  const showsYearlyPerMonth = (price: Price) => price.plan === "pro_yearly" && !offerPrice(price) && monthlyAmount !== null
+    && price.amount < monthlyAmount * 12;
   const current = entitlement.kind === "ready" ? entitlement.entitlement : null;
   const owned = plans.map(price => planAvailability(price.plan, current)).find(state => state !== "open");
 
   function action(plan: ProPlanId) {
+    if (LIFETIME_ON_APPSUMO && plan === "pro_lifetime") {
+      if (planAvailability(plan, current) !== "open") return <p className="pricing-owned">{t("ownedShort")}</p>;
+      return (
+        <a
+          className="pricing-button"
+          href={LIFETIME_ON_APPSUMO.url}
+          target="_blank"
+          rel="noopener"
+          data-umami-event="pro-lifetime-appsumo"
+        >
+          {t("buyOnAppSumo")}
+        </a>
+      );
+    }
     if (!checkoutEnabled) return null;
     if (!ready || (session && entitlement.kind === "loading")) {
       // No visible text until the session is known: the server HTML is what
@@ -331,12 +389,18 @@ export default function PricingPlans({
               )}
               <h2>{t(NAME_KEY[price.plan])}</h2>
               <p className="pricing-price">
-                {offerPrice(price) && (
+                {offerPrice(price) ? (
                   <>
                     <s className="pricing-before">{roundedPrice(price.amount, price.display_price)}</s>{" "}
                   </>
+                ) : referencePrice(price) && (
+                  <>
+                    <s className="pricing-before">{referencePrice(price)}</s>{" "}
+                  </>
                 )}
                 <span className="pricing-amount">{withoutEmptyCents(offerPrice(price) ?? price.display_price)}</span>{" "}
+                {/* How much is off: the number alone ("−81%"), the same in every language, short enough to stay on the price's line. */}
+                {referenceOff(price) && <span className="pricing-off">{`−${referenceOff(price)}%`}</span>}
                 {/* Lifetime's description already opens with "Pay once", so its price carries no unit. */}
                 {price.plan !== "pro_lifetime" && <span className="pricing-per">{t(PER_KEY[price.plan])}</span>}
               </p>
@@ -353,7 +417,14 @@ export default function PricingPlans({
                   {promoUntil}
                 </p>
               )}
-              <p className="pricing-desc">{t(DESC_KEY[price.plan])}</p>
+              {showsYearlyPerMonth(price) && (
+                <p className="pricing-was">
+                  {t("yearlyPerMonth", { price: formatLike(price.display_price, yearlyPerMonth(price.amount)) })}
+                </p>
+              )}
+              <p className="pricing-desc">
+                {t(LIFETIME_ON_APPSUMO && price.plan === "pro_lifetime" ? "descLifetimeAppSumo" : DESC_KEY[price.plan])}
+              </p>
               {action(price.plan)}
             </article>
           ))}
@@ -415,7 +486,7 @@ export default function PricingPlans({
       {plans.length > 0 && (
         <div className="pricing-fineprint">
           <p>
-            {t.rich("termsShort", {
+            {t.rich(taxNoteKey(ownPlans) === "vatIncluded" ? "termsShort" : "termsShortTaxExcluded", {
               days: refundDays,
               terms: chunks => <Link href="/terms#toone-pro">{chunks}</Link>,
             })}
@@ -425,7 +496,7 @@ export default function PricingPlans({
           <details>
             <summary>{t("termsMore")}</summary>
             <ul className="pricing-terms">
-              <li>{t(taxNoteKey(plans))} {t("currencyNote")}</li>
+              <li>{t(taxNoteKey(ownPlans))} {t("currencyNote")}</li>
               <li>{t("renewal")}</li>
               <li>{t("refund", { days: refundDays })}</li>
               <li>{t("edition")}</li>

@@ -3,13 +3,15 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import PricingPlans from "@/components/billing/PricingPlans";
-import { getEntitlement, isPro, type Price } from "@/lib/billing/api";
+import { getEntitlement, isPro, type LocalPrices, type Price } from "@/lib/billing/api";
 import { useStoredSession } from "@/lib/hooks/useStoredSession";
 
 type Props = {
   /** The API says downloads need Toone Pro for now. */
   paidEntry: boolean;
   prices: Price[];
+  /** The dollar and pound price lists, for visitors whose local currency that is. */
+  localPrices?: LocalPrices;
   checkoutEnabled: boolean;
   freeCreations: number;
   refundDays: number;
@@ -31,7 +33,7 @@ function previewWall(): boolean {
  * Signed-out visitors and Pro accounts get the normal page. If the plan can't
  * be read, the normal page is shown and the API still decides.
  */
-export default function DownloadGate({ paidEntry, prices, checkoutEnabled, freeCreations, refundDays, children }: Props) {
+export default function DownloadGate({ paidEntry, prices, localPrices, checkoutEnabled, freeCreations, refundDays, children }: Props) {
   const t = useTranslations("billing.paidEntry");
   const { session, ready } = useStoredSession();
   const [state, setState] = useState<"checking" | "open" | "wall">("checking");
@@ -66,6 +68,7 @@ export default function DownloadGate({ paidEntry, prices, checkoutEnabled, freeC
       </header>
       <PricingPlans
         prices={prices}
+        localPrices={localPrices}
         checkoutEnabled={checkoutEnabled || previewWall()}
         freeCreations={freeCreations}
         refundDays={refundDays}

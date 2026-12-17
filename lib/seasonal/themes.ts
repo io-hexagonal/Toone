@@ -81,13 +81,14 @@ const THEMES: Partial<Record<SeasonalThemeId, SeasonalTheme>> = {
   },
   xmas: {
     id: "xmas",
-    label: "Xmas Sale: 80% off Toone Lifetime",
+    // The strip names no amount: the pricing page shows each visitor's currency.
+    label: "Xmas Sale: Toone Lifetime at its launch price",
     strip: [
       { text: "Xmas Sale" },
-      { text: "80% off Toone Lifetime", hot: true },
+      { text: "Toone Lifetime at its launch price", hot: true },
       { text: "Pay once, keep Toone for good" },
       { text: "Hand off the work that comes back every week" },
-      { text: "Claim 80% off →", hot: true },
+      { text: "See the prices →", hot: true },
     ],
     href: "/pricing",
     palette: {
@@ -99,8 +100,10 @@ const THEMES: Partial<Record<SeasonalThemeId, SeasonalTheme>> = {
       themeColor: "#c1121f",
     },
     effect: "snow",
-    promotion: "XMAS",
-    pricing: { title: "promoTitleXmas", note: "promoNoteXmas", badge: "promoBadgeXmas" },
+    // No checkout code since the prices of 18 December 2026: the XMAS code
+    // took 80% off the earlier lifetime price and ended with it
+    // (lib/billing/checkout-promo.ts). The dress stays until the year ends.
+    ends: "2026-12-31T23:59:59Z",
   },
 };
 

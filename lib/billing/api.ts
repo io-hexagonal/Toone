@@ -29,6 +29,7 @@ import {
   type ProSource,
 } from "./errors";
 import { allowedStripeUrl } from "./stripe-url";
+import { DEFAULT_CURRENCY, DISPLAY_CURRENCIES, type DisplayCurrency } from "./currency";
 import { sellerFromServer, type TooneProSeller } from "../legal/seller";
 
 export * from "./errors";
@@ -196,17 +197,38 @@ export function normalizePrices(raw: unknown): Price[] {
 }
 
 /**
- * The currency the site shows prices in. The site never shows a regional
- * price the API did not send: it asks for euros and drops anything else.
- * Checkout may still charge in the buyer's local currency, which the pricing
- * page says next to the prices.
+ * The currency of the server-rendered prices. The site never shows a
+ * regional price the API did not send: it asks for one currency and drops
+ * anything else. The pricing page then shows dollars or pounds to visitors
+ * whose local currency that is (lib/billing/currency.ts).
  */
-export const DISPLAY_CURRENCY = "eur";
+export const DISPLAY_CURRENCY = DEFAULT_CURRENCY;
+
+function pricesIn(currency: DisplayCurrency, init: RequestInit): Promise<Price[]> {
+  return call(async () => normalizePrices(await publicRequest<unknown>(`/billing/prices?currency=${currency}`, init))
+    .filter((price) => price.currency.toLowerCase() === currency));
+}
 
 /** `GET /billing/prices?currency=eur`. Pass `init` for caching (e.g. `{ next: { revalidate: 300 } }`). */
 export function getPrices(init: RequestInit = {}): Promise<Price[]> {
-  return call(async () => normalizePrices(await publicRequest<unknown>(`/billing/prices?currency=${DISPLAY_CURRENCY}`, init))
-    .filter((price) => price.currency.toLowerCase() === DISPLAY_CURRENCY));
+  return pricesIn(DISPLAY_CURRENCY, init);
+}
+
+/** The price list in each of the other display currencies; a currency is absent when its list is empty or failed. */
+export type LocalPrices = Partial<Record<DisplayCurrency, Price[]>>;
+
+/**
+ * The dollar and pound price lists, for visitors whose local currency that
+ * is. A list that fails or lacks a plan the euro list has is left out, and
+ * those visitors see euros: a page in two currencies would be wrong.
+ */
+export async function getLocalPrices(base: readonly Price[], init: RequestInit = {}): Promise<LocalPrices> {
+  const local: LocalPrices = {};
+  await Promise.all(DISPLAY_CURRENCIES.filter((currency) => currency !== DISPLAY_CURRENCY).map(async (currency) => {
+    const list = await pricesIn(currency, init).catch((): Price[] => []);
+    if (list.length > 0 && base.every((price) => list.some((entry) => entry.plan === price.plan))) local[currency] = list;
+  }));
+  return local;
 }
 
 /* ---- entitlement */
