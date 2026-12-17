@@ -39,11 +39,18 @@ test("signup-only codes keep the old request body: no benefit, no admits_signup"
 test("each benefit kind serializes as {kind, value} with an explicit admits_signup", () => {
   assert.deepEqual(body({ benefit: "pro_days", benefitValue: 30, audience: "shared", maxUses: 100, days: 90 }), {
     recipient_name: "Launch", code: "", days: 90, max_uses: 100,
-    benefit: { kind: "pro_days", value: 30 }, admits_signup: false,
+    benefit: { kind: "pro_days", value: 30 }, admits_signup: true,
   });
   assert.deepEqual(body({ benefit: "pro_lifetime", benefitValue: 30, admitsSignup: true }).benefit, { kind: "pro_lifetime" });
-  assert.equal(body({ benefit: "pro_lifetime", admitsSignup: true }).admits_signup, true);
+  assert.equal(body({ benefit: "pro_lifetime", admitsSignup: false }).admits_signup, false);
   assert.deepEqual(body({ benefit: "free_creations", benefitValue: 3 }).benefit, { kind: "free_creations", value: 3 });
+});
+
+test("a new benefit code admits new accounts unless the admin turns it off", () => {
+  // A lifetime code for a deal buyer made with the old default (off) told the
+  // buyer, who had no account yet, "This code isn't valid".
+  assert.equal(EMPTY_CODE_FORM.admitsSignup, true);
+  assert.equal(body({ benefit: "pro_lifetime" }).admits_signup, true);
 });
 
 test("benefit values, uses and validity are bounded (decision 9)", () => {
@@ -134,7 +141,7 @@ function stub(replies: unknown[]) {
 
 test("the form's body reaches POST /admin/invitations unchanged", async () => {
   const calls = stub([{ id: "inv_1", code: "LAUNCH26", benefit: { kind: "pro_days", value: 30 }, admits_signup: false, campaign: "launch" }]);
-  await createCodeInvitation("tok", body({ benefit: "pro_days", benefitValue: 30, audience: "shared", maxUses: 100, campaign: "launch" }));
+  await createCodeInvitation("tok", body({ benefit: "pro_days", benefitValue: 30, audience: "shared", maxUses: 100, campaign: "launch", admitsSignup: false }));
   assert.equal(calls[0].url, "https://api.test/v1/admin/invitations");
   assert.deepEqual(calls[0].body, {
     recipient_name: "Launch", code: "", days: 7, max_uses: 100, campaign: "launch",

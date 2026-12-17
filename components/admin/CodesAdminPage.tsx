@@ -262,6 +262,7 @@ function CodesWorkspace({ session, onSessionEnded }: { session: ToneSession; onS
                 <span>Also admits new accounts<small>People without an account can sign up with it and get the benefit. Off: only existing accounts can redeem it.</small></span>
               </label>
             )}
+            {benefit !== "signup" && !form.admitsSignup && <p className={styles.warning} role="note">Existing accounts only: someone without a Toone account who enters this code is told it isn’t valid. Leave “Also admits new accounts” on for a deal or a gift to a new user.</p>}
 
             <label htmlFor="code-uses">Who can use it</label>
             <select id="code-uses" value={form.audience} onChange={(event) => update("audience", event.target.value as CodeFormState["audience"])} disabled={busy}>

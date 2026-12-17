@@ -19,7 +19,11 @@ export type CodeFormState = {
   benefit: BenefitChoice;
   /** Days of Pro (`pro_days`) or extra creations (`free_creations`). */
   benefitValue: number;
-  /** Benefit codes only: the code also lets a new person create an account. */
+  /**
+   * Benefit codes only: the code also lets a new person create an account.
+   * On by default (the server's default too): off, a visitor without an
+   * account is told the code isn't valid.
+   */
   admitsSignup: boolean;
   audience: "personal" | "shared";
   /** Shared codes: how many people may use it; 0 = unlimited. */
@@ -68,7 +72,7 @@ export function unlimitedProWarning(state: Pick<CodeFormState, "benefit" | "audi
 export const EMPTY_CODE_FORM: Readonly<CodeFormState> = Object.freeze({
   benefit: "signup",
   benefitValue: 30,
-  admitsSignup: false,
+  admitsSignup: true,
   audience: "personal",
   maxUses: 0,
   name: "",
