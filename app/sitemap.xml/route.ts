@@ -30,6 +30,7 @@ const LOCALIZED_ROUTES: readonly StaticRoute[] = [
   ...(BUSINESS_LANDING_INDEXED ? [{ path: "/business", sources: "/business" as const }] : []),
   // Toone Pro plans; prices come from the API at request time.
   { path: "/pricing", sources: "/pricing" },
+  { path: "/windows", sources: "/windows" },
 ];
 
 /** Listed only once the trader details are complete; until then the page is a 404. */

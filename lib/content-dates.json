@@ -73,11 +73,12 @@
   "app/[locale]/terms/versioned/page.tsx": "2026-11-11",
   "app/[locale]/unsubscribe/page.tsx": "2026-11-20",
   "app/[locale]/welcome/page.tsx": "2026-11-16",
+  "app/[locale]/windows/page.tsx": "2026-12-16",
   "components/BuiltDifferentlySection.tsx": "2026-12-05",
   "components/ClosingCtaBand.tsx": "2026-11-26",
   "components/FaqSection.tsx": "2026-11-26",
   "components/FeaturedOnStrip.tsx": "2026-11-25",
-  "components/HeroLanding.tsx": "2026-12-05",
+  "components/HeroLanding.tsx": "2026-12-16",
   "components/HowItWorksGraph.tsx": "2026-11-25",
   "components/HowItWorksSection.tsx": "2026-12-05",
   "components/OutcomesSection.tsx": "2026-11-25",
@@ -126,5 +127,6 @@
   "content/publication-manifest.json": "2026-11-26",
   "lib/creator-ideas.ts": "2026-11-23",
   "lib/legal/trader.ts": "2026-11-16",
-  "lib/newcomer-ideas-seo.ts": "2026-11-23"
+  "lib/newcomer-ideas-seo.ts": "2026-11-23",
+  "lib/windows-beta.ts": "2026-12-16"
 }

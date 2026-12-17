@@ -768,7 +768,8 @@
           "body": "Elke stap zie je live in de graaf, met wat hij deed en waarom hij stopte. Stappen die versturen, posten of betalen kunnen op jouw akkoord wachten."
         }
       }
-    }
+    },
+    "alsoWindows": "Ook voor Windows (bèta)"
   },
   "privacyChoices": {
     "title": "Cookies en analyse",
@@ -793,7 +794,8 @@
     "contact": "Contact",
     "rights": "Alle rechten voorbehouden.",
     "featuredOn": "Uitgelicht op",
-    "compare": "Vergelijking"
+    "compare": "Vergelijking",
+    "windows": "Windows (bèta)"
   },
   "meta": {
     "siteTitle": "Toone | Routines met scripts én AI-agents, op je Mac",
@@ -1379,5 +1381,73 @@
     "missingTitle": "Deze link is niet actief",
     "missingSub": "Hij is misschien verlopen. Je kunt Toone toch proberen.",
     "error": "We konden deze link niet openen. Probeer het zo opnieuw."
+  },
+  "windowsPage": {
+    "metaTitle": "Toone voor Windows (bèta): downloaden en installeren",
+    "metaDescription": "Toone voor Windows is in openbare bèta. Maak van werk dat je herhaalt routines op je pc, met Claude Code of OpenAI Codex. Vereisten, installatiestappen en wat de bèta bevat.",
+    "eyebrow": "Openbare bèta",
+    "title": "Toone voor Windows",
+    "subtitle": "Maak van het werk dat steeds terugkomt routines op je pc. Scripts voeren de stappen uit die nooit veranderen, en Claude of Codex neemt alleen de stappen die oordeelsvermogen vragen, op je eigen Claude- of ChatGPT-abonnement.",
+    "download": "Downloaden voor Windows (bèta)",
+    "requirementShort": "Windows 11, 64-bit, Intel of AMD",
+    "version": "Versie {version}",
+    "sha256Label": "SHA-256",
+    "macLink": "Op een Mac? Download Toone voor Mac",
+    "needTitle": "Wat je nodig hebt",
+    "need": {
+      "windows": "Een pc met Windows 11, 64-bit, en een Intel- of AMD-processor.",
+      "claude": "Claude Code of OpenAI Codex, geïnstalleerd voordat je Toone installeert. Voor Claude Code heb je een betaald Claude-abonnement nodig (Pro, Max, Team of Enterprise) of een Claude Console-account. Open PowerShell en voer uit om het te installeren:",
+      "claudeAfter": "Zegt het installatieprogramma dat je een map aan je PATH moet toevoegen, dan kun je dat overslaan: Toone vindt Claude Code zelf. Je meldt je hier niet aan. Dat doe je in de installatie van Toone, in stap 4 hieronder.",
+      "codex": "Gebruik je liever Codex? Open dan PowerShell en voer uit:",
+      "codexAfter": "Meld je daarna aan in de installatie van Toone, in stap 4, met je ChatGPT-account.",
+      "account": "Een Toone-account. Je kunt er een aanmaken in de app wanneer je die voor het eerst opent.",
+      "git": "<git>Git voor Windows</git>, aanbevolen. Toone gebruikt het om de wijzigingen en geschiedenis van je project te tonen."
+    },
+    "installTitle": "Installeren in vier stappen",
+    "steps": {
+      "1": {
+        "title": "Download het installatieprogramma",
+        "body": "Klik op Downloaden voor Windows (bèta). Meldt Edge dat het bestand niet vaak wordt gedownload, klik dan op de drie puntjes (…) naast de waarschuwing en daarna op Behouden. In het volgende venster is Verwijderen de hoofdknop: klik op het pijltje ernaast en daarna op Toch behouden. Andere browsers vragen je misschien om Behouden te kiezen."
+      },
+      "2": {
+        "title": "Open het installatieprogramma",
+        "body": "Windows kan een blauw venster tonen: ‘Windows heeft uw pc beschermd’. Als dat gebeurt, klik dan op Meer informatie en daarna op Toch uitvoeren."
+      },
+      "3": {
+        "title": "Volg het installatieprogramma",
+        "body": "Het installeert Toone alleen voor jouw Windows-gebruiker en vraagt niet om een beheerderswachtwoord."
+      },
+      "4": {
+        "title": "Open Toone en meld je aan",
+        "body": "Je vindt Toone in het Startmenu. De installatie vraagt eerst om je Toone-account. Klik in de stap AI Providers op Sign In naast Claude Code of Codex en meld je aan in de browser die opent. Toont de browser een code, plak die dan in Toone. Je kunt je ook later aanmelden via Settings > AI Providers."
+      }
+    },
+    "warningTitle": "Waarom Windows een waarschuwing toont",
+    "warningBody": "Het installatieprogramma van de bèta heeft nog geen codehandtekening. Aan de handtekening herkent Windows wie een app heeft uitgegeven, dus voorlopig kan Windows deze waarschuwing tonen voordat het installatieprogramma start. Het betekent dat Windows de uitgever nog niet herkent, niet dat het een probleem in het bestand heeft gevonden. Download Toone alleen via deze pagina.",
+    "checksumBody": "Wil je het bestand controleren, vergelijk dan de SHA-256 met die hierboven. Voer in PowerShell, in je map Downloads, uit:",
+    "inTitle": "In de bèta",
+    "in": {
+      "signin": "Aanmelden met je Toone-account",
+      "chat": "Chatten met Claude Code of Codex in je projectmap. Claude vraagt het eerst voordat het een bestand wijzigt of een opdracht uitvoert, tenzij je een modus kiest die dat toestaat. Codex vraagt niet vóór elke actie, dus kies Read only of Project. In Project wijzigt Codex bestanden en voert het opdrachten uit in het project zonder te vragen.",
+      "routines": "Routines die Claude- of Codex-stappen combineren met scriptstappen in PowerShell of Node, en in Python als dat op je pc staat. Codex-stappen draaien met volledige toegang.",
+      "browser": "De ingebouwde browser",
+      "editor": "De bestandseditor, en de wijzigingen en geschiedenis van je project met git"
+    },
+    "outTitle": "Nog niet in de bèta",
+    "out": {
+      "providers": "Gemini en andere AI-aanbieders. Gemini staat in de app, maar is in de bèta nog niet getest en wordt nog niet ondersteund. De bèta werkt met Claude Code en Codex.",
+      "mac": "Vergaderingen, agenda, telefoon en Live Share",
+      "explore": "Explore en routines delen",
+      "arm": "Pc's met een ARM-processor, zoals Snapdragon-laptops",
+      "updates": "Automatische updates"
+    },
+    "outNote": "Misschien zie je in de app al knoppen voor een paar hiervan. Op Windows zijn ze nog niet klaar.",
+    "updatesTitle": "Updates en goed om te weten",
+    "updatesBody": "De bèta werkt zichzelf niet bij. Nieuwe versies verschijnen op deze pagina: sluit Toone af en voer het nieuwe installatieprogramma uit over het oude. Je projecten en gesprekken blijven bewaard. Als je het venster sluit, blijft Toone draaien. Het pictogram staat bij de verborgen pictogrammen: klik op de ^ naast de klok om het te vinden. Klik met de rechtermuisknop op het pictogram en kies Quit Toone om af te sluiten.",
+    "testFolder": "De AI werkt met echte bestanden in je project. Zolang Toone voor Windows in bèta is, begin je het best met een testmap of een project dat in git staat.",
+    "reportTitle": "Een probleem melden",
+    "reportBody": "Mail naar <mail>{email}</mail> wat je deed, wat je verwachtte en wat er in plaats daarvan gebeurde. Een schermafbeelding helpt (Windows-toets + Shift + S), net als je Windows-versie en de versie van Toone. Stuur geen wachtwoorden, API-sleutels of andere gevoelige gegevens.",
+    "privacyTitle": "Privacy",
+    "privacyBody": "Toone bewaart je gesprekken, routines en instellingen op je pc. Als de AI werkt, gaat wat die leest naar Anthropic (Claude) of OpenAI (Codex), onder je eigen account en de voorwaarden daarvan, net als wanneer je Claude Code of Codex los gebruikt. De server van Toone ontvangt je accountgegevens wanneer je je aanmeldt, niet je gesprekken of bestanden. De details staan in het <privacy>privacybeleid</privacy> (in het Engels)."
   }
 }

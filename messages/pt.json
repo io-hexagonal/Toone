@@ -768,7 +768,8 @@
           "body": "Cada passo aparece em direto no grafo, com o que fez e porque parou. Os passos que enviam, publicam ou pagam podem esperar pelo seu OK."
         }
       }
-    }
+    },
+    "alsoWindows": "Também no Windows (beta)"
   },
   "privacyChoices": {
     "title": "Cookies e análise",
@@ -793,7 +794,8 @@
     "contact": "Contato",
     "rights": "Todos os direitos reservados.",
     "featuredOn": "Destaque em",
-    "compare": "Comparação"
+    "compare": "Comparação",
+    "windows": "Windows (beta)"
   },
   "meta": {
     "siteTitle": "Toone | Rotinas que combinam scripts e agentes de IA, no seu Mac",
@@ -1379,5 +1381,73 @@
     "missingTitle": "Este link não está ativo",
     "missingSub": "Pode ter terminado. Podes experimentar o Toone na mesma.",
     "error": "Não foi possível abrir este link. Tenta novamente daqui a pouco."
+  },
+  "windowsPage": {
+    "metaTitle": "Toone para Windows (beta): baixar e instalar",
+    "metaDescription": "O Toone para Windows está em beta pública. Transforme o trabalho que repete em rotinas no seu PC, com o Claude Code ou o OpenAI Codex. Requisitos, passos de instalação e o que a beta inclui.",
+    "eyebrow": "Beta pública",
+    "title": "Toone para Windows",
+    "subtitle": "Transforme o trabalho que se repete em rotinas no seu PC. Os scripts executam os passos que nunca mudam e o Claude ou o Codex fica só com os que pedem critério, no seu próprio plano do Claude ou do ChatGPT.",
+    "download": "Baixar para Windows (beta)",
+    "requirementShort": "Windows 11, 64 bits, Intel ou AMD",
+    "version": "Versão {version}",
+    "sha256Label": "SHA-256",
+    "macLink": "Usa um Mac? Obtenha o Toone para Mac",
+    "needTitle": "O que você precisa",
+    "need": {
+      "windows": "Um PC com Windows 11 de 64 bits e processador Intel ou AMD.",
+      "claude": "O Claude Code ou o OpenAI Codex, instalado antes de instalar o Toone. O Claude Code precisa de um plano pago do Claude (Pro, Max, Team ou Enterprise) ou de uma conta do Claude Console. Para instalá-lo, abra o PowerShell e execute:",
+      "claudeAfter": "Se o instalador pedir para adicionar uma pasta ao PATH, pode pular essa parte: o Toone encontra o Claude Code sozinho. Você não inicia sessão aqui. A sessão é iniciada na configuração do Toone, no passo 4 abaixo.",
+      "codex": "Para usar o Codex, abra o PowerShell e execute:",
+      "codexAfter": "Depois inicie sessão na configuração do Toone, no passo 4, com a sua conta do ChatGPT.",
+      "account": "Uma conta Toone. Você pode criá-la no aplicativo na primeira vez que o abrir.",
+      "git": "<git>Git para Windows</git>, recomendado. O Toone o usa para mostrar as alterações e o histórico do seu projeto."
+    },
+    "installTitle": "Instalação em quatro passos",
+    "steps": {
+      "1": {
+        "title": "Baixe o instalador",
+        "body": "Clique em Baixar para Windows (beta). Se o Edge avisar que o arquivo não é baixado com frequência, clique nos três pontos (…) ao lado do aviso e depois em Manter. Na caixa seguinte, o botão principal é Excluir: clique na seta ao lado dele e depois em Manter assim mesmo. Outros navegadores podem pedir que você escolha Manter."
+      },
+      "2": {
+        "title": "Abra o instalador",
+        "body": "O Windows pode mostrar uma caixa azul: “O Windows protegeu o computador”. Se aparecer, clique em Mais informações e depois em Executar assim mesmo."
+      },
+      "3": {
+        "title": "Siga o instalador",
+        "body": "Ele instala o Toone só para o seu usuário do Windows e não pede senha de administrador."
+      },
+      "4": {
+        "title": "Abra o Toone e inicie sessão",
+        "body": "Procure o Toone no menu Iniciar. A configuração pede primeiro a sua conta do Toone. No passo AI Providers, clique em Sign In ao lado do Claude Code ou do Codex e inicie sessão no navegador que abrir. Se o navegador mostrar um código, cole-o no Toone. Também é possível fazer isso depois em Settings > AI Providers."
+      }
+    },
+    "warningTitle": "Por que o Windows mostra um aviso",
+    "warningBody": "O instalador da beta ainda não tem assinatura de código. A assinatura é como o Windows reconhece quem publicou um aplicativo, por isso, por enquanto, o Windows pode mostrar este aviso antes de executar o instalador. Significa que o Windows ainda não reconhece o editor, não que encontrou um problema no arquivo. Baixe o Toone só desta página.",
+    "checksumBody": "Para verificar o arquivo, compare o SHA-256 dele com o indicado acima. No PowerShell, na sua pasta Downloads, execute:",
+    "inTitle": "Na beta",
+    "in": {
+      "signin": "Início de sessão com a sua conta Toone",
+      "chat": "Chat com o Claude Code ou o Codex na pasta do seu projeto. O Claude pergunta antes de alterar um arquivo ou executar um comando, a menos que você escolha um modo que o permita. O Codex não pergunta antes de cada ação, então escolha Read only ou Project. No modo Project, ele edita arquivos e executa comandos no projeto sem perguntar.",
+      "routines": "Rotinas que combinam passos do Claude ou do Codex com passos de script em PowerShell ou Node, e em Python se estiver instalado no seu PC. Os passos do Codex rodam com acesso total.",
+      "browser": "O navegador integrado",
+      "editor": "O editor de arquivos, e as alterações e o histórico do seu projeto com git"
+    },
+    "outTitle": "Ainda não na beta",
+    "out": {
+      "providers": "Gemini e outros provedores de IA. O Gemini aparece no aplicativo, mas ainda não foi testado nem tem suporte na beta. A beta funciona com o Claude Code e o Codex.",
+      "mac": "Reuniões, calendário, telefone e Live Share",
+      "explore": "Explore e o compartilhamento de rotinas",
+      "arm": "PCs com processador ARM, como notebooks Snapdragon",
+      "updates": "Atualizações automáticas"
+    },
+    "outNote": "Você pode ver botões de alguns destes recursos no aplicativo. Eles ainda não estão prontos no Windows.",
+    "updatesTitle": "Atualizações e bom saber",
+    "updatesBody": "A beta não se atualiza sozinha. As novas versões são publicadas nesta página: feche o Toone e execute o novo instalador por cima do anterior. Seus projetos e conversas são mantidos. Fechar a janela mantém o Toone aberto. O ícone dele fica entre os ícones ocultos: clique no ^ ao lado do relógio para encontrá-lo. Para sair, clique com o botão direito no ícone e escolha Quit Toone.",
+    "testFolder": "A IA trabalha com os arquivos reais do seu projeto. Enquanto o Toone para Windows estiver em beta, comece com uma pasta de teste ou um projeto salvo no git.",
+    "reportTitle": "Relatar um problema",
+    "reportBody": "Escreva para <mail>{email}</mail> contando o que você fez, o que esperava e o que aconteceu. Uma captura de tela ajuda (tecla Windows + Shift + S), assim como a sua versão do Windows e a do Toone. Não envie senhas, chaves de API nem outros dados sensíveis.",
+    "privacyTitle": "Privacidade",
+    "privacyBody": "O Toone guarda as suas conversas, rotinas e configurações no seu PC. Quando a IA trabalha, o que ela lê vai para a Anthropic (Claude) ou a OpenAI (Codex) na sua própria conta e nos termos dela, como quando você usa o Claude Code ou o Codex sozinho. O servidor do Toone recebe os dados da sua conta quando você inicia sessão, não as suas conversas nem os seus arquivos. Os detalhes estão na <privacy>Política de Privacidade</privacy> (em inglês)."
   }
 }

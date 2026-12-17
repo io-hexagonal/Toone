@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/lib/navigation";
 import AccessAvatar from "@/components/AccessAvatar";
 import AppleSignInButton from "@/components/AppleSignInButton";
+import WindowsBetaLink from "@/components/WindowsBetaLink";
 import InvitationAdminLink from "@/components/InvitationAdminLink";
 import {
   ApiError,
@@ -145,6 +146,7 @@ type AuthPageProps = {
 export default function AuthPage({ mode, onAuthenticated, initialCode, onInvitationAccepted, onSwitchMode, heading, contained = false }: AuthPageProps) {
   const t = useTranslations("auth");
   const accountCopy = useTranslations("account");
+  const landingCopy = useTranslations("landing");
   const locale = useLocale();
   const router = useRouter();
   // Hidden entirely until the deployment configures a Services ID + return URL.
@@ -635,6 +637,11 @@ export default function AuthPage({ mode, onAuthenticated, initialCode, onInvitat
                 {t("downloadMac")}
               </Link>
               <div>
+                <WindowsBetaLink className="auth-windows" placement="auth-success">
+                  {landingCopy("alsoWindows")}
+                </WindowsBetaLink>
+              </div>
+              <div>
                 <Link className="auth-signout" href="/account">{accountCopy("links.account")}</Link>
               </div>
               <div>
@@ -980,6 +987,13 @@ export const AUTH_PAGE_CSS = `
             }
             .auth-dl:hover { transform: scale(1.015); }
             .auth-dl svg { width: 17px; height: 17px; fill: currentColor; }
+            .auth-windows {
+              display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+              color: rgba(255,255,255,0.72); font-size: 12.5px; text-underline-offset: 3px;
+            }
+            .auth-windows:hover { color: #fff; }
+            .auth-windows svg { width: 11px; height: 11px; }
+            .auth-windows[data-windows-visitor] { color: rgba(255,255,255,0.94); font-weight: 600; }
             .auth-signout {
               display: inline-block; margin-top: 16px;
               background: none; border: none; padding: 0; cursor: pointer;

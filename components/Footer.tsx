@@ -102,6 +102,7 @@ export default async function Footer({
               <Link href={`${landingPath}#faq`}>FAQ</Link>
               <PricingLink href="/pricing">{billing("nav")}</PricingLink>
               <CreateAccountLink className="ftr-download" placement="footer">{nav("download")}</CreateAccountLink>
+              <Link href="/windows">{t("windows")}</Link>
             </div>
             <div>
               <p className="ftr-heading">{t("proof")}</p>

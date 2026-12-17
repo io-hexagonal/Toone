@@ -5,6 +5,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import AuthenticatedDownloadGrid from "@/components/AuthenticatedDownloadGrid";
 import DownloadGate from "@/components/billing/DownloadGate";
+import WindowsBetaLink from "@/components/WindowsBetaLink";
 import { checkoutAvailable } from "@/components/billing/PricingPlans.helpers";
 import { PRICING_CSS } from "@/components/billing/pricing-styles";
 import { getBillingFeaturesOrOff, getLocalPrices, getPrices, type Price } from "@/lib/billing/api";
@@ -158,6 +159,19 @@ export default async function DownloadPage({ params }: Props) {
               font-size: 13px; text-decoration: none;
             }
             .download-waitlist-link:hover { text-decoration: underline; }
+            /* The Windows beta, beside the Mac builds; a chip on a Windows PC. */
+            .download-windows { text-align: center; margin-top: 14px; }
+            .download-windows a {
+              display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
+              border-radius: 999px; border: 1px solid transparent;
+              color: rgba(255,255,255,0.72); font-size: 13px; text-underline-offset: 3px;
+            }
+            .download-windows a:hover { color: #fff; }
+            .download-windows .windows-glyph { width: 11px; height: 11px; }
+            .download-windows a[data-windows-visitor] {
+              color: rgba(255,255,255,0.94); font-weight: 600; text-decoration: none;
+              background: rgba(124,190,255,0.12); border-color: rgba(174,219,255,0.28);
+            }
             .download-error { color: rgba(255,138,122,.95); text-align: center; margin: 20px 0 0; }
             @media (max-width: 720px) {
               .download-grid { grid-template-columns: 1fr; }
@@ -208,6 +222,9 @@ export default async function DownloadPage({ params }: Props) {
           {t("compatibilityNote")}{" "}
           {/* How-to is English-only, so every locale links the /en page. */}
           <a href="/en/how-to/getting-started/install-and-connect">{t("setupLink")}</a>
+        </p>
+        <p className="download-windows">
+          <WindowsBetaLink placement="downloads">{landing("alsoWindows")}</WindowsBetaLink>
         </p>
         </DownloadGate>
 

@@ -46,6 +46,8 @@ export const ROUTE_SOURCES = {
     "components/affiliates/CreatorIdeas.tsx",
     "lib/creator-ideas.ts",
   ],
+  // The installer link, version and checksum live in lib/windows-beta.ts.
+  "/windows": ["app/[locale]/windows/page.tsx", "lib/windows-beta.ts"],
   "/privacy": ["app/[locale]/privacy/page.tsx", "app/[locale]/privacy/PrivacyContent.tsx"],
   "/terms": [
     "app/[locale]/terms/page.tsx",
