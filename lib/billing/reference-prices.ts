@@ -18,17 +18,19 @@ export const YEARLY_REFERENCE: YearlyReference = "monthly-price";
 /** The monthly plan's reference price. */
 const MONTHLY_REFERENCE = 4000;
 
-/** The lifetime plan's reference price (its price until 17 December 2026, rounded as the page always showed it). */
-const LIFETIME_REFERENCE = 20000;
+/** The lifetime plan's reference price. */
+const LIFETIME_REFERENCE = 36000;
 
 /**
- * What the yearly plan saves against twelve monthly payments, in whole
- * percent, computed from the prices the server sent (20 for 163.20 against
- * 12 x 17); null when it saves nothing or the monthly price is unknown.
+ * How much a price is under its reference, in whole percent, rounded down so
+ * the badge never overstates: 67 against 360 is 81, 17 against 40 is 57
+ * (57.5), 163.20 against 204 is 20 and against 480 is 66. The one place the
+ * percentage comes from; null when there is nothing off.
  */
-export function yearlySavingPercent(yearlyAmount: number, monthlyAmount: number | null): number | null {
-  if (!monthlyAmount || monthlyAmount <= 0 || yearlyAmount <= 0) return null;
-  const percent = Math.round((1 - yearlyAmount / (monthlyAmount * 12)) * 100);
+export function percentOff(amount: number, reference: number | null): number | null {
+  if (!reference || reference <= 0 || !Number.isFinite(amount) || amount <= 0 || amount >= reference) return null;
+  // Whole minor units, so the division is exact where the result is a whole number.
+  const percent = Math.floor(((reference - amount) * 100) / reference);
   return percent > 0 ? percent : null;
 }
 

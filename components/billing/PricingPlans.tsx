@@ -7,10 +7,10 @@ import { DEFAULT_CURRENCY, currencyFromSearch, visitorCurrency, type DisplayCurr
 import {
   YEARLY_REFERENCE,
   formatLike,
+  percentOff,
   referenceAmount,
   yearlyPerMonth,
   yearlyReferenceFromSearch,
-  yearlySavingPercent,
   type YearlyReference,
 } from "@/lib/billing/reference-prices";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -255,16 +255,18 @@ export default function PricingPlans({
 
   const plans = orderedPrices(localPrices?.[currency] ?? prices);
   const monthlyAmount = plans.find(price => price.plan === "pro_monthly")?.amount ?? null;
-  /** The struck-through reference price of a plan without a running offer; null when there is none. */
+  /** The reference amount of a plan without a running offer; null when there is none. */
+  const reference = (price: Price) => offerPrice(price) ? null : referenceAmount(price.plan, price.amount, monthlyAmount, yearlyReference);
+  /** The struck-through reference price, written like the price. */
   const referencePrice = (price: Price) => {
-    if (offerPrice(price)) return null;
-    const reference = referenceAmount(price.plan, price.amount, monthlyAmount, yearlyReference);
-    return reference ? formatLike(price.display_price, reference) : null;
+    const amount = reference(price);
+    return amount ? formatLike(price.display_price, amount) : null;
   };
-  /** The yearly plan's saving against twelve monthly payments, shown while no offer replaces its price; null otherwise. */
-  const yearlySaving = (price: Price) => price.plan === "pro_yearly" && !offerPrice(price)
-    ? yearlySavingPercent(price.amount, monthlyAmount)
-    : null;
+  /** How much the price is under its struck-through reference, in whole percent rounded down; null without one. */
+  const referenceOff = (price: Price) => percentOff(price.amount, reference(price));
+  /** The yearly price per month is shown while the plan costs less than twelve monthly payments and no offer replaces its price. */
+  const showsYearlyPerMonth = (price: Price) => price.plan === "pro_yearly" && !offerPrice(price) && monthlyAmount !== null
+    && price.amount < monthlyAmount * 12;
   const current = entitlement.kind === "ready" ? entitlement.entitlement : null;
   const owned = plans.map(price => planAvailability(price.plan, current)).find(state => state !== "open");
 
@@ -360,21 +362,21 @@ export default function PricingPlans({
                   </svg>
                   {t("promoBadge")}
                 </span>
-              ) : yearlySaving(price) ? (
-                <span className="pricing-badge pricing-badge--offer">{t("yearlySave", { percent: yearlySaving(price) ?? 0 })}</span>
               ) : (
                 selected === price.plan && <span className="pricing-badge">{t("selected")}</span>
               )}
               <h2>{t(NAME_KEY[price.plan])}</h2>
               <p className="pricing-price">
+                {/* The struck-through price and how much is off sit on their own line above the price, so no card wraps. */}
                 {offerPrice(price) ? (
-                  <>
-                    <s className="pricing-before">{roundedPrice(price.amount, price.display_price)}</s>{" "}
-                  </>
+                  <span className="pricing-ref">
+                    <s className="pricing-before">{roundedPrice(price.amount, price.display_price)}</s>
+                  </span>
                 ) : referencePrice(price) && (
-                  <>
-                    <s className="pricing-before">{referencePrice(price)}</s>{" "}
-                  </>
+                  <span className="pricing-ref">
+                    <s className="pricing-before">{referencePrice(price)}</s>
+                    {referenceOff(price) && <span className="pricing-off">{t("referenceOff", { percent: referenceOff(price) ?? 0 })}</span>}
+                  </span>
                 )}
                 <span className="pricing-amount">{withoutEmptyCents(offerPrice(price) ?? price.display_price)}</span>{" "}
                 {/* Lifetime's description already opens with "Pay once", so its price carries no unit. */}
@@ -393,7 +395,7 @@ export default function PricingPlans({
                   {promoUntil}
                 </p>
               )}
-              {yearlySaving(price) && (
+              {showsYearlyPerMonth(price) && (
                 <p className="pricing-was">
                   {t("yearlyPerMonth", { price: formatLike(price.display_price, yearlyPerMonth(price.amount)) })}
                 </p>

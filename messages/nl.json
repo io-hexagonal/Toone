@@ -842,7 +842,7 @@
       "planLifetime": "Levenslang",
       "perMonth": "per maand",
       "perYear": "per jaar",
-      "yearlySave": "Bespaar {percent}%",
+      "referenceOff": "{percent}% korting",
       "yearlyPerMonth": "Ongeveer {price} per maand",
       "once": "eenmalige betaling",
       "descMonthly": "Verlengt elke maand tot je opzegt.",

@@ -842,7 +842,7 @@
       "planLifetime": "A vita",
       "perMonth": "al mese",
       "perYear": "all'anno",
-      "yearlySave": "Risparmia il {percent}%",
+      "referenceOff": "{percent}% di sconto",
       "yearlyPerMonth": "Circa {price} al mese",
       "once": "pagamento unico",
       "descMonthly": "Si rinnova ogni mese finché non annulli.",

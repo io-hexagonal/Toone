@@ -88,10 +88,11 @@ test("with checkout on, the plans render in order with the disclosures", () => {
   const order = ["Monthly", "Yearly", "Lifetime"].map((name) => html.indexOf(`<h2>${name}</h2>`));
   assert.ok(order.every((at) => at >= 0) && order[0] < order[1] && order[1] < order[2], "monthly, yearly, lifetime");
   // Each plan: its struck-through reference price, then the price charged.
-  assert.match(html, /<s class="pricing-before">€40<\/s> <span class="pricing-amount">€17<\/span>/);
-  assert.match(html, /<s class="pricing-before">€204<\/s> <span class="pricing-amount">€163\.20<\/span>/);
-  assert.match(html, /<s class="pricing-before">€200<\/s> <span class="pricing-amount">€67<\/span>/);
-  assert.match(html, /Save 20%/);
+  const card = (before: string, off: string, amount: string) => new RegExp(
+    `<span class="pricing-ref"><s class="pricing-before">${before}</s><span class="pricing-off">${off}% off</span></span><span class="pricing-amount">${amount}</span>`);
+  assert.match(html, card("€40", "57", "€17"));
+  assert.match(html, card("€204", "20", "€163\\.20"));
+  assert.match(html, card("€360", "81", "€67"));
   assert.match(html, /About €13\.60 a month/);
   assert.match(html, /Prices include VAT where applicable\. Checkout may show the price in your local currency, with any tax that applies there; it shows the exact amount before you pay\./);
   assert.match(html, /renew automatically until you cancel/);

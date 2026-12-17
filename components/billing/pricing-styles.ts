@@ -60,11 +60,18 @@ export const PRICING_CSS = `
             }
             /* Always on its own line under the price, so no card wraps differently from its neighbour. */
             .pricing-per { display: block; margin-top: 4px; color: rgba(255,255,255,0.5); font-size: 14px; white-space: nowrap; }
-            /* The price before the offer sits right beside the new one, on its baseline. */
+            /* The struck-through price and its badge: one quiet line above the price. */
+            .pricing-ref { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; min-height: 24px; }
             .pricing-before {
-              color: rgba(255,255,255,0.5); margin-right: 4px;
-              font-size: 22px; font-weight: 600; letter-spacing: -0.02em;
-              text-decoration-thickness: 2px;
+              color: rgba(255,255,255,0.5);
+              font-size: 18px; font-weight: 600; letter-spacing: -0.02em;
+              text-decoration-thickness: 1.5px;
+            }
+            /* How much the price is under its struck-through reference: a small cream pill on the price's line. */
+            .pricing-off {
+              padding: 4px 9px; border-radius: 999px;
+              background: #f0ede6; color: #1d1c19; white-space: nowrap;
+              font-size: 10px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase;
             }
             /* When the offer ends: quiet, on the line the other cards use for "per month". */
             .pricing-was { margin: -4px 0 10px; color: rgba(255,255,255,0.5); font-size: 14px; }

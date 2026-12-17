@@ -842,7 +842,7 @@
       "planLifetime": "Vitalício",
       "perMonth": "por mês",
       "perYear": "por ano",
-      "yearlySave": "Poupe {percent}%",
+      "referenceOff": "{percent}% de desconto",
       "yearlyPerMonth": "Cerca de {price} por mês",
       "once": "pagamento único",
       "descMonthly": "Renova todos os meses até cancelar.",
