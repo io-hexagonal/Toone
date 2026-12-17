@@ -130,26 +130,20 @@ export default async function HeroLanding({ audience = "business" }: Props) {
               color: #1d1c19; text-wrap: balance;
               margin-bottom: 26px;
             }
-            /* The emphasised phrase sits in a dark chip with a repeat icon,
-               tilted slightly. */
+            /* The emphasised phrase is plain ink, like the line above it,
+               with a repeat icon before it. */
             .hl-accent-node {
-              /* Its own line, shrunk to the chip and centred. */
+              /* Its own line, shrunk to the phrase and centred. */
               position: relative; display: table; margin: 0.1em auto 0;
             }
             .hl-accent {
               display: inline-flex; align-items: center; gap: 0.22em;
-              padding: 0.02em 0.32em 0.06em 0.26em; border-radius: 0.24em;
-              background: var(--season-ink, #1d1c19); color: var(--season-on-ink, #f9f8f5);
-              transform: rotate(-1.5deg);
+              color: #1d1c19;
             }
             .hl-accent-icon { width: 0.62em; height: 0.62em; flex: none; }
-            /* A long phrase (other languages) wraps: a chip would stretch to
-               the full width, so it gets a plain dark highlight per line. */
-            .hl-accent-long {
-              background: var(--season-ink, #1d1c19); color: var(--season-on-ink, #f9f8f5);
-              padding: 0 0.18em 0.04em; border-radius: 0.18em;
-              -webkit-box-decoration-break: clone; box-decoration-break: clone;
-            }
+            /* A long phrase (other languages) wraps, so it stays in the
+               sentence as plain ink, without the icon. */
+            .hl-accent-long { color: #1d1c19; }
 
             .hl-tag {
               color: rgba(29,28,25,0.66); font-size: clamp(17px, 1.45vw, 20px); line-height: 1.55;
