@@ -71,6 +71,19 @@ export default async function ClosingCtaBand() {
             }
             .cta-facts svg { width: 16px; height: 16px; color: var(--season-ink, #1d1c19); }
             @media (max-width: 640px) { .cta-facts li { font-size: 16px; padding: 10px 16px; } }
+            /* Free accounts are not open yet: the chip says so, in a small
+               tag that sits on its top edge like a tooltip, always shown. */
+            .cta-facts li[data-fact="free"] { position: relative; color: rgba(29,28,25,0.6); }
+            .cta-facts li[data-fact="free"] svg { color: rgba(29,28,25,0.4); }
+            .cta-soon {
+              position: absolute; left: 50%; bottom: calc(100% - 9px); transform: translateX(-50%);
+              padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+              background: #1d1c19; color: #f9f8f5;
+              font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+            }
+            .cta-facts { padding-top: 12px; }
+            /* stacked on phones: room above each chip for the tag */
+            @media (max-width: 640px) { .cta-facts { row-gap: 20px; } }
             .cta-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; }
 
           `,
@@ -82,11 +95,12 @@ export default async function ClosingCtaBand() {
         <p className="cta-sub">{t("sub")}</p>
         <ul className="cta-facts">
           {FACTS.map((fact) => (
-            <li key={fact}>
+            <li key={fact} data-fact={fact}>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="m3.4 8.4 2.9 2.9 6.3-6.6" />
               </svg>
               {t(`facts.${fact}`, { free: TOONE_PRO_FREE_ROUTINE_CREATIONS })}
+              {fact === "free" && <span className="cta-soon">{t("facts.freeSoon")}</span>}
             </li>
           ))}
         </ul>

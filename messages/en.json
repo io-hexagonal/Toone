@@ -709,6 +709,7 @@
       "sub": "Pick a ready-made routine or describe your own, and give it a week.",
       "facts": {
         "free": "Create {free} routines free",
+        "freeSoon": "Coming soon",
         "runs": "Unlimited runs",
         "plan": "Your own Claude Code or Codex"
       },

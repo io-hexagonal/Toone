@@ -709,6 +709,7 @@
       "sub": "Choisissez une routine prête à l’emploi ou décrivez la vôtre, et laissez-lui une semaine.",
       "facts": {
         "free": "Créez {free} routines gratuitement",
+        "freeSoon": "Bientôt disponible",
         "runs": "Exécutions illimitées",
         "plan": "Votre propre Claude Code ou Codex"
       },

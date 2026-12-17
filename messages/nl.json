@@ -709,6 +709,7 @@
       "sub": "Kies een kant-en-klare routine of beschrijf je eigen, en geef hem een week.",
       "facts": {
         "free": "Maak {free} routines gratis",
+        "freeSoon": "Binnenkort",
         "runs": "Onbeperkte runs",
         "plan": "Je eigen Claude Code of Codex"
       },

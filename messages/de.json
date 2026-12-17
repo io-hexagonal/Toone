@@ -709,6 +709,7 @@
       "sub": "Wählen Sie eine fertige Routine oder beschreiben Sie Ihre eigene, und geben Sie ihr eine Woche.",
       "facts": {
         "free": "{free} Routinen kostenlos erstellen",
+        "freeSoon": "Demnächst",
         "runs": "Unbegrenzte Läufe",
         "plan": "Ihr eigenes Claude Code oder Codex"
       },
