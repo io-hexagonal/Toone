@@ -333,7 +333,7 @@
   "landing": {
     "personal": {
       "heroTitle": "Precisión para tus <accent>flujos agénticos y rutinas</accent>",
-      "heroTag": "Descríbelo una vez y Toone lo convierte en una rutina en tu Mac: los scripts ejecutan los pasos que nunca cambian y los agentes de IA solo los que requieren criterio.",
+      "heroTag": "Descríbelo una vez y Toone lo convierte en una rutina en tu equipo: los scripts ejecutan los pasos que nunca cambian y los agentes de IA solo los que requieren criterio.",
       "featuresTitle": "Todo lo que tus agentes necesitan para hacer el trabajo",
       "featuresSub": "Un espacio para tus agentes, tus flujos de trabajo y tus resultados.",
       "seeAllFeatures": "Ver todas las funciones",
@@ -730,18 +730,18 @@
       "more": "Comparar en detalle",
       "ways": {
         "nodes": {
-          "name": "Automatización por nodos",
+          "name": "Ya hecho",
           "like": "Como n8n, Make o Zapier",
           "verdict": "Exacta, pero cada nodo se conecta <b>a mano</b>, y la IA es un nodo más que configuras."
         },
         "agents": {
-          "name": "Agentes con horario",
+          "name": "Casero",
           "like": "Como una tarea de chat programada o un agente de código con temporizador",
           "verdict": "Flexible, pero <b>caro</b>: cada paso pasa por un modelo, así que todos gastan de tu plan de IA y pueden salir distintos."
         },
         "toone": {
           "name": "Toone",
-          "like": "Scripts y agentes, en tu Mac",
+          "like": "Scripts y agentes, en tu equipo",
           "verdict": "Los scripts ejecutan los pasos fijos con exactitud; los agentes solo los pasos que requieren <b>criterio</b>."
         }
       }
@@ -769,7 +769,7 @@
         }
       }
     },
-    "alsoWindows": "También en Windows (beta)"
+    "alsoWindows": "También en Windows"
   },
   "privacyChoices": {
     "title": "Cookies y análisis",
@@ -795,11 +795,11 @@
     "rights": "Todos los derechos reservados.",
     "featuredOn": "Destacado en",
     "compare": "Comparativa",
-    "windows": "Windows (beta)"
+    "windows": "Windows"
   },
   "meta": {
-    "siteTitle": "Toone | Rutinas que combinan scripts y agentes de IA, en tu Mac",
-    "siteDescription": "Toone convierte el trabajo que repites en rutinas en tu Mac: los scripts ejecutan los pasos que nunca cambian y los agentes de IA solo los que requieren criterio. Descríbelo con tus palabras y mira cada ejecución, con tu propio Claude Code o Codex.",
+    "siteTitle": "Toone | Rutinas que combinan scripts y agentes de IA, en tu Mac o PC",
+    "siteDescription": "Toone convierte el trabajo que repites en rutinas en tu Mac o PC con Windows: los scripts ejecutan los pasos que nunca cambian y los agentes de IA solo los que requieren criterio. Descríbelo con tus palabras y mira cada ejecución, con tu propio Claude Code o Codex.",
     "ogDescription": "Describe el trabajo. Los scripts ejecutan los pasos fijos, los agentes los que requieren criterio, y tú sigues cada ejecución.",
     "ogTitle": "Toone | Agéntico por defecto. Con scripts donde cuenta."
   },
@@ -808,9 +808,9 @@
     "title": "Lo que nos preguntan primero",
     "sub": "Respuestas breves. La <link>guía del producto</link> profundiza más.",
     "q1": "¿Qué es Toone?",
-    "a1": "Toone es una app para Mac que convierte el trabajo que repites en rutinas. Describes el trabajo con tus palabras; Toone redacta la rutina, ejecuta como scripts los pasos que nunca cambian y entrega a agentes de IA, en tu propio Claude Code o Codex, los pasos que requieren criterio. Sigues cada ejecución en directo y puedes pausarla, editarla y reanudarla.",
+    "a1": "Toone es una app para Mac y Windows que convierte el trabajo que repites en rutinas. Describes el trabajo con tus palabras; Toone redacta la rutina, ejecuta como scripts los pasos que nunca cambian y entrega a agentes de IA, en tu propio Claude Code o Codex, los pasos que requieren criterio. Sigues cada ejecución en directo y puedes pausarla, editarla y reanudarla.",
     "q2": "¿Toone es solo n8n, Zapier o Make con IA?",
-    "a2": "No. En n8n, Make o Zapier conectas cada nodo a mano, y la IA es un nodo más del flujo. En Toone describes el trabajo y Toone construye la rutina: scripts para lo que nunca cambia, agentes para lo que requiere criterio y un contrato en cada resultado. ¿Necesitas rutinas que funcionen las 24 horas, incluso con el Mac cerrado? Hosted Toone las ejecuta en la nube. <soon>Próximamente</soon>",
+    "a2": "No. En n8n, Make o Zapier conectas cada nodo a mano, y la IA es un nodo más del flujo. En Toone describes el trabajo y Toone construye la rutina: scripts para lo que nunca cambia, agentes para lo que requiere criterio y un contrato en cada resultado. ¿Necesitas rutinas que funcionen las 24 horas, incluso con el equipo apagado? Hosted Toone las ejecuta en la nube. <soon>Próximamente</soon>",
     "q3": "¿Cuánto cuesta una ejecución?",
     "a3": "Los pasos automáticos son scripts, así que no gastan nada de tu plan de IA. Los pasos de agente usan el plan de Claude o ChatGPT que ya pagas, a través de Claude Code o Codex; no hay que comprarnos ningún plan de IA aparte. Los servicios de pago que llame un paso, como Semrush, te los cobran como siempre. Ejecutar rutinas nunca tiene límite.",
     "q4": "¿Tengo que escribir código?",
@@ -820,13 +820,15 @@
     "q6": "¿Qué pasa cuando un paso falla o se queda corto?",
     "a6": "Los contratos revisan el resultado de cada paso. Un paso que se queda corto reintenta, cambia a una alternativa o se pausa y te pregunta, según la regla que definas. Edítalo con tus palabras y reanuda donde se detuvo; los pasos terminados conservan sus resultados.",
     "q7": "¿Dónde se ejecuta y dónde están mis datos?",
-    "a7": "En tu Mac. Las rutinas, el historial de ejecuciones y los archivos del proyecto se quedan en tu equipo. Los pasos de agente envían aquello en lo que trabajan a Anthropic u OpenAI a través de tu propio Claude Code o Codex, bajo las condiciones de tu plan. Los pasos que envían, publican o pagan pueden esperar tu aprobación.",
+    "a7": "En tu propio equipo. Las rutinas, el historial de ejecuciones y los archivos del proyecto se quedan en tu equipo. Los pasos de agente envían aquello en lo que trabajan a Anthropic u OpenAI a través de tu propio Claude Code o Codex, bajo las condiciones de tu plan. Los pasos que envían, publican o pagan pueden esperar tu aprobación.",
     "q8": "¿Qué pasa si mi Mac está en reposo cuando toca una rutina?",
     "a8": "Hosted Toone ejecutará tus rutinas en la nube, las 24 horas. <soon>Próximamente</soon> Hasta entonces, una ejecución que toca mientras tu Mac duerme no se pierde: se ejecuta una vez cuando el Mac vuelva a estar activo con Toone abierto y después la rutina retoma su horario habitual.",
     "q9": "¿Toone es gratis? ¿Qué añade Toone Pro?",
     "a9": "Sí. Cada cuenta puede crear {free} rutinas gratis, y ejecutar rutinas nunca tiene límite. Toone Pro quita el límite de creación de rutinas, con un pago mensual, anual o único de por vida. Los planes y precios están en la página de precios.",
     "q10": "¿Cómo empiezo?",
-    "a10": "Crea una cuenta en trytoone.com y descarga Toone para tu Mac. Parte de una rutina lista en Explore o describe la tuya; la configuración guiada te lleva a una primera ejecución en unos quince minutos. Si tienes un código, canjéalo en trytoone.com/redeem."
+    "a10": "Crea una cuenta en trytoone.com y descarga Toone para Mac o Windows. Parte de una rutina lista en Explore o describe la tuya; la configuración guiada te lleva a una primera ejecución en unos quince minutos. Si tienes un código, canjéalo en trytoone.com/redeem.",
+    "q11": "¿Toone funciona en Windows?",
+    "a11": "Sí. Toone funciona en PC con Windows 11 y procesador Intel o AMD, con tu propio Claude Code o Codex. Algunas funciones de la app para Mac aún no están en Windows, como reuniones, calendario, teléfono y Explore. Qué incluye y cómo instalarlo está en trytoone.com/windows."
   },
   "billing": {
     "nav": "Precios",

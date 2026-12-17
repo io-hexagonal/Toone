@@ -333,7 +333,7 @@
   "landing": {
     "personal": {
       "heroTitle": "Precisie voor je <accent>agentische workflows en routines</accent>",
-      "heroTag": "Beschrijf het één keer en Toone maakt er een routine van op je Mac: scripts voeren de stappen uit die nooit veranderen, AI-agents alleen de stappen die oordeelsvermogen vragen.",
+      "heroTag": "Beschrijf het één keer en Toone maakt er een routine van op je computer: scripts voeren de stappen uit die nooit veranderen, AI-agents alleen de stappen die oordeelsvermogen vragen.",
       "featuresTitle": "Alles wat je agents nodig hebben om het werk te doen",
       "featuresSub": "Eén werkplek voor je agents, je workflows en je resultaten.",
       "seeAllFeatures": "Bekijk alle functies",
@@ -730,18 +730,18 @@
       "more": "Vergelijk in detail",
       "ways": {
         "nodes": {
-          "name": "Nodegebaseerde automatisering",
+          "name": "Kant-en-klaar",
           "like": "Zoals n8n, Make of Zapier",
           "verdict": "Exact, maar elke node bedraad je <b>met de hand</b>, en AI is er gewoon een node bij."
         },
         "agents": {
-          "name": "Agents op een schema",
+          "name": "Zelfbouw",
           "like": "Zoals een ingeplande chattaak of een coderingsagent op een timer",
           "verdict": "Flexibel, maar <b>duur</b>: elke stap loopt via een model, dus elke stap kost van je AI-abonnement en kan anders uitpakken."
         },
         "toone": {
           "name": "Toone",
-          "like": "Scripts plus agents, op je Mac",
+          "like": "Scripts plus agents, op je computer",
           "verdict": "Scripts voeren de vaste stappen exact uit; agents nemen alleen de stappen die <b>oordeelsvermogen</b> vragen."
         }
       }
@@ -769,7 +769,7 @@
         }
       }
     },
-    "alsoWindows": "Ook voor Windows (bèta)"
+    "alsoWindows": "Ook voor Windows"
   },
   "privacyChoices": {
     "title": "Cookies en analyse",
@@ -795,11 +795,11 @@
     "rights": "Alle rechten voorbehouden.",
     "featuredOn": "Uitgelicht op",
     "compare": "Vergelijking",
-    "windows": "Windows (bèta)"
+    "windows": "Windows"
   },
   "meta": {
-    "siteTitle": "Toone | Routines met scripts én AI-agents, op je Mac",
-    "siteDescription": "Toone maakt van werk dat je herhaalt routines op je Mac: scripts voeren de stappen uit die nooit veranderen, AI-agents alleen die waar oordeelsvermogen nodig is. Beschrijf het in gewone woorden en kijk mee bij elke run, op je eigen Claude Code of Codex.",
+    "siteTitle": "Toone | Routines met scripts én AI-agents, op je Mac of pc",
+    "siteDescription": "Toone maakt van werk dat je herhaalt routines op je Mac of Windows-pc: scripts voeren de stappen uit die nooit veranderen, AI-agents alleen die waar oordeelsvermogen nodig is. Beschrijf het in gewone woorden en kijk mee bij elke run, op je eigen Claude Code of Codex.",
     "ogDescription": "Beschrijf het werk. Scripts voeren de vaste stappen uit, agents de stappen met oordeelsvermogen, en jij kijkt bij elke run mee.",
     "ogTitle": "Toone | Agentic als standaard. Scripts waar het telt."
   },
@@ -808,9 +808,9 @@
     "title": "Wat mensen ons als eerste vragen",
     "sub": "Korte antwoorden. De <link>productgids</link> gaat dieper.",
     "q1": "Wat is Toone?",
-    "a1": "Toone is een Mac-app die werk dat je herhaalt omzet in routines. Je beschrijft het werk in gewone woorden; Toone tekent de routine uit, voert de stappen die nooit veranderen uit als scripts en geeft de stappen die oordeelsvermogen vragen aan AI-agents op je eigen Claude Code of Codex. Je ziet elke run live en kunt hem pauzeren, bewerken en hervatten.",
+    "a1": "Toone is een app voor Mac en Windows die werk dat je herhaalt omzet in routines. Je beschrijft het werk in gewone woorden; Toone tekent de routine uit, voert de stappen die nooit veranderen uit als scripts en geeft de stappen die oordeelsvermogen vragen aan AI-agents op je eigen Claude Code of Codex. Je ziet elke run live en kunt hem pauzeren, bewerken en hervatten.",
     "q2": "Is Toone gewoon n8n, Zapier of Make met AI?",
-    "a2": "Nee. In n8n, Make of Zapier bedraad je elke node met de hand en is AI één node in de flow. In Toone beschrijf je het werk en bouwt Toone de routine: scripts voor wat nooit verandert, agents voor wat oordeelsvermogen vraagt, en een contract op elke uitkomst. Wil je routines die dag en nacht draaien, ook als je Mac dicht is? Hosted Toone draait ze in de cloud. <soon>Binnenkort</soon>",
+    "a2": "Nee. In n8n, Make of Zapier bedraad je elke node met de hand en is AI één node in de flow. In Toone beschrijf je het werk en bouwt Toone de routine: scripts voor wat nooit verandert, agents voor wat oordeelsvermogen vraagt, en een contract op elke uitkomst. Wil je routines die dag en nacht draaien, ook als je computer uit staat? Hosted Toone draait ze in de cloud. <soon>Binnenkort</soon>",
     "q3": "Wat kost een run?",
     "a3": "Automatische stappen zijn scripts, dus ze gebruiken niets van je AI-abonnement. Agentstappen gebruiken het Claude- of ChatGPT-abonnement dat je al betaalt, via Claude Code of Codex; je koopt bij ons geen apart AI-abonnement. Betaalde diensten die een stap aanroept, zoals Semrush, factureren je gewoon zelf. Routines draaien is nooit beperkt.",
     "q4": "Moet ik code schrijven?",
@@ -820,13 +820,15 @@
     "q6": "Wat gebeurt er als een stap mislukt of tekortschiet?",
     "a6": "Contracten controleren de uitkomst van elke stap. Een stap die tekortschiet probeert het opnieuw, schakelt over op een fallback of pauzeert en vraagt het jou, afhankelijk van de regel die je instelt. Pas hem aan in gewone woorden en ga verder waar hij stopte; afgeronde stappen houden hun resultaten.",
     "q7": "Waar draait het, en waar staat mijn data?",
-    "a7": "Op je Mac. Routines, runhistorie en projectbestanden blijven op je eigen machine. Agentstappen sturen waar ze aan werken naar Anthropic of OpenAI, via je eigen Claude Code of Codex, onder de voorwaarden van je abonnement. Stappen die iets versturen, posten of betalen kunnen op jouw goedkeuring wachten.",
+    "a7": "Op je eigen computer. Routines, runhistorie en projectbestanden blijven op je eigen machine. Agentstappen sturen waar ze aan werken naar Anthropic of OpenAI, via je eigen Claude Code of Codex, onder de voorwaarden van je abonnement. Stappen die iets versturen, posten of betalen kunnen op jouw goedkeuring wachten.",
     "q8": "Wat als mijn Mac in slaap staat wanneer een routine aan de beurt is?",
     "a8": "Hosted Toone draait je routines dag en nacht in de cloud. <soon>Binnenkort</soon> Tot die tijd gaat een run die aan de beurt komt terwijl je Mac slaapt niet verloren: hij draait één keer zodra de Mac weer wakker is en Toone open staat, daarna volgt de routine weer het gewone schema.",
     "q9": "Is Toone gratis? Wat voegt Toone Pro toe?",
     "a9": "Ja. Elk account kan gratis {free} routines maken, en routines draaien is nooit beperkt. Toone Pro haalt de limiet op het maken van routines weg, met een maandelijkse, een jaarlijkse of een eenmalige betaling voor het leven. Abonnementen en prijzen staan op de prijzenpagina.",
     "q10": "Hoe begin ik?",
-    "a10": "Maak een account aan op trytoone.com en download Toone voor je Mac. Begin met een kant-en-klare routine uit Explore of beschrijf je eigen; met de begeleide installatie ben je in zo’n vijftien minuten bij je eerste run. Heb je een code, wissel hem dan in op trytoone.com/redeem."
+    "a10": "Maak een account aan op trytoone.com en download Toone voor Mac of Windows. Begin met een kant-en-klare routine uit Explore of beschrijf je eigen; met de begeleide installatie ben je in zo’n vijftien minuten bij je eerste run. Heb je een code, wissel hem dan in op trytoone.com/redeem.",
+    "q11": "Werkt Toone op Windows?",
+    "a11": "Ja. Toone draait op pc’s met Windows 11 en een Intel- of AMD-processor, met je eigen Claude Code of Codex. Een paar onderdelen van de Mac-app zijn er nog niet op Windows, zoals vergaderingen, agenda, telefoon en Explore. Wat erin zit en hoe je het installeert, staat op trytoone.com/windows."
   },
   "billing": {
     "nav": "Prijzen",

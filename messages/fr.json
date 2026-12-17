@@ -333,7 +333,7 @@
   "landing": {
     "personal": {
       "heroTitle": "La précision pour vos <accent>workflows agentiques et routines</accent>",
-      "heroTag": "Décrivez-le une fois et Toone en fait une routine sur votre Mac : des scripts exécutent les étapes qui ne changent jamais, des agents IA prennent seulement celles qui demandent du jugement.",
+      "heroTag": "Décrivez-le une fois et Toone en fait une routine sur votre ordinateur : des scripts exécutent les étapes qui ne changent jamais, des agents IA prennent seulement celles qui demandent du jugement.",
       "featuresTitle": "Tout ce dont vos agents ont besoin pour faire le travail",
       "featuresSub": "Un espace pour vos agents, vos processus et vos résultats.",
       "seeAllFeatures": "Voir toutes les fonctionnalités",
@@ -730,18 +730,18 @@
       "more": "Comparer en détail",
       "ways": {
         "nodes": {
-          "name": "Automatisation par nœuds",
+          "name": "Prêt à l’emploi",
           "like": "Comme n8n, Make ou Zapier",
           "verdict": "Exacte, mais chaque nœud est câblé <b>à la main</b>, et l’IA n’est qu’un nœud de plus à configurer."
         },
         "agents": {
-          "name": "Agents planifiés",
+          "name": "Fait maison",
           "like": "Comme une tâche de chat planifiée ou un agent de code sur minuteur",
           "verdict": "Souple, mais <b>coûteux</b> : chaque étape passe par un modèle, donc chacune puise dans votre abonnement IA et peut donner un résultat différent."
         },
         "toone": {
           "name": "Toone",
-          "like": "Scripts et agents, sur votre Mac",
+          "like": "Scripts et agents, sur votre ordinateur",
           "verdict": "Les scripts exécutent les étapes fixes à l’identique ; les agents prennent seulement celles qui demandent du <b>jugement</b>."
         }
       }
@@ -769,7 +769,7 @@
         }
       }
     },
-    "alsoWindows": "Aussi sur Windows (bêta)"
+    "alsoWindows": "Aussi sur Windows"
   },
   "privacyChoices": {
     "title": "Cookies et statistiques",
@@ -795,11 +795,11 @@
     "rights": "Tous droits réservés.",
     "featuredOn": "Présenté sur",
     "compare": "Comparatif",
-    "windows": "Windows (bêta)"
+    "windows": "Windows"
   },
   "meta": {
-    "siteTitle": "Toone | Des routines qui mêlent scripts et agents IA, sur votre Mac",
-    "siteDescription": "Toone transforme le travail répétitif en routines sur votre Mac : des scripts exécutent les étapes qui ne changent jamais, des agents IA seulement celles qui demandent du jugement. Décrivez-le avec vos mots et suivez chaque exécution, sur votre propre Claude Code ou Codex.",
+    "siteTitle": "Toone | Des routines qui mêlent scripts et agents IA, sur votre Mac ou PC",
+    "siteDescription": "Toone transforme le travail répétitif en routines sur votre Mac ou PC Windows : des scripts exécutent les étapes qui ne changent jamais, des agents IA seulement celles qui demandent du jugement. Décrivez-le avec vos mots et suivez chaque exécution, sur votre propre Claude Code ou Codex.",
     "ogDescription": "Décrivez le travail. Des scripts exécutent les étapes fixes, des agents celles qui demandent du jugement, et vous suivez chaque exécution.",
     "ogTitle": "Toone | Agentique par défaut. Scripté là où ça compte."
   },
@@ -808,9 +808,9 @@
     "title": "Ce qu’on nous demande en premier",
     "sub": "Des réponses courtes. Le <link>guide du produit</link> va plus loin.",
     "q1": "Qu’est-ce que Toone ?",
-    "a1": "Toone est une app Mac qui transforme le travail répétitif en routines. Vous décrivez le travail avec vos mots ; Toone rédige la routine, exécute sous forme de scripts les étapes qui ne changent jamais et confie celles qui demandent du jugement à des agents IA, sur votre propre Claude Code ou Codex. Vous suivez chaque exécution en direct et pouvez la mettre en pause, la modifier et la reprendre.",
+    "a1": "Toone est une app pour Mac et Windows qui transforme le travail répétitif en routines. Vous décrivez le travail avec vos mots ; Toone rédige la routine, exécute sous forme de scripts les étapes qui ne changent jamais et confie celles qui demandent du jugement à des agents IA, sur votre propre Claude Code ou Codex. Vous suivez chaque exécution en direct et pouvez la mettre en pause, la modifier et la reprendre.",
     "q2": "Toone, c’est juste n8n, Zapier ou Make avec de l’IA ?",
-    "a2": "Non. Dans n8n, Make ou Zapier, vous câblez chaque nœud à la main, et l’IA n’est qu’un nœud du flux. Dans Toone, vous décrivez le travail et Toone construit la routine : des scripts pour ce qui ne change jamais, des agents pour ce qui demande du jugement, et un contrat sur chaque résultat. Besoin de routines qui tournent 24 h/24, même Mac fermé ? Hosted Toone les exécute dans le cloud. <soon>Bientôt disponible</soon>",
+    "a2": "Non. Dans n8n, Make ou Zapier, vous câblez chaque nœud à la main, et l’IA n’est qu’un nœud du flux. Dans Toone, vous décrivez le travail et Toone construit la routine : des scripts pour ce qui ne change jamais, des agents pour ce qui demande du jugement, et un contrat sur chaque résultat. Besoin de routines qui tournent 24 h/24, même ordinateur éteint ? Hosted Toone les exécute dans le cloud. <soon>Bientôt disponible</soon>",
     "q3": "Combien coûte une exécution ?",
     "a3": "Les étapes automatiques sont des scripts : elles ne consomment rien de votre abonnement IA. Les étapes d’agent utilisent l’abonnement Claude ou ChatGPT que vous payez déjà, via Claude Code ou Codex ; nous ne vendons aucun abonnement IA à part. Les services payants qu’une étape appelle, comme Semrush, vous facturent comme d’habitude. Les exécutions ne sont jamais limitées.",
     "q4": "Faut-il savoir coder ?",
@@ -820,13 +820,15 @@
     "q6": "Que se passe-t-il quand une étape échoue ou n’atteint pas son but ?",
     "a6": "Les contrats vérifient le résultat de chaque étape. Une étape insuffisante se relance, bascule sur un plan de repli ou se met en pause et vous interroge, selon la règle que vous avez fixée. Modifiez-la avec vos mots et reprenez là où elle s’était arrêtée ; les étapes terminées gardent leurs résultats.",
     "q7": "Où ça tourne, et où sont mes données ?",
-    "a7": "Sur votre Mac. Les routines, l’historique des exécutions et les fichiers de projet restent sur votre machine. Les étapes d’agent envoient ce sur quoi elles travaillent à Anthropic ou OpenAI via votre propre Claude Code ou Codex, selon les conditions de votre abonnement. Les étapes qui envoient, publient ou paient peuvent attendre votre accord.",
+    "a7": "Sur votre propre ordinateur. Les routines, l’historique des exécutions et les fichiers de projet restent sur votre machine. Les étapes d’agent envoient ce sur quoi elles travaillent à Anthropic ou OpenAI via votre propre Claude Code ou Codex, selon les conditions de votre abonnement. Les étapes qui envoient, publient ou paient peuvent attendre votre accord.",
     "q8": "Et si mon Mac est en veille quand une routine est due ?",
     "a8": "Hosted Toone exécutera vos routines dans le cloud, 24 h/24. <soon>Bientôt disponible</soon> D’ici là, une exécution qui tombe pendant la veille de votre Mac n’est pas perdue : elle se lance une fois au prochain réveil du Mac, avec Toone ouvert, puis la routine reprend son planning habituel.",
     "q9": "Toone est-il gratuit ? Qu’ajoute Toone Pro ?",
     "a9": "Oui. Chaque compte peut créer {free} routines gratuitement, et les exécutions ne sont jamais limitées. Toone Pro lève la limite de création de routines, avec un paiement mensuel, annuel ou unique à vie. Les formules et les prix sont sur la page des tarifs.",
     "q10": "Comment démarrer ?",
-    "a10": "Créez un compte sur trytoone.com et téléchargez Toone pour votre Mac. Partez d’une routine prête à l’emploi sur Explore ou décrivez la vôtre ; la configuration guidée vous mène à une première exécution en quinze minutes environ. Si vous avez un code, utilisez-le sur trytoone.com/redeem."
+    "a10": "Créez un compte sur trytoone.com et téléchargez Toone pour Mac ou Windows. Partez d’une routine prête à l’emploi sur Explore ou décrivez la vôtre ; la configuration guidée vous mène à une première exécution en quinze minutes environ. Si vous avez un code, utilisez-le sur trytoone.com/redeem.",
+    "q11": "Toone fonctionne-t-il sous Windows ?",
+    "a11": "Oui. Toone fonctionne sur les PC sous Windows 11 avec un processeur Intel ou AMD, avec votre propre Claude Code ou Codex. Quelques fonctions de l’app Mac ne sont pas encore sous Windows, comme les réunions, le calendrier, le téléphone et Explore. Ce qui est inclus et comment l’installer se trouve sur trytoone.com/windows."
   },
   "billing": {
     "nav": "Tarifs",
