@@ -769,7 +769,8 @@
         }
       }
     },
-    "alsoWindows": "Anche su Windows"
+    "alsoWindows": "Anche su Windows",
+    "platforms": "Per Mac e Windows"
   },
   "privacyChoices": {
     "title": "Cookie e analisi",
@@ -854,7 +855,7 @@
       "descLifetimeAppSumo": "Paga una volta su AppSumo, in dollari, e riscatta qui il tuo codice. Pro resta attivo, senza rinnovo.",
       "selected": "La tua scelta",
       "buy": "Scegli {plan}",
-      "buyOnAppSumo": "Ottieni Lifetime su AppSumo",
+      "buyOnAppSumo": "Vai su AppSumo",
       "buyBusy": "Apertura del pagamento…",
       "checking": "Verifica del tuo account…",
       "signInToBuy": "Accedi per acquistare",

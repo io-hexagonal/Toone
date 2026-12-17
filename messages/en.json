@@ -769,7 +769,8 @@
         }
       }
     },
-    "alsoWindows": "Also on Windows"
+    "alsoWindows": "Also on Windows",
+    "platforms": "For Mac and Windows"
   },
   "privacyChoices": {
     "title": "Cookies & analytics",
@@ -854,7 +855,7 @@
       "descLifetimeAppSumo": "Pay once on AppSumo, in US dollars, and redeem your code here. Pro stays on, with no renewal.",
       "selected": "Your choice",
       "buy": "Get {plan}",
-      "buyOnAppSumo": "Get Lifetime on AppSumo",
+      "buyOnAppSumo": "Go to AppSumo",
       "buyBusy": "Opening checkout…",
       "checking": "Checking your account…",
       "signInToBuy": "Sign in to buy",

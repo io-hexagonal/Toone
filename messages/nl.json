@@ -769,7 +769,8 @@
         }
       }
     },
-    "alsoWindows": "Ook voor Windows"
+    "alsoWindows": "Ook voor Windows",
+    "platforms": "Voor Mac en Windows"
   },
   "privacyChoices": {
     "title": "Cookies en analyse",
@@ -854,7 +855,7 @@
       "descLifetimeAppSumo": "Betaal één keer bij AppSumo, in Amerikaanse dollars, en wissel je code hier in. Pro blijft aan, zonder verlenging.",
       "selected": "Jouw keuze",
       "buy": "Kies {plan}",
-      "buyOnAppSumo": "Lifetime via AppSumo",
+      "buyOnAppSumo": "Naar AppSumo",
       "buyBusy": "Betaling wordt geopend…",
       "checking": "Je account wordt gecontroleerd…",
       "signInToBuy": "Log in om te kopen",

@@ -769,7 +769,8 @@
         }
       }
     },
-    "alsoWindows": "Также для Windows"
+    "alsoWindows": "Также для Windows",
+    "platforms": "Для Mac и Windows"
   },
   "privacyChoices": {
     "title": "Файлы cookie и аналитика",
@@ -854,7 +855,7 @@
       "descLifetimeAppSumo": "Pay once on AppSumo, in US dollars, and redeem your code here. Pro stays on, with no renewal.",
       "selected": "Your choice",
       "buy": "Get {plan}",
-      "buyOnAppSumo": "Get Lifetime on AppSumo",
+      "buyOnAppSumo": "Go to AppSumo",
       "buyBusy": "Opening checkout…",
       "checking": "Checking your account…",
       "signInToBuy": "Sign in to buy",
