@@ -82,9 +82,9 @@ const THEMES: Partial<Record<SeasonalThemeId, SeasonalTheme>> = {
   xmas: {
     id: "xmas",
     // The strip names no amount: the pricing page shows each visitor's currency.
-    label: "Xmas Sale: Toone Lifetime at its launch price",
+    label: "Winter Sale: Toone Lifetime at its launch price",
     strip: [
-      { text: "Xmas Sale" },
+      { text: "Winter Sale" },
       { text: "Toone Lifetime at its launch price", hot: true },
       { text: "Pay once, keep Toone for good" },
       { text: "Use your AI like a pro" },
