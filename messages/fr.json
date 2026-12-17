@@ -332,8 +332,8 @@
   },
   "landing": {
     "personal": {
-      "heroTitle": "La précision pour vos <accent>workflows agentiques et routines</accent>",
-      "heroTag": "Décrivez-le une fois et Toone en fait une routine sur votre ordinateur : <b>des scripts exécutent les étapes qui ne changent jamais</b>, des agents IA prennent seulement celles qui demandent du jugement.",
+      "heroTitle": "Utilisez votre IA <accent>comme un pro.</accent>",
+      "heroTag": "Toone transforme les tâches que vous répétez en routines. <b>Des scripts exécutent les étapes qui ne changent jamais</b>, sans consommer de tokens, pour que votre abonnement IA aille plus loin.",
       "featuresTitle": "Tout ce dont vos agents ont besoin pour faire le travail",
       "featuresSub": "Un espace pour vos agents, vos processus et vos résultats.",
       "seeAllFeatures": "Voir toutes les fonctionnalités",

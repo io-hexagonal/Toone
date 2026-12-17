@@ -69,7 +69,7 @@ function ClaudeSpark() {
   );
 }
 
-/** Longer emphasised phrases wrap, so they get a highlight instead of the chip. */
+/** Longer emphasised phrases wrap, so they stay in the sentence and do not take their own line. */
 const ACCENT_CHIP_MAX = 18;
 
 export default async function HeroLanding({ audience = "business" }: Props) {
@@ -130,27 +130,15 @@ export default async function HeroLanding({ audience = "business" }: Props) {
               color: #1d1c19; text-wrap: balance;
               margin-bottom: 26px;
             }
-            /* The emphasised phrase is plain ink, like the line above it,
-               with a repeat icon before it. */
+            /* The emphasised phrase is plain ink, like the line above it. */
             .hl-accent-node {
               /* Its own line, shrunk to the phrase and centred. */
               position: relative; display: table; margin: 0.1em auto 0;
             }
-            .hl-accent { position: relative; display: inline-block; color: #1d1c19; }
-            /* The icon hangs to the left of the words, so the words
-               themselves stay centred under the line above. */
-            .hl-accent-icon {
-              position: absolute; right: 100%; top: 50%; margin-right: 0.22em;
-              transform: translateY(-46%); width: 0.62em; height: 0.62em;
-            }
-            /* phones: no room to hang it, so it sits in the line */
-            @media (max-width: 640px) {
-              .hl-accent { display: inline-flex; align-items: center; gap: 0.22em; }
-              .hl-accent-icon { position: static; transform: none; margin: 0; flex: none; }
-            }
+            .hl-accent { display: inline-block; color: #1d1c19; }
             /* A long phrase (other languages) wraps, so it stays in the
-               sentence as plain ink, without the icon. */
-            .hl-accent-long { color: #1d1c19; }
+               sentence as plain ink. */
+            .hl-accent-long { display: block; color: #1d1c19; }
 
             .hl-tag {
               color: rgba(29,28,25,0.66); font-size: clamp(17px, 1.45vw, 20px); line-height: 1.55;
@@ -284,11 +272,6 @@ export default async function HeroLanding({ audience = "business" }: Props) {
               ) : (
                 <span className="hl-accent-node">
                   <span className="hl-accent">
-                    <svg className="hl-accent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M17 2l4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" />
-                      <path d="M7 22l-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" />
-                    </svg>
                     {chunks}
                   </span>
                 </span>
