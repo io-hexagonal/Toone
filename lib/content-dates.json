@@ -74,7 +74,7 @@
   "app/[locale]/unsubscribe/page.tsx": "2026-11-20",
   "app/[locale]/welcome/page.tsx": "2026-11-16",
   "app/[locale]/windows/page.tsx": "2026-12-16",
-  "components/BuiltDifferentlySection.tsx": "2026-12-05",
+  "components/BuiltDifferentlySection.tsx": "2026-12-17",
   "components/ClosingCtaBand.tsx": "2026-12-17",
   "components/FaqSection.tsx": "2026-12-17",
   "components/FeaturedOnStrip.tsx": "2026-11-25",
