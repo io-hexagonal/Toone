@@ -33,9 +33,9 @@ function formatDate(value: string | null | undefined) {
   return value ? new Date(value).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "—";
 }
 
-/** The Lifetime price after a percent off, as Stripe charges it ($199.99 list; the discount is rounded, then subtracted). */
+/** The Lifetime price after a percent off, as Stripe charges it ($67 list since 18 December 2026; the discount is rounded, then subtracted). */
 function lifetimePrice(percent: number): string {
-  const list = 19999;
+  const list = 6700;
   return "$" + ((list - Math.round((list * percent) / 100)) / 100).toFixed(2);
 }
 

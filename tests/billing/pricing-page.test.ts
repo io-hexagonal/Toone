@@ -30,9 +30,9 @@ import messages from "../../messages/en.json" with { type: "json" };
 const read = (path: string) => fs.readFileSync(path, "utf8");
 
 const PRICES: Price[] = normalizePrices([
-  { plan: "pro_lifetime", interval: "lifetime", amount: 19999, currency: "eur", display_price: "€199.99", tax_inclusive: true },
-  { plan: "pro_monthly", interval: "month", amount: 999, currency: "eur", display_price: "€9.99", tax_inclusive: true },
-  { plan: "pro_yearly", interval: "year", amount: 7999, currency: "eur", display_price: "€79.99", tax_inclusive: true },
+  { plan: "pro_lifetime", interval: "lifetime", amount: 6700, currency: "eur", display_price: "€67.00", tax_inclusive: true },
+  { plan: "pro_monthly", interval: "month", amount: 1700, currency: "eur", display_price: "€17.00", tax_inclusive: true },
+  { plan: "pro_yearly", interval: "year", amount: 16320, currency: "eur", display_price: "€163.20", tax_inclusive: true },
 ]);
 
 function render(props: Partial<Parameters<typeof PricingPlans>[0]> = {}) {
@@ -87,8 +87,13 @@ test("with checkout on, the plans render in order with the disclosures", () => {
   const html = render();
   const order = ["Monthly", "Yearly", "Lifetime"].map((name) => html.indexOf(`<h2>${name}</h2>`));
   assert.ok(order.every((at) => at >= 0) && order[0] < order[1] && order[1] < order[2], "monthly, yearly, lifetime");
-  assert.match(html, /€9\.99/);
-  assert.match(html, /Prices are in euros and include VAT where applicable\. Checkout may show the price in your local currency, with any tax that applies there; it shows the exact amount before you pay\./);
+  // Each plan: its struck-through reference price, then the price charged.
+  assert.match(html, /<s class="pricing-before">€40<\/s> <span class="pricing-amount">€17<\/span>/);
+  assert.match(html, /<s class="pricing-before">€204<\/s> <span class="pricing-amount">€163\.20<\/span>/);
+  assert.match(html, /<s class="pricing-before">€200<\/s> <span class="pricing-amount">€67<\/span>/);
+  assert.match(html, /Save 20%/);
+  assert.match(html, /About €13\.60 a month/);
+  assert.match(html, /Prices include VAT where applicable\. Checkout may show the price in your local currency, with any tax that applies there; it shows the exact amount before you pay\./);
   assert.match(html, /renew automatically until you cancel/);
   assert.match(html, /Withdraw from a subscription within 14 days and the unused part of the period is refunded\. Lifetime starts at once and isn&#x27;t refunded on withdrawal\. At full price you can ask for a goodwill refund within 14 days; Lifetime bought with a discount code, including the Product Hunt price, is final\./);
   assert.match(html, /14‑day withdrawal on subscriptions, unused part refunded\./);

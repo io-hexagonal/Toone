@@ -3,6 +3,16 @@
 import { seasonalThemeForPromotion } from "@/lib/seasonal/themes";
 import { activeCheckoutPromotion, checkoutPromotionEnds, discountedLifetimePrice, rememberCheckoutPromotion } from "@/lib/billing/checkout-promo";
 import { affiliateAppliesTo, percentOffPrice, rememberedAffiliate, type RememberedAffiliate } from "@/lib/affiliates";
+import { DEFAULT_CURRENCY, currencyFromSearch, visitorCurrency, type DisplayCurrency } from "@/lib/billing/currency";
+import {
+  YEARLY_REFERENCE,
+  formatLike,
+  referenceAmount,
+  yearlyPerMonth,
+  yearlyReferenceFromSearch,
+  yearlySavingPercent,
+  type YearlyReference,
+} from "@/lib/billing/reference-prices";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/lib/navigation";
@@ -15,6 +25,7 @@ import {
   startPortal,
   type BillingFailure,
   type Entitlement,
+  type LocalPrices,
   type Price,
   type ProPlanId,
 } from "@/lib/billing/api";
@@ -57,6 +68,7 @@ const NAME_KEY = { pro_monthly: "planMonthly", pro_yearly: "planYearly", pro_lif
  */
 export default function PricingPlans({
   prices,
+  localPrices,
   checkoutEnabled,
   freeCreations,
   refundDays,
@@ -64,7 +76,10 @@ export default function PricingPlans({
   showSeasonalNotice = true,
   afterStripe,
 }: {
+  /** The euro price list, rendered on the server. */
   prices: Price[];
+  /** The dollar and pound lists; the visitor whose local currency that is sees them instead. */
+  localPrices?: LocalPrices;
   checkoutEnabled: boolean;
   freeCreations: number;
   refundDays: number;
@@ -88,6 +103,10 @@ export default function PricingPlans({
   const [portalState, setPortalState] = useState<"idle" | "opening" | "failed">("idle");
   // A checkout that is already paid and being confirmed: read the plan again shortly.
   const [paymentPending, setPaymentPending] = useState(false);
+  /** The visitor's display currency: euros on the server and until the country is known. */
+  const [currency, setCurrency] = useState<DisplayCurrency>(DEFAULT_CURRENCY);
+  /** What the yearly plan's struck-through price is (`?yearlyRef=204|480` previews the other variant). */
+  const [yearlyReference, setYearlyReference] = useState<YearlyReference>(YEARLY_REFERENCE);
 
   // One-shot parameters: `plan` preselects a card, `from=app` is kept for the
   // success page in this tab, `checkout=cancelled` shows a notice once.
@@ -121,6 +140,10 @@ export default function PricingPlans({
     // Applied for every visitor while the offer runs, not only those who came through a launch link.
     setPromo(activeCheckoutPromotion());
     setAffiliate(rememberedAffiliate());
+    const previewCurrency = currencyFromSearch(window.location.search);
+    if (previewCurrency) setCurrency(previewCurrency);
+    else void visitorCurrency().then(setCurrency);
+    setYearlyReference(yearlyReferenceFromSearch(window.location.search) ?? YEARLY_REFERENCE);
     const params = (initialParams.current ??= readPricingParams(window.location.search));
     setSelected(params.plan);
     setCancelled(params.cancelled);
@@ -230,7 +253,18 @@ export default function PricingPlans({
     if (current) void logout(current);
   }
 
-  const plans = orderedPrices(prices);
+  const plans = orderedPrices(localPrices?.[currency] ?? prices);
+  const monthlyAmount = plans.find(price => price.plan === "pro_monthly")?.amount ?? null;
+  /** The struck-through reference price of a plan without a running offer; null when there is none. */
+  const referencePrice = (price: Price) => {
+    if (offerPrice(price)) return null;
+    const reference = referenceAmount(price.plan, price.amount, monthlyAmount, yearlyReference);
+    return reference ? formatLike(price.display_price, reference) : null;
+  };
+  /** The yearly plan's saving against twelve monthly payments, shown while no offer replaces its price; null otherwise. */
+  const yearlySaving = (price: Price) => price.plan === "pro_yearly" && !offerPrice(price)
+    ? yearlySavingPercent(price.amount, monthlyAmount)
+    : null;
   const current = entitlement.kind === "ready" ? entitlement.entitlement : null;
   const owned = plans.map(price => planAvailability(price.plan, current)).find(state => state !== "open");
 
@@ -326,14 +360,20 @@ export default function PricingPlans({
                   </svg>
                   {t("promoBadge")}
                 </span>
+              ) : yearlySaving(price) ? (
+                <span className="pricing-badge pricing-badge--offer">{t("yearlySave", { percent: yearlySaving(price) ?? 0 })}</span>
               ) : (
                 selected === price.plan && <span className="pricing-badge">{t("selected")}</span>
               )}
               <h2>{t(NAME_KEY[price.plan])}</h2>
               <p className="pricing-price">
-                {offerPrice(price) && (
+                {offerPrice(price) ? (
                   <>
                     <s className="pricing-before">{roundedPrice(price.amount, price.display_price)}</s>{" "}
+                  </>
+                ) : referencePrice(price) && (
+                  <>
+                    <s className="pricing-before">{referencePrice(price)}</s>{" "}
                   </>
                 )}
                 <span className="pricing-amount">{withoutEmptyCents(offerPrice(price) ?? price.display_price)}</span>{" "}
@@ -351,6 +391,11 @@ export default function PricingPlans({
               {offerPrice(price) && !affiliateOffer(price.plan) && promoUntil && (
                 <p className="pricing-was">
                   {promoUntil}
+                </p>
+              )}
+              {yearlySaving(price) && (
+                <p className="pricing-was">
+                  {t("yearlyPerMonth", { price: formatLike(price.display_price, yearlyPerMonth(price.amount)) })}
                 </p>
               )}
               <p className="pricing-desc">{t(DESC_KEY[price.plan])}</p>
@@ -415,7 +460,7 @@ export default function PricingPlans({
       {plans.length > 0 && (
         <div className="pricing-fineprint">
           <p>
-            {t.rich("termsShort", {
+            {t.rich(taxNoteKey(plans) === "vatIncluded" ? "termsShort" : "termsShortTaxExcluded", {
               days: refundDays,
               terms: chunks => <Link href="/terms#toone-pro">{chunks}</Link>,
             })}

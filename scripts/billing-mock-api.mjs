@@ -86,10 +86,19 @@ const CODE_ERRORS = {
 const DAY = 24 * 60 * 60 * 1000;
 
 const PRICES = [
-  { plan: "pro_monthly", interval: "month", amount: 999, currency: "eur", display_price: "€9.99", tax_inclusive: true },
-  { plan: "pro_yearly", interval: "year", amount: 7999, currency: "eur", display_price: "€79.99", tax_inclusive: true },
-  { plan: "pro_lifetime", interval: "lifetime", amount: 19999, currency: "eur", display_price: "€199.99", tax_inclusive: true },
+  { plan: "pro_monthly", interval: "month", amount: 1700, currency: "eur", display_price: "€17.00", tax_inclusive: true },
+  { plan: "pro_yearly", interval: "year", amount: 16320, currency: "eur", display_price: "€163.20", tax_inclusive: true },
+  { plan: "pro_lifetime", interval: "lifetime", amount: 6700, currency: "eur", display_price: "€67.00", tax_inclusive: true },
 ];
+
+/** Like the server: the same amounts in each currency; euros and pounds include VAT, dollars do not. */
+function pricesIn(currency) {
+  if (currency === "eur") return PRICES;
+  const symbol = currency === "usd" ? "$" : "£";
+  return PRICES.map((price) => ({
+    ...price, currency, display_price: price.display_price.replace("€", symbol), tax_inclusive: currency !== "usd",
+  }));
+}
 
 function iso(ms) {
   return new Date(ms).toISOString();
@@ -353,7 +362,7 @@ export function createBillingMock(options = {}) {
       if (!flag.checkout()) return ok(res, []);
       const prices = state.scenario === "future_enums"
         ? [...PRICES, { plan: "pro_team", interval: "month", amount: 2900, currency: "eur", display_price: "€29", tax_inclusive: true }]
-        : PRICES;
+        : pricesIn(currency ?? "eur");
       return ok(res, prices);
     }
     if (p === "/v1/billing/contract-requests" && method === "POST") {
