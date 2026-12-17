@@ -6,7 +6,7 @@ import { NewcomerIdeasCards } from "@/components/affiliates/CreatorIdeas";
 import PricingPlans from "@/components/billing/PricingPlans";
 import { PRICING_CSS } from "@/components/billing/pricing-styles";
 import { checkoutAvailable } from "@/components/billing/PricingPlans.helpers";
-import { getBillingFeaturesOrOff, getPrices, type Price } from "@/lib/billing/api";
+import { getBillingFeaturesOrOff, getLocalPrices, getPrices, type Price } from "@/lib/billing/api";
 import { TOONE_PRO_WITHDRAWAL_DAYS, TOONE_PRO_FREE_ROUTINE_CREATIONS } from "@/lib/legal/terms";
 import { pricingMetadata } from "./pricing-metadata";
 
@@ -36,6 +36,7 @@ export default async function PricingPage({ params }: Props) {
     getBillingFeaturesOrOff(CACHE),
   ]);
   const checkoutEnabled = checkoutAvailable(features.stripe_pro_checkout, prices);
+  const localPrices = await getLocalPrices(prices, CACHE);
 
   return (
     <>
@@ -59,6 +60,7 @@ export default async function PricingPage({ params }: Props) {
         </ul>
         <PricingPlans
           prices={prices}
+          localPrices={localPrices}
           checkoutEnabled={checkoutEnabled}
           paidEntry={features.paid_entry}
           freeCreations={TOONE_PRO_FREE_ROUTINE_CREATIONS}

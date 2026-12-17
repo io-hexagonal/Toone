@@ -38,8 +38,9 @@ const PROMOTION_ENDS: Readonly<Record<string, string>> = {
   PRODUCTHUNT: "2026-11-25T23:59:00Z",
   // Stripe promo_1Uf12zDlJ5eMLfNlZF1d1vxc (coupon WHRwp98m, 80% once, Lifetime minimum), expires 1796169599.
   BLACKFRIDAY: "2026-12-01T23:59:59Z",
-  // Stripe promo_1UjMYZDlJ5eMLfNlIExrFS4c (coupon GDEqT3Sr, 80% once, Lifetime minimum), expires 1798761599.
-  XMAS: "2026-12-31T23:59:59Z",
+  // Stripe promo_1UjMYZDlJ5eMLfNlIExrFS4c (coupon GDEqT3Sr, 80% once, minimum order 199.99). Retired here with
+  // the prices of 18 December 2026: the lifetime plan is below that minimum, so Stripe no longer accepts the code.
+  XMAS: "2026-12-17T00:00:00Z",
 };
 
 /** When the code stops being accepted; null for a code with no end date. */

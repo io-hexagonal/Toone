@@ -8,7 +8,7 @@ import DownloadGate from "@/components/billing/DownloadGate";
 import WindowsBetaLink from "@/components/WindowsBetaLink";
 import { checkoutAvailable } from "@/components/billing/PricingPlans.helpers";
 import { PRICING_CSS } from "@/components/billing/pricing-styles";
-import { getBillingFeaturesOrOff, getPrices, type Price } from "@/lib/billing/api";
+import { getBillingFeaturesOrOff, getLocalPrices, getPrices, type Price } from "@/lib/billing/api";
 import { TOONE_PRO_WITHDRAWAL_DAYS, TOONE_PRO_FREE_ROUTINE_CREATIONS } from "@/lib/legal/terms";
 
 const CACHE = { next: { revalidate: 300 } } as const;
@@ -56,6 +56,7 @@ export default async function DownloadPage({ params }: Props) {
     getBillingFeaturesOrOff(CACHE),
   ]);
   const prices = listed.length ? listed : await developmentPrices();
+  const localPrices = listed.length ? await getLocalPrices(listed, CACHE) : {};
 
   return (
     <>
@@ -185,6 +186,7 @@ export default async function DownloadPage({ params }: Props) {
         <DownloadGate
           paidEntry={features.paid_entry}
           prices={prices}
+          localPrices={localPrices}
           checkoutEnabled={checkoutAvailable(features.stripe_pro_checkout, prices)}
           freeCreations={TOONE_PRO_FREE_ROUTINE_CREATIONS}
           refundDays={TOONE_PRO_WITHDRAWAL_DAYS}

@@ -67,21 +67,32 @@ test("the launch code ends with the last minute of 25 November UTC", () => {
   assert.equal(checkoutPromotionEnded("OTHER", new Date("2030-01-01T00:00:00Z")), false);
 });
 
-test("every visitor gets the active theme's code on the lifetime plan while it runs, with no link or typing", () => {
+test("the Xmas dress carries no checkout code since the prices of 18 December 2026: no visitor gets one without a link or typing", () => {
   const globals = globalThis as unknown as { window?: unknown };
-  const during = new Date("2026-12-10T08:00:00Z");
-  const lastMinute = new Date("2026-12-31T23:59:59Z");
-  const after = new Date("2027-01-01T00:00:00Z");
+  const during = new Date("2026-12-18T08:00:00Z");
   const empty = () => ({ getItem: () => null, setItem: () => undefined });
   try {
     globals.window = { localStorage: empty(), sessionStorage: empty() };
-    assert.equal(activeSeasonalTheme()?.promotion, "XMAS");
+    assert.equal(activeSeasonalTheme()?.id, "xmas");
+    assert.equal(activeSeasonalTheme()?.promotion, undefined);
+    assert.equal(activeSeasonalTheme()?.ends, "2026-12-31T23:59:59Z");
     assert.equal(rememberedCheckoutPromotion(during), null);
-    assert.equal(siteWideCheckoutPromotion(during), "XMAS");
-    assert.equal(activeCheckoutPromotion(during), "XMAS");
-    assert.equal(siteWideCheckoutPromotion(lastMinute), "XMAS");
-    assert.equal(siteWideCheckoutPromotion(after), null);
-    assert.equal(activeCheckoutPromotion(after), null);
+    assert.equal(siteWideCheckoutPromotion(during), null);
+    assert.equal(activeCheckoutPromotion(during), null);
+    // The strip names no amount and no percentage: the pricing page shows each visitor's currency.
+    assert.doesNotMatch(JSON.stringify(activeSeasonalTheme()?.strip), /\d/);
+  } finally {
+    delete globals.window;
+  }
+});
+
+test("a remembered Xmas code is not shown or sent once the prices changed", () => {
+  const globals = globalThis as unknown as { window?: unknown };
+  try {
+    globals.window = { localStorage: memoryStorage(), sessionStorage: memoryStorage() };
+    rememberCheckoutPromotion("XMAS");
+    assert.equal(activeCheckoutPromotion(new Date("2026-12-16T08:00:00Z")), "XMAS");
+    assert.equal(activeCheckoutPromotion(new Date("2026-12-18T07:00:00Z")), null);
   } finally {
     delete globals.window;
   }
@@ -93,22 +104,22 @@ test("a visitor's own remembered code wins while it runs; an ended one gives way
     globals.window = { localStorage: memoryStorage(), sessionStorage: memoryStorage() };
     rememberCheckoutPromotion("PRODUCTHUNT");
     assert.equal(activeCheckoutPromotion(new Date("2026-11-24T08:00:00Z")), "PRODUCTHUNT");
-    assert.equal(activeCheckoutPromotion(new Date("2026-12-10T08:00:00Z")), "XMAS");
+    assert.equal(activeCheckoutPromotion(new Date("2026-12-18T08:00:00Z")), null);
   } finally {
     delete globals.window;
   }
 });
 
-test("the Xmas code takes 80% off the lifetime price and is typed like any other code", () => {
+test("the Xmas code took 80% off the earlier lifetime price and is still recognised when typed", () => {
   // Stripe: 199.99 with 80% off is a 159.99 discount and 40.00 to pay.
   assert.equal(discountedLifetimePrice("XMAS", 19999, "€199.99"), "€40.00");
   assert.equal(discountedLifetimePrice("XMAS", 19999, "199,99 €"), "40,00 €");
   assert.equal(checkoutPromotionCode(" x-mas "), "XMAS");
-  assert.equal(checkoutPromotionEnds("XMAS")?.toISOString(), "2026-12-31T23:59:59.000Z");
+  assert.equal(checkoutPromotionEnds("XMAS")?.toISOString(), "2026-12-17T00:00:00.000Z");
 });
 
 test("every theme with a checkout code has a known code, a discount, an end and its pricing texts in every language", () => {
-  for (const id of ["black-friday", "xmas"] as const) {
+  for (const id of ["black-friday"] as const) {
     const theme = seasonalTheme(id);
     assert.ok(theme?.promotion && theme.pricing, id);
     assert.equal(checkoutPromotionCode(theme.promotion), theme.promotion);
