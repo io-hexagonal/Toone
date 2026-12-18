@@ -101,6 +101,7 @@ export default function SeasonalTheme() {
         dangerouslySetInnerHTML={{
           __html: `
             html:not(.season-over) {
+              --hl-above: ${BAR_HEIGHT}px;
               --season-ink: ${palette.ink};
               --season-surface: ${palette.surface};
               --season-on-ink: ${palette.onInk};
