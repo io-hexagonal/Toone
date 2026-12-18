@@ -1435,7 +1435,7 @@
     },
     "outTitle": "Nog niet in de bèta",
     "out": {
-      "providers": "Gemini en andere AI-aanbieders. Gemini staat in de app, maar is in de bèta nog niet getest en wordt nog niet ondersteund. De bèta werkt met Claude Code en Codex.",
+      "providers": "Volledige ondersteuning voor Gemini. Gemini is in bèta: je kunt het in de app kiezen, maar we hebben het op Windows nog niet volledig getest. Claude Code en Codex zijn getest.",
       "mac": "Vergaderingen, agenda, telefoon en Live Share",
       "explore": "Explore en routines delen",
       "arm": "Pc's met een ARM-processor, zoals Snapdragon-laptops",

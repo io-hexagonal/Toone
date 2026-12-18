@@ -1435,7 +1435,7 @@
     },
     "outTitle": "Ainda não na beta",
     "out": {
-      "providers": "Gemini e outros provedores de IA. O Gemini aparece no aplicativo, mas ainda não foi testado nem tem suporte na beta. A beta funciona com o Claude Code e o Codex.",
+      "providers": "Suporte completo ao Gemini. O Gemini está em beta: você pode escolhê-lo no aplicativo, mas ainda não o testamos de ponta a ponta no Windows. Claude Code e Codex estão testados.",
       "mac": "Reuniões, calendário, telefone e Live Share",
       "explore": "Explore e o compartilhamento de rotinas",
       "arm": "PCs com processador ARM, como notebooks Snapdragon",
