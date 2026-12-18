@@ -330,11 +330,16 @@ export default function HowItWorksSection() {
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel) return;
+    // The panel can be taller than the screen, so "in view" is a share of
+    // the panel or of the screen, whichever is smaller.
     const io = new IntersectionObserver(([entry]) => {
-      updateHold({ live: entry.isIntersecting });
-      if (entry.isIntersecting) setSeen(true);
+      const shown = entry.intersectionRect.height;
+      const screen = entry.rootBounds?.height ?? window.innerHeight;
+      const live = entry.isIntersecting && shown >= Math.min(entry.boundingClientRect.height * 0.4, screen * 0.3);
+      updateHold({ live });
+      if (live) setSeen(true);
     }, {
-      threshold: 0.4,
+      threshold: Array.from({ length: 21 }, (_, i) => i / 20),
     });
     io.observe(panel);
     return () => io.disconnect();
@@ -732,13 +737,16 @@ export default function HowItWorksSection() {
 
       <div
         className="hiw-grid"
-        onPointerEnter={() => updateHold({ hover: true })}
-        onPointerLeave={() => updateHold({ hover: false })}
         onFocus={(e) => updateHold({ focus: e.target.matches(":focus-visible") })}
         onBlur={() => updateHold({ focus: false })}
       >
         <div className="hiw-side">
-        <div className="hiw-steps" role="tablist" aria-orientation="vertical" aria-label={t("eyebrow")} onKeyDown={onKeyDown}>
+        <div
+          className="hiw-steps"
+          /* Reading a step holds it; the pointer over the demo does not. */
+          onPointerEnter={() => updateHold({ hover: true })}
+          onPointerLeave={() => updateHold({ hover: false })}
+          role="tablist" aria-orientation="vertical" aria-label={t("eyebrow")} onKeyDown={onKeyDown}>
           {STEPS.map((step, i) => {
             const selected = i === active;
             return (
