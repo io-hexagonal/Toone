@@ -85,6 +85,10 @@ export default async function HeroLanding({ audience = "business" }: Props) {
             .hl {
               position: relative; z-index: 5; isolation: isolate; overflow: hidden;
               display: grid; place-items: center;
+              /* Fills the first screen, less whatever strip sits above it, so the
+                 next section starts below the fold; the content sits in the middle. */
+              min-height: calc(100vh - var(--hl-above, 0px));
+              min-height: calc(100svh - var(--hl-above, 0px));
               padding: 168px 20px 72px;
               color: #1d1c19;
               /* Ends on the statement section's cream so the two read as one surface. */
@@ -223,7 +227,7 @@ export default async function HeroLanding({ audience = "business" }: Props) {
             .hl-ask a:hover { border-color: rgba(29,28,25,0.34); background: #fff; }
 
             @media (max-width: 720px) {
-              .hl { padding: 132px 18px 72px; min-height: auto; }
+              .hl { padding: 132px 18px 72px; }
               .hl-audience {
                 display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 26px;
                 border-radius: 999px; background: rgba(29,28,25,0.06);
