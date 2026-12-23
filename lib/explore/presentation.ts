@@ -342,6 +342,26 @@ export function profileSchema(
   };
 }
 
+/**
+ * `FAQPage` for the questions shown on a record's page, word for word, so
+ * search engines and AI assistants can tell which searches the page answers.
+ * Null without questions: empty markup would describe nothing on the page.
+ */
+export function faqSchema(profile: Pick<ListingProfilePublic, "faq">, path: string) {
+  if (!profile.faq.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "en",
+    url: `${SITE}/en${path}#faq`,
+    mainEntity: profile.faq.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+}
+
 /** Title and summary a card shows: the profile's plain wording when present. */
 export function cardText(entry: {
   title: string;

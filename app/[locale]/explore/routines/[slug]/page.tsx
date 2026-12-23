@@ -14,6 +14,7 @@ import {
   exploreMetadata,
   routineSchema,
   breadcrumbSchema,
+  faqSchema,
   profileSchema,
   isExploreIndexable,
 } from "@/lib/explore/presentation";
@@ -107,10 +108,12 @@ export default async function RoutinePage({ params }: Props) {
   const category = categoryId && categoryLinked
     ? { id: categoryId, label: capitalize(termLabel(taxonomy, categoryId)) }
     : null;
+  const faq = faqSchema(profile, path);
   const view = { detail, profile, type: "routine" as const, locale, ui, taxonomy, categoryLinked };
   return (
     <ExploreShell>
       <JsonLd value={profileSchema(detail, profile, path)} />
+      {faq && <JsonLd value={faq} />}
       <JsonLd value={breadcrumbSchema(profile.search.display_title, path, category)} />
       <ProfileHero {...view} />
       <main>

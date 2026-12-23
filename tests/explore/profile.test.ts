@@ -9,6 +9,7 @@ import {
   exploreMetadata,
   isExploreIndexable,
   profileSchema,
+  faqSchema,
   routineSchema,
   SITE,
 } from "../../lib/explore/presentation";
@@ -195,4 +196,17 @@ test("profile JSON-LD is a HowTo from the plain steps with tools, supplies and a
   assert.deepEqual(odd.itemListElement.map((c) => c.name), ["Toone", "Explore", "Title"]);
   // The legacy HowTo is untouched.
   assert.equal(routineSchema(fixture("routine-detail")).name, fixture("routine-detail").title);
+});
+
+test("the page's questions are marked up word for word, and only when there are any", () => {
+  const faq = [{ question: "Do startup grants have to be paid back?", answer: "Most grants don't. This routine flags the ones that do." }];
+  const schema = faqSchema({ faq }, "/explore/routines/x");
+  assert.equal(schema?.["@type"], "FAQPage");
+  assert.equal(schema?.url, "https://trytoone.com/en/explore/routines/x#faq");
+  assert.deepEqual(schema?.mainEntity, [{
+    "@type": "Question",
+    name: faq[0].question,
+    acceptedAnswer: { "@type": "Answer", text: faq[0].answer },
+  }]);
+  assert.equal(faqSchema({ faq: [] }, "/explore/routines/x"), null);
 });

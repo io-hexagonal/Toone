@@ -7,6 +7,7 @@ import { getBundle, findBundleByIdTail, resolveSlug, resolveCoverUrl, getExplore
 import {
   exploreMetadata,
   breadcrumbSchema,
+  faqSchema,
   cardText,
   profileSchema,
   isExploreIndexable,
@@ -105,10 +106,12 @@ export default async function BundlePage({ params }: Props) {
     const category = categoryId && categoryLinked
       ? { id: categoryId, label: capitalize(termLabel(taxonomy, categoryId)) }
       : null;
+    const faq = faqSchema(profile, path);
     const view = { detail, profile, type: "bundle" as const, locale, ui, taxonomy, categoryLinked };
     return (
       <ExploreShell>
         <JsonLd value={profileSchema(detail, profile, path)} />
+        {faq && <JsonLd value={faq} />}
         <JsonLd
           value={{
             "@context": "https://schema.org",
