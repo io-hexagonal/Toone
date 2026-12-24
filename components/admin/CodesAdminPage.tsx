@@ -16,6 +16,7 @@ import {
 } from "@/lib/billing/api";
 import { useStoredSession } from "@/lib/hooks/useStoredSession";
 import { fieldErrorProps } from "@/lib/field-error";
+import AdminNav from "./AdminNav";
 import { accessOutcome, adminTitle } from "./access";
 import {
   BENEFIT_LABELS,
@@ -237,6 +238,7 @@ function CodesWorkspace({ session, onSessionEnded }: { session: ToneSession; onS
           </Link>
           <div className={shell.account}><span>{session.user.email}</span><button onClick={() => void signOut()} disabled={signingOut}>{signingOut ? "Signing out…" : "Sign out"}</button></div>
         </header>
+        <AdminNav current="codes" />
         <div className={shell.title}><p className={shell.eyebrow}>Admin</p><h1>Codes</h1><p>Review early-access requests, create invitation and benefit codes, and see who used them.</p></div>
         {error && <div className={shell.error} role="alert">{error} <button onClick={() => void refresh()} disabled={loading}>Try again</button></div>}
         <EarlyAccessRequests token={session.token} onAccessError={handleAccessError} onInvited={() => void refresh()} />

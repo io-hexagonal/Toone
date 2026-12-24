@@ -6,6 +6,7 @@
   "app/[locale]/admin/codes/page.tsx": "2026-11-10",
   "app/[locale]/admin/explore/edit/page.tsx": "2026-09-24",
   "app/[locale]/admin/invitations/page.tsx": "2026-11-10",
+  "app/[locale]/admin/releases/page.tsx": "2026-12-24",
   "app/[locale]/business/page.tsx": "2026-11-26",
   "app/[locale]/cancel-contract/confirm/page.tsx": "2026-11-25",
   "app/[locale]/cancel-contract/page.tsx": "2026-11-10",

@@ -12,6 +12,7 @@ const PAGES = {
   "cancel-contract": "app/[locale]/cancel-contract/page.tsx",
   unsubscribe: "app/[locale]/unsubscribe/page.tsx",
   "admin/codes": "app/[locale]/admin/codes/page.tsx",
+  "admin/releases": "app/[locale]/admin/releases/page.tsx",
   "admin/invitations": "app/[locale]/admin/invitations/page.tsx",
 };
 

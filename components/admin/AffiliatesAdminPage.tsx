@@ -22,6 +22,7 @@ import {
   type CreatedAffiliate,
 } from "@/lib/affiliates";
 import { EMPTY_AFFILIATE_FORM as EMPTY_FORM, affiliateRequestFrom, type AffiliateFormState as FormState } from "./affiliate-form";
+import AdminNav from "./AdminNav";
 import { accessOutcome } from "./access";
 import AdminTokensPanel from "./AdminTokensPanel";
 import shell from "@/components/InvitationAdminPage.module.css";
@@ -226,6 +227,7 @@ function AffiliatesWorkspace({ session, onSessionEnded }: { session: ToneSession
           </Link>
           <div className={shell.account}><span>{session.user.email}</span><button onClick={() => void signOut()} disabled={signingOut}>{signingOut ? "Signing out…" : "Sign out"}</button></div>
         </header>
+        <AdminNav current="affiliates" />
         <div className={shell.title}>
           <p className={shell.eyebrow}>Admin</p>
           <h1>Affiliates</h1>

@@ -1,0 +1,5 @@
+.nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 18px 0 0 -12px; }
+.nav a { padding: 7px 12px; border-radius: 9px; color: #aaa8a1; font-size: 14px; text-decoration: none; }
+.nav a:hover { color: #f0ede6; background: #ffffff0b; }
+.nav a[aria-current] { color: #f0ede6; background: #ffffff14; }
+.nav a:focus-visible { outline: 2px solid #d9d3c5; outline-offset: 2px; }
