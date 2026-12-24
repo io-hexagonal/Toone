@@ -32,9 +32,18 @@ const RENDERINGS: readonly (TooneProSeller | null)[] = [...TOONE_PRO_SELLERS, nu
 test("Privacy page renders the seller model and the bumped date", () => {
   assert.match(page, /<PrivacyContent seller=\{seller\} \/>/);
   assert.match(page, /updated=\{PRIVACY_UPDATED_DATE\}/);
-  assert.equal(PRIVACY_UPDATED_DATE, "November 25, 2026");
+  assert.equal(PRIVACY_UPDATED_DATE, "December 24, 2026");
   for (const seller of RENDERINGS) {
     assert.doesNotMatch(privacy(seller), /Toone Pro \(Mac App Store\)\s*$/m, "Pro is no longer described as Store-only");
+  }
+});
+
+test("every AI service of the Mac app is named, and where the Chinese ones are", () => {
+  for (const seller of RENDERINGS) {
+    const text = privacy(seller);
+    assert.match(text, /Anthropic Claude, OpenAI Codex, Google Gemini and Pi/);
+    assert.match(text, /DeepSeek, Moonshot \(Kimi\) or OpenRouter/);
+    assert.match(text, /DeepSeek and Moonshot, the maker of Kimi, are\s+companies in China/);
   }
 });
 

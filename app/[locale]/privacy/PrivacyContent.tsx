@@ -400,13 +400,19 @@ export default function PrivacyContent({ seller = null, traderDetails = TRADER_D
         <h2>Third-party AI providers</h2>
         <p>
           Toone connects to AI providers by letting you connect your own account. Toone (Direct)
-          supports Anthropic Claude and OpenAI Codex; Toone (Mac App Store) supports OpenAI Codex
-          only. You sign in through each provider&apos;s own command-line tool, which Toone runs for
-          you and which opens the provider&apos;s sign-in page in your browser. When you send a
-          message or run a routine, the request is transmitted directly from your device to the
-          provider&apos;s API. A request can include your prompts and the files, tool output, and
-          built-in browser content the agent works with. Toone does not proxy, log, or retain these
-          requests.
+          supports Anthropic Claude, OpenAI Codex, Google Gemini and Pi; Toone (Mac App Store)
+          supports OpenAI Codex only. For Claude, Codex and Gemini you sign in through the
+          provider&apos;s own command-line tool, which Toone runs for you and which opens the
+          provider&apos;s sign-in page in your browser. When you send a message or run a routine,
+          the request is transmitted directly from your device to the provider&apos;s API. A request
+          can include your prompts and the files, tool output, and built-in browser content the
+          agent works with. Toone does not proxy, log, or retain these requests.
+        </p>
+        <p>
+          Pi is an open tool that Toone runs on your device. It sends requests to the service whose
+          API key you add: DeepSeek, Moonshot (Kimi) or OpenRouter. OpenRouter passes them on to the
+          company that runs the model you choose. DeepSeek and Moonshot, the maker of Kimi, are
+          companies in China. Toone keeps these keys in your Mac&apos;s Keychain.
         </p>
         <p>
           The one exception is a small number of accounts Toone designates for Apple&apos;s App
@@ -425,6 +431,22 @@ export default function PrivacyContent({ seller = null, traderDetails = TRADER_D
           ,{" "}
           <a href="https://openai.com/policies/privacy-policy/" {...ext}>
             OpenAI Privacy Policy
+          </a>
+          ,{" "}
+          <a href="https://policies.google.com/privacy" {...ext}>
+            Google Privacy Policy
+          </a>
+          ,{" "}
+          <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html" {...ext}>
+            DeepSeek Privacy Policy
+          </a>
+          ,{" "}
+          <a href="https://platform.kimi.ai/docs/agreement/userprivacy" {...ext}>
+            Kimi Platform Privacy Policy
+          </a>
+          ,{" "}
+          <a href="https://openrouter.ai/privacy" {...ext}>
+            OpenRouter Privacy Policy
           </a>
           .
         </p>
