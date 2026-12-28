@@ -1,10 +1,10 @@
-[![Toone: use your AI like a pro. A routine shown as a graph of steps, from reading what changed to publishing the page, the email and the posts.](.github/images/toone.jpg)](https://trytoone.com/en)
+[![Toone: use your AI like a pro. A routine shown as a graph of steps, from reading what changed to publishing the page, the email and the posts.](.github/images/toone.jpg)](https://toone.si)
 
 # Toone
 
 Toone runs the work you repeat as routines on your own computer. You describe a job, Toone drafts the steps, and you check them. Fixed steps run as scripts and use no AI. Steps that need judgment go to AI agents, on the AI plan you already have.
 
-**[Download for Mac](https://trytoone.com/en/downloads)** · **[Windows 11 beta](https://trytoone.com/en/windows)** · [Ready-made routines](https://trytoone.com/en/explore) · [Pricing](https://trytoone.com/en/pricing) · [Toone vs n8n, Make and Zapier](https://trytoone.com/en/compare)
+**[Download for Mac](https://toone.si/downloads)** · **[Windows 11 beta](https://toone.si/windows)** · [Ready-made routines](https://toone.si/explore) · [Pricing](https://toone.si/pricing) · [Toone vs n8n, Make and Zapier](https://toone.si/compare)
 
 ![The Toone window on a Mac: conversations on the left, a chat that plans a bakery's holiday week in the middle, and the built-in browser on the right.](.github/images/workspace.webp)
 
@@ -15,7 +15,7 @@ Toone runs the work you repeat as routines on your own computer. You describe a 
 - **Gemini and Pi.** Use them for chats and routines, next to Claude Code and Codex.
 - **Auto-fix.** New routines fix a failed step and carry on.
 
-These are in the Mac app. [Read about 1.1](https://trytoone.com/en/journal/toone-1-1).
+These are in the Mac app. [Read about 1.1](https://toone.si/journal/toone-1-1).
 
 ## How a routine works
 
@@ -49,28 +49,28 @@ Toone uses the account you already have, so there is no second AI plan to buy.
 
 ## Start from a ready-made routine
 
-[Explore](https://trytoone.com/en/explore) is the library of routines people have shared. You open them in the Mac app. A few good ones:
+[Explore](https://toone.si/explore) is the library of routines people have shared. You open them in the Mac app. A few good ones:
 
-- [Find Funding](https://trytoone.com/en/explore/routines/find-funding-hn64ep4n) finds grants, prizes, accelerators and cloud credits that fit your startup, checked on official pages.
-- [Find and Apply to Grants](https://trytoone.com/en/explore/bundles/find-and-apply-to-grants-tf7lj72j) adds a dated plan and drafts, and submits only what you approve.
-- [Reddit Radar](https://trytoone.com/en/explore/routines/reddit-radar-rz2orlfe) watches the subreddits you choose, drafts replies in your voice and posts only the ones you approve.
-- [Product Launch Essentials](https://trytoone.com/en/explore/bundles/product-launch-essentials-trwv3k5g) prepares your launch profiles and runs launch-day outreach with your approval.
+- [Find Funding](https://toone.si/explore/routines/find-funding-hn64ep4n) finds grants, prizes, accelerators and cloud credits that fit your startup, checked on official pages.
+- [Find and Apply to Grants](https://toone.si/explore/bundles/find-and-apply-to-grants-tf7lj72j) adds a dated plan and drafts, and submits only what you approve.
+- [Reddit Radar](https://toone.si/explore/routines/reddit-radar-rz2orlfe) watches the subreddits you choose, drafts replies in your voice and posts only the ones you approve.
+- [Product Launch Essentials](https://toone.si/explore/bundles/product-launch-essentials-trwv3k5g) prepares your launch profiles and runs launch-day outreach with your approval.
 
 ## Get Toone
 
 | | You need | Where |
 | --- | --- | --- |
-| **Mac** | macOS 14 or later. The Liquid Glass version needs macOS 26 or later. | [Download page](https://trytoone.com/en/downloads) |
-| **Windows, public beta** | Windows 11, 64-bit, Intel or AMD | [Windows page](https://trytoone.com/en/windows) |
+| **Mac** | macOS 14 or later. The Liquid Glass version needs macOS 26 or later. | [Download page](https://toone.si/downloads) |
+| **Windows, public beta** | Windows 11, 64-bit, Intel or AMD | [Windows page](https://toone.si/windows) |
 
-You need a free [Toone account](https://trytoone.com/en/create-account). With it you can create 2 routines and run them as often as you like. Toone Pro removes the limit on creating: $17 a month, $163 a year, or a [$67 lifetime code on AppSumo](https://appsumo.com/pl/dqCSEZkGYF/).
+You need a free [Toone account](https://toone.si/create-account). With it you can create 2 routines and run them as often as you like. Toone Pro removes the limit on creating: $17 a month, $163 a year, or a [$67 lifetime code on AppSumo](https://appsumo.com/pl/dqCSEZkGYF/).
 
 The Windows beta runs routines with Claude Code or Codex. Always On, Toone in Claude, Explore, Auto-fix, meetings, calendar and phone are Mac only for now.
 
 ## Help
 
 - Something broken, or an idea? [Open an issue](https://github.com/io-hexagonal/Toone/issues).
-- Questions: [hello@trytoone.com](mailto:hello@trytoone.com).
+- Questions: [hello@toone.si](mailto:hello@toone.si).
 - A security problem: see [SECURITY.md](SECURITY.md).
 
 ## What is in this repository
