@@ -22,6 +22,17 @@ export const BUSINESS_LANDING_INDEXED = false;
 export const GOVERNANCE_PAGE_INDEXED = false;
 
 /**
+ * Routine and bundle pages: `noindex, follow` since 2026-12-28. toone.si has
+ * the same records and is the site meant to be found for them; two copies
+ * would compete. Read by `isExploreIndexable` (lib/explore/presentation.ts),
+ * so robots, /sitemap-explore.xml and IndexNow agree.
+ * `EXPLORE_RECORDS_INDEXED=true` lists them again.
+ */
+export function exploreRecordsIndexed(): boolean {
+  return process.env.EXPLORE_RECORDS_INDEXED === "true";
+}
+
+/**
  * Whether a page may link the Business landing (the Personal / Business
  * switch). Indexed-locale pages link it only while it is indexed. The other
  * locales are `noindex` themselves (TECH-021), and `/business` itself shows

@@ -36,6 +36,7 @@ test("IndexNow on approval stays off until the owner turns it on", () => {
 
 test("an approved indexable record submits its English URL; noindex and removals do not", async (t) => {
   process.env.EXPLORE_API_BASE_URL = "https://example.test/v1";
+  process.env.EXPLORE_RECORDS_INDEXED = "true";
   t.mock.method(globalThis, "fetch", serve(true));
   assert.equal(
     await indexNowUrlFor(event()),

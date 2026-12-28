@@ -7,6 +7,7 @@ import type {
 } from "./types";
 import { openGraphLocale } from "@/i18n/open-graph";
 import { localeRobots, localeVersions } from "@/i18n/indexing";
+import { exploreRecordsIndexed } from "@/lib/page-indexing";
 
 import { topicPagePath } from "./topicPages";
 export type CatalogQuery = {
@@ -239,10 +240,11 @@ export function exploreMetadata(
 /**
  * CONTENT-022 (v1.7.0): an approved public record is indexable unless a
  * reviewer set `noindex`. The server applies that rule and sends the result as
- * `indexable`; a missing listing profile no longer blocks indexing.
+ * `indexable`; a missing listing profile no longer blocks indexing. While
+ * `exploreRecordsIndexed` is off, no record is.
  */
 export function isExploreIndexable(detail: { indexable?: boolean }): boolean {
-  return detail.indexable !== false;
+  return exploreRecordsIndexed() && detail.indexable !== false;
 }
 export function routineSchema(detail: RoutinePublicDetail) {
   const root = detail.package.members.find(

@@ -151,7 +151,7 @@ test("catalog entries expose the card fields only when usable", async (t) => {
   assert.equal(items[1].results_count, null);
 });
 
-test("profile metadata: seo title, meta description, cover alt and robots from indexable", () => {
+test("profile metadata: seo title, meta description, cover alt and robots from indexable", (t) => {
   const profile = normalizeListingProfile(fixture("listing-profile"), "r")!;
   const cover = "https://api.example/v1/workflows/x/cover.jpg";
   const meta = exploreMetadata("en", "/explore/routines/x", profile.search.seo_title, profile.search.meta_description, cover, {
@@ -170,6 +170,10 @@ test("profile metadata: seo title, meta description, cover alt and robots from i
   const withoutProfile = { listing_profile: null, indexable: true };
   const reviewerNoindex = { listing_profile: profile, indexable: false };
   const approved = { listing_profile: profile, indexable: true };
+  // Off by default: toone.si is the site to be found for them.
+  assert.equal(isExploreIndexable(approved), false);
+  process.env.EXPLORE_RECORDS_INDEXED = "true";
+  t.after(() => delete process.env.EXPLORE_RECORDS_INDEXED);
   assert.equal(isExploreIndexable(withoutProfile), true);
   assert.equal(isExploreIndexable(reviewerNoindex), false);
   assert.equal(isExploreIndexable(approved), true);

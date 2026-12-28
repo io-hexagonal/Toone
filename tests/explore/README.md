@@ -17,6 +17,7 @@ Build and start the real Next server (terminal 2; use the same environment for b
 ```sh
 export EXPLORE_API_BASE_URL=http://127.0.0.1:18787/v1
 export EXPLORE_REVALIDATE_SECRET=explore-local-test-secret
+export EXPLORE_RECORDS_INDEXED=true
 npm run build
 npm run start -- --hostname 127.0.0.1 --port 13014
 ```
