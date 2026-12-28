@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>Toone</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icon-48.png" alt="" width="24" height="24">
+    <h1>Toone</h1>
+  </header>
+  <p class="lead">Toone reads your Safari sign-ins only when you ask from the Toone app, and sends them only to Toone on this Mac. Private Browsing is never read.</p>
+
+  <section id="access-needed" hidden>
+    <p>To bring your sign-ins, Toone needs access to the websites you use.</p>
+    <button id="allow" type="button">Allow on every website</button>
+    <p class="note">Safari asks you to confirm. You can change this anytime in Safari Settings &rsaquo; Extensions.</p>
+  </section>
+
+  <section id="access-granted" hidden>
+    <p class="ok">Website access is on. Continue in Toone.</p>
+  </section>
+
+  <section id="access-partial" hidden>
+    <p>Toone can read sign-ins for <span id="site-count">some</span> website(s) only.</p>
+    <button id="allow-all" type="button">Allow on every website</button>
+  </section>
+
+  <p id="access-manual" class="manual" hidden>Safari didn&rsquo;t grant website access. Open Safari Settings &rsaquo; Extensions &rsaquo; Toone &rsaquo; Edit Websites&hellip; and set websites to Allow.</p>
+
+  <script src="protocol.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

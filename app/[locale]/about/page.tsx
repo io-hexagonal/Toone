@@ -14,9 +14,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     // Already carries the brand twice ("Toone", "Toone AI"): `absolute` keeps
     // the root `%s | Toone` template from adding a third (audit P2-5).
-    title: { absolute: "About Toone (Toone AI) | macOS app by Hexagonal.io" },
+    title: { absolute: "About Toone (Toone AI) | Mac and Windows app by Hexagonal.io" },
     description:
-      "Toone, also known as Toone AI, is a macOS app published by Matheus Paranhos, a sole trader in Portugal (Hexagonal.io), that turns repeat work into routines: scripts run the steps that never change and AI agents only the steps that need judgment, on your own Claude Code or Codex, with every run visible and editable.",
+      "Toone, also known as Toone AI, is an app for Mac and Windows (beta) published by Matheus Paranhos, a sole trader in Portugal (Hexagonal.io), that turns repeat work into routines: scripts run the steps that never change and AI agents only the steps that need judgment, on the AI plan you already have, with every run visible and editable.",
     alternates: { canonical: "https://trytoone.com/en/about" },
     robots: localeRobots(locale),
     other: localeVersions("/about", ["en"]),
@@ -41,13 +41,13 @@ export default async function AboutPage({ params, searchParams }: Props) {
     <TrustPage
         eyebrow="Company"
         title="About Toone"
-        lede="Agentic by default, scripted where it counts. Toone is a Mac app where you describe repeat work in plain words; the steps that never change run as scripts, the steps that need judgment go to AI agents, and every run plays out on a live graph you can pause, edit, and resume."
-        updated="November 25, 2026"
+        lede="Agentic by default, scripted where it counts. Toone is an app for Mac, with a Windows beta, where you describe repeat work in plain words; the steps that never change run as scripts, the steps that need judgment go to AI agents, and every run plays out on a live graph you can pause, edit, and resume."
+        updated="December 28, 2026"
       >
         <section>
           <h2>What Toone is</h2>
           <p>
-            Toone is a native macOS app for work that comes back every week or month. You describe
+            Toone is a native Mac app, with a public beta for Windows 11, for work that comes back every week or month. You describe
             a multi-step job the way you would brief a colleague (when it runs, which models, which
             accounts) and Toone drafts it as a routine: a graph of steps, in parallel where the work
             allows. Each step is one of two kinds. An <strong>automatic step</strong> runs a script
@@ -68,7 +68,7 @@ export default async function AboutPage({ params, searchParams }: Props) {
         <section>
           <h2>Who it is for</h2>
           <p>
-            Anyone on a Mac with complex work that comes back every week or month: operators and
+            Anyone with complex work that comes back every week or month: operators and
             agencies running the same client or back-office work, researchers, marketers, founders,
             and creators. It suits jobs that mix integrations, like moving and matching data between your
             tools, with steps that need judgment. In n8n, Make or Zapier that work takes many
@@ -85,7 +85,7 @@ export default async function AboutPage({ params, searchParams }: Props) {
           <h2>Your models, your accounts</h2>
           <p>
             Toone runs on your own Claude Code or Codex, with the Claude or ChatGPT plan you
-            already pay for, and works in your own accounts through its built-in browser.
+            already pay for. On a Mac you can also use Gemini, or Pi with your own API key. It works in your own accounts through its built-in browser.
             Toone supplies the layer around those agents (structure, checks, memory, and control)
             rather than presenting itself as an AI model provider.
           </p>
@@ -94,8 +94,9 @@ export default async function AboutPage({ params, searchParams }: Props) {
         <section>
           <h2>Local-first by design</h2>
           <p>
-            Agents, routines, run history, conversations, and project files live on your Mac.
-            Website accounts, early-access requests, anonymous analytics, Explore listings, and
+            Agents, routines, run history, conversations, and project files live on your computer. With
+            Always On, the projects you choose live and run on your own Linux server.
+            Website accounts, anonymous analytics, Explore listings, and
             optional encrypted relay connections are separate services and are described in the{` `}
             <a href="/en/privacy">privacy policy</a>.
           </p>

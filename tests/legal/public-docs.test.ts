@@ -16,9 +16,12 @@ const LEGAL_PAGES = [
 ];
 const LEGAL_SOURCES = [...LEGAL_PAGES, ...fs.readdirSync("lib/legal").map((name) => path.join("lib/legal", name))];
 
+/** Internal legal notes live in the private repository; anything added here is still checked. */
+const LEGAL_NOTES = fs.existsSync("docs/legal") ? fs.readdirSync("docs/legal").map((name) => path.join("docs/legal", name)) : [];
+
 test("docs/legal and the legal pages cite no monorepo source paths", () => {
   const files = [
-    ...fs.readdirSync("docs/legal").map((name) => path.join("docs/legal", name)),
+    ...LEGAL_NOTES,
     ...LEGAL_SOURCES,
   ];
   for (const file of files) {
@@ -36,8 +39,7 @@ test("legal pages carry no draft markers", () => {
 
 test("docs/legal names no branches, commits or unreleased work", () => {
   const INTERNALS = /\bbranch(?:es)?\b|\bunpushed\b|\bunmerged\b|\bpro-terms-|apple-sign-in-release|site\/pro-|\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/i;
-  for (const name of fs.readdirSync("docs/legal")) {
-    const file = path.join("docs/legal", name);
+  for (const file of LEGAL_NOTES) {
     const match = fs.readFileSync(file, "utf8").match(INTERNALS);
     assert.equal(match, null, `${file} mentions ${match?.[0]}`);
   }

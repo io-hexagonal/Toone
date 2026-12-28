@@ -10,7 +10,7 @@ Toone has a small vocabulary, and every screen in the app maps onto it. This pag
 
 ## Provider
 
-A provider is the intelligence behind your agents. Toone works with **Anthropic Claude**, through Claude Code, and **OpenAI Codex**. You connect one during setup; Toone detects any Claude Code or Codex installation already on your Mac and can install a missing one for you.
+A provider is the intelligence behind your agents. Toone works with **Anthropic Claude**, through Claude Code, and **OpenAI Codex**. On a Mac it also works with **Google Gemini**, and with **Pi** through your own API key. You connect one during setup; Toone detects any Claude Code or Codex installation already on your Mac and can install a missing one for you.
 
 ```toone-ui
 setup-provider-cards

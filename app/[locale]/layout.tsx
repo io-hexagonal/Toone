@@ -110,7 +110,7 @@ const siteSchema: Graph = {
         height: "512",
       },
       description:
-        "Toone is a macOS app that turns work you repeat into routines: scripts run the steps that never change and AI agents handle only the steps that need judgment, on your own Claude Code or Codex. You describe the work in plain words and watch every run. An alternative to hand-wired automation such as n8n, Make and Zapier.",
+        "Toone is an app for Mac, with a public beta for Windows 11, that turns work you repeat into routines: scripts run the steps that never change and AI agents handle only the steps that need judgment, on the AI plan you already have (Claude Code or Codex; on a Mac also Gemini, or Pi with your own API key). You describe the work in plain words and watch every run. An alternative to hand-wired automation such as n8n, Make and Zapier.",
       sameAs,
       founder: {
         "@type": "Person",
@@ -133,23 +133,22 @@ const siteSchema: Graph = {
       name: "Toone",
       url: "https://trytoone.com",
       description:
-        "Toone is a macOS app that turns work you repeat into routines: scripts run the steps that never change and AI agents handle only the steps that need judgment, on your own Claude Code or Codex. You describe the work in plain words and watch every run. An alternative to hand-wired automation such as n8n, Make and Zapier.",
+        "Toone is an app for Mac, with a public beta for Windows 11, that turns work you repeat into routines: scripts run the steps that never change and AI agents handle only the steps that need judgment, on the AI plan you already have (Claude Code or Codex; on a Mac also Gemini, or Pi with your own API key). You describe the work in plain words and watch every run. An alternative to hand-wired automation such as n8n, Make and Zapier.",
       inLanguage: [...locales],
       publisher: { "@id": "https://trytoone.com/#organization" },
     },
     {
-      // Toone ships as a macOS application. No aggregateRating/review (none is
-      // collected) and no `offers`: access is invite-only, so a price node
-      // would assert a purchase path that does not exist.
+      // The Mac app and the Windows 11 public beta. No aggregateRating/review
+      // (none is collected) and no `offers`: prices live on /en/pricing.
       "@type": "SoftwareApplication",
       "@id": "https://trytoone.com/#software",
       name: "Toone",
       alternateName: "Toone AI",
       applicationCategory: "BusinessApplication",
-      operatingSystem: "macOS",
+      operatingSystem: "macOS 14 or later, Windows 11 (beta)",
       url: "https://trytoone.com",
       description:
-        "Toone is a macOS app that turns work you repeat into routines: scripts run the steps that never change and AI agents handle only the steps that need judgment, on your own Claude Code or Codex. You describe the work in plain words and watch every run. An alternative to hand-wired automation such as n8n, Make and Zapier.",
+        "Toone is an app for Mac, with a public beta for Windows 11, that turns work you repeat into routines: scripts run the steps that never change and AI agents handle only the steps that need judgment, on the AI plan you already have (Claude Code or Codex; on a Mac also Gemini, or Pi with your own API key). You describe the work in plain words and watch every run. An alternative to hand-wired automation such as n8n, Make and Zapier.",
       publisher: { "@id": "https://trytoone.com/#organization" },
       sameAs,
     },

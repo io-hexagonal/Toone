@@ -17,7 +17,7 @@
  * known limit in app/sitemap.xml/route.ts).
  *
  * Keys are the route path after the locale; `[slug]` stands for every idea.
- * `/business`, `/contact` and `/request-access` are `noindex` and out of the
+ * `/business` and `/contact` are `noindex` and out of the
  * sitemap since 2026-11-26 (indexing plan A3, A4); their entries stay so that
  * reopening one is a sitemap entry, not a new source list.
  */
@@ -64,7 +64,6 @@ export const ROUTE_SOURCES = {
   "/compare": ["app/[locale]/compare/page.tsx"],
   "/claude": ["app/[locale]/claude/page.tsx"],
   "/editorial-policy": ["app/[locale]/editorial-policy/page.tsx"],
-  "/request-access": ["app/[locale]/request-access/page.tsx", "components/WaitlistPage.tsx"],
   // The page frame only. What /en/explore shows is the live catalog; each
   // record's own date is its lastmod in /sitemap-explore.xml.
   "/explore": ["app/[locale]/explore/page.tsx"],

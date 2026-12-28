@@ -1,34 +1,17 @@
-# Contributing to Toone
+# Contributing
 
-Thanks for your interest in contributing! Here's how you can help.
+Thanks for helping. The most useful thing you can send is a clear bug report or an idea.
 
-## Reporting Issues
+## Report a problem or suggest something
 
-- Use [GitHub Issues](https://github.com/io-hexagonal/Toone/issues) for bug reports and feature requests
-- Check existing issues before creating a new one
-- Include reproduction steps, expected behavior, and your environment (OS, app version)
+Look through the [issues](https://github.com/io-hexagonal/Toone/issues) first, then open a new one. Say what you did, what happened, what you expected, your Toone version and your system. Leave out private data, and check screenshots for it too.
 
-## Open Source Projects
+Security problems go through [SECURITY.md](SECURITY.md), not a public issue.
 
-Certain parts of Toone are open source and accept contributions:
+## Change the website
 
-- **Animation** (`animation/`) — the pixel-field splash animation
-- **Assets** (`assets/`) — design tokens and brand resources
+This repository holds the source of trytoone.com and a copy of the Safari extension. The apps are not in it. For anything bigger than a typo, open an issue before you start.
 
-## Development
+Use Node.js 24. Run `npm ci`, then `npm run dev`. Before you open a pull request, `npm test` and `npm run build` must pass. Keep the description short: what changes for a visitor, and how you checked it.
 
-### Animation
-
-The animation is a standalone HTML Canvas app. To develop:
-
-```bash
-cd animation
-npx serve ..
-# open http://localhost:3000/animation
-```
-
-The animation is a 1:1 port of the native Swift `SplashPixelField` from the mobile app. Changes should maintain visual parity.
-
-## Code of Conduct
-
-Be respectful, constructive, and inclusive. We're building something cool together.
+Be kind.

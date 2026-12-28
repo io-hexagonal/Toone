@@ -130,7 +130,7 @@ Enable MCP servers globally or within the project that needs them. Website integ
 
 ### AI providers
 
-Connect OpenAI Codex or Anthropic Claude while Toone maintains the project structure around the selected provider.
+Connect Claude Code, Codex, Gemini or Pi while Toone maintains the project structure around the selected provider.
 
 [Explore AI providers](/how-to/features/ai-providers).
 

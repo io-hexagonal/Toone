@@ -21,9 +21,9 @@ export const viewport: Viewport = { themeColor: "#f0ede6" };
 
 const TITLE = "Toone vs n8n, Make and Zapier";
 const LEDE =
-  "n8n, Make and Zapier connect apps through flows you build node by node. Toone builds a routine from a plain description, runs the steps that never change as scripts and gives only the steps that need judgment to AI agents, on your Mac. Here is how they differ, and when each is the better pick.";
+  "n8n, Make and Zapier connect apps through flows you build node by node. Toone builds a routine from a plain description, runs the steps that never change as scripts and gives only the steps that need judgment to AI agents, on your own computer. Here is how they differ, and when each is the better pick.";
 const DESCRIPTION =
-  "How Toone compares with n8n, Make and Zapier, and with AI agents on a schedule: Toone builds routines from a plain description, runs the fixed steps as scripts and gives only the steps that need judgment to AI agents, on your Mac.";
+  "How Toone compares with n8n, Make and Zapier, and with AI agents on a schedule: Toone builds routines from a plain description, runs the fixed steps as scripts and gives only the steps that need judgment to AI agents, on your own computer.";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -50,9 +50,9 @@ const ROWS: readonly (readonly [string, string, string, string])[] = [
   ["Steps that need judgment (research, writing, decisions)", "AI nodes you add and configure", "The model handles everything", "Agent steps, each on the model you choose, with a contract on its output"],
   ["When a step falls short", "The run stops, unless you wired a retry or error path", "You read the output and run it again", "That step pauses, retries or asks you; edit it and resume where it stopped"],
   ["Following a run", "Execution history, node by node", "A chat transcript", "A live graph of every step, while it runs"],
-  ["Where it runs", "Their cloud, or your own server (n8n)", "The assistant’s cloud or your machine", "On your Mac, in the accounts you already use; in the cloud with hosted Toone (coming soon)"],
+  ["Where it runs", "Their cloud, or your own server (n8n)", "The assistant’s cloud or your machine", "On your Mac or Windows 11 PC, in the accounts you already use, or day and night on your own Linux server with Always On (set up from the Mac app)"],
   ["What starts a run", "Webhooks, app events and schedules, around the clock", "A schedule", "Schedules, calendar events, or you"],
-  ["AI cost", "AI steps billed through the keys or credits you set up", "Every step uses the model", "Only agent steps use AI, on your own Claude Code or Codex"],
+  ["AI cost", "AI steps billed through the keys or credits you set up", "Every step uses the model", "Only agent steps use AI, on the AI plan you already have"],
 ];
 
 export default async function ComparePage({ params, searchParams }: Props) {
@@ -203,9 +203,10 @@ export default async function ComparePage({ params, searchParams }: Props) {
       <section>
         <h2>What Toone needs</h2>
         <p>
-          A Mac, and your own Claude Code or Codex for the agent steps (the Claude or ChatGPT plan you
-          already pay for). Today Toone runs on your Mac, while it is awake and Toone is open. Hosted Toone, running
-          your routines in the cloud around the clock, is{` `}
+          A Mac or a Windows 11 PC (public beta), and your own Claude Code or Codex for the agent steps (the
+          Claude or ChatGPT plan you already pay for). On a Mac you can also use Gemini, or Pi with your own API key.
+          Toone runs routines while your computer is awake and Toone is open. With Always On, in the Mac app, they run
+          day and night on a Linux server of your own. A hosted Toone that runs in the cloud is{` `}
           <span className="soon-chip">Coming soon</span>. Running routines is never limited; see <a href="/en/pricing">pricing</a> for what Toone Pro
           adds.
         </p>
@@ -215,7 +216,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
         <h2>About this comparison</h2>
         <p>
           Other products are described by how they are built, from their public documentation as of
-          November 2026. Features change; check each product’s own documentation before you
+          November 2026; Toone as of December 2026. Features change; check each product’s own documentation before you
           decide. Toone’s claims follow our <a href="/en/editorial-policy">editorial policy</a>.
         </p>
       </section>

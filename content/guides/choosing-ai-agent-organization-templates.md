@@ -19,7 +19,7 @@ Choose an AI agent organization template by starting with the job, not the templ
 
 This guide uses **organization template** to mean a reusable operating pattern for roles, coordination, data, permissions, and handoffs. It is not a marketplace listing or a claim about any specific product inventory.
 
-Toone is the AI workspace for your agentic workflows: a macOS app where specialist agents run your workflows and routines under your control. The choice below is the operating shape you give those agents, made before any of them is created.
+Toone is the AI workspace for your agentic workflows: an app for Mac, with a public beta for Windows 11, where specialist agents run your workflows and routines under your control. The choice below is the operating shape you give those agents, made before any of them is created.
 
 ## Start with the simplest viable organization
 

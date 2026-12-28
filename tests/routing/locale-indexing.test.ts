@@ -4,6 +4,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { locales } from "../../i18n/routing";
 import { INDEXED_LOCALES, localeRobots, localeVersions } from "../../i18n/indexing";
+import nextConfig from "../../next.config";
 import { GET as siteSitemap } from "../../app/sitemap.xml/route";
 
 /** TECH-021 (playbook 1.11.0): English is the only indexed locale. */
@@ -98,4 +99,11 @@ test("/sitemap.xml lists English URLs only, with no hreflang alternates", async 
   ]) {
     assert.ok(!urls.includes(`https://trytoone.com${route}`), `${route} is listed`);
   }
+});
+
+test("the retired early access form sends every language to creating an account", async () => {
+  const rules = await nextConfig.redirects!();
+  const to = (source: string) => rules.find((rule) => rule.source === source)?.destination;
+  assert.equal(to("/:locale(en|pt|es|fr|de|it|nl|ru)/request-access"), "/:locale/create-account");
+  assert.equal(to("/request-access"), "/en/create-account");
 });

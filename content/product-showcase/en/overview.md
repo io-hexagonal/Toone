@@ -8,7 +8,7 @@ pageType: "overview"
 
 ## What it is and who it's for
 
-Toone is the AI workspace for your agentic workflows: a macOS app where specialist agents run your workflows and routines under your control. It is for anyone with recurring, multi-step work, such as a weekly client report, a literature scan or a launch checklist. You talk the work through with an agent and set it up once as a routine, then get an output you can check, run it again and share it. You need a Mac and your own Claude Code or Codex. While a routine runs, you can watch each step, pause it, edit it and review the result before you use it.
+Toone is the AI workspace for your agentic workflows: an app for Mac, with a public beta for Windows 11, where specialist agents run your workflows and routines under your control. It is for anyone with recurring, multi-step work, such as a weekly client report, a literature scan or a launch checklist. You talk the work through with an agent and set it up once as a routine, then get an output you can check, run it again and share it. You need a Mac or a Windows 11 PC, and your own Claude Code or Codex. On a Mac you can also use Gemini, or Pi with your own API key. This guide shows the Mac app. While a routine runs, you can watch each step, pause it, edit it and review the result before you use it.
 
 ```toone-ui
 app-window-overview
