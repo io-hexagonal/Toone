@@ -191,6 +191,22 @@ const nextConfig: NextConfig = {
         destination: "/en/guides/choosing-ai-agent-organization-templates",
         permanent: true,
       },
+      // AppSumo locks a listing's address, and Toone's is /en/about. Its
+      // visitors go on to toone.si, where the product's site is now. Everyone
+      // else keeps this page: directories check their badges on it. Temporary,
+      // until AppSumo has changed the address.
+      {
+        source: "/en/about",
+        has: [{ type: "query", key: "utm_source", value: "appsumo" }],
+        destination: "https://toone.si/about",
+        permanent: false,
+      },
+      {
+        source: "/en/about",
+        has: [{ type: "header", key: "referer", value: "https://(?:www\\.)?appsumo\\.com/.*" }],
+        destination: "https://toone.si/about",
+        permanent: false,
+      },
       // Sign-up is open: the early access form gave way to creating an account.
       {
         source: "/:locale(en|pt|es|fr|de|it|nl|ru)/request-access",
