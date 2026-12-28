@@ -88,8 +88,8 @@ test("more than 5 requests per visitor IP in 10 minutes get a 429; another visit
   assert.equal((await POST(post({ email: "f@example.com" }, { "x-forwarded-for": "198.51.100.2" }))).status, 201);
 });
 
-test("both waitlist forms render the honeypot and send it", () => {
-  for (const file of ["components/WaitlistPage.tsx", "components/HeroAuth.tsx"]) {
+test("the waitlist form renders the honeypot and sends it", () => {
+  for (const file of ["components/HeroAuth.tsx"]) {
     const source = fs.readFileSync(file, "utf8");
     assert.match(source, /<HoneypotField value=\{honeypot\} onChange=\{setHoneypot\} \/>/, file);
     assert.match(source, /\[HONEYPOT_FIELD\]: honeypot/, file);

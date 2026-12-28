@@ -17,7 +17,7 @@ imageAlt: "Toone AI agent routines guide"
 ---
 An AI agent routine is a bounded recurring or event-driven job with a named owner, explicit inputs and outputs, limited authority, retained evidence, and a stop or review condition. That is the working definition used in this guide, not a universal industry standard. It is not a habit tracker or a personal to-do list: the subject is recurring work a system performs on behalf of a team.
 
-Toone is the AI workspace for your agentic workflows: a macOS app where specialist agents run your workflows and routines under your control. This guide covers the design decisions a routine needs before any tool runs it.
+Toone is the AI workspace for your agentic workflows: an app for Mac, with a public beta for Windows 11, where specialist agents run your workflows and routines under your control. This guide covers the design decisions a routine needs before any tool runs it.
 
 To see reviewed examples of routines and bundles, browse [Explore AI Routines & Workflow Templates](/en/explore). The library shows what each routine does and what it needs before you add one to your workspace.
 

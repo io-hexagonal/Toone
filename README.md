@@ -1,78 +1,88 @@
-[![Toone wordmark and six-part mark on a dark background](public/assets/og/toone-og.png)](https://trytoone.com/en)
+[![Toone: use your AI like a pro. A routine shown as a graph of steps, from reading what changed to publishing the page, the email and the posts.](.github/images/toone.jpg)](https://trytoone.com/en)
 
-# Toone — the AI workspace for your agentic workflows
+# Toone
 
-Toone is a macOS app for recurring work. Fixed, scripted steps run the same way every time, and AI agents step in only where a step needs judgment: reading, deciding, writing. Think Grokbot meets n8n/zapier. Describe the outcome you want in a conversation, shape it into a routine with an agent, then run it, follow each step and review the output before the next run. A step that falls short pauses so you can fix it and resume.
+Toone runs the work you repeat as routines on your own computer. You describe a job, Toone drafts the steps, and you check them. Fixed steps run as scripts and use no AI. Steps that need judgment go to AI agents, on the AI plan you already have.
 
-[Website](https://trytoone.com/en) · [Explore shared routines](https://trytoone.com/en/explore) · [Toone vs n8n, Make and Zapier](https://trytoone.com/en/compare) · [Create an account](https://trytoone.com/en/create-account)
+**[Download for Mac](https://trytoone.com/en/downloads)** · **[Windows 11 beta](https://trytoone.com/en/windows)** · [Ready-made routines](https://trytoone.com/en/explore) · [Pricing](https://trytoone.com/en/pricing) · [Toone vs n8n, Make and Zapier](https://trytoone.com/en/compare)
 
-## Start from a shared routine
+![The Toone window on a Mac: conversations on the left, a chat that plans a bakery's holiday week in the middle, and the built-in browser on the right.](.github/images/workspace.webp)
 
-[Explore](https://trytoone.com/en/explore) is Toone's public library of routines and bundles that people have shared. A few to start from:
+## New in 1.1
 
-- [Find Funding](https://trytoone.com/en/explore/routines/find-funding-hn64ep4n): finds grants, prizes, accelerators and cloud credits that fit your startup, checked on official pages.
-- [Find and Apply to Grants](https://trytoone.com/en/explore/bundles/find-and-apply-to-grants-tf7lj72j): adds a dated application plan and drafts, and submits only what you approve.
-- [Reddit Radar](https://trytoone.com/en/explore/routines/reddit-radar-rz2orlfe): watches the subreddits you choose, drafts replies in your voice and posts only the ones you approve.
-- [Product Launch Essentials](https://trytoone.com/en/explore/bundles/product-launch-essentials-trwv3k5g): prepares your launch-site profiles and runs launch-day outreach with your approval.
+- **Always On.** Your routines run on your own Linux server, day and night, with your Mac closed.
+- **Toone in Claude.** See what's running, start a routine or answer a question from Claude, also on your phone. Needs Toone Pro.
+- **Gemini and Pi.** Use them for chats and routines, next to Claude Code and Codex.
+- **Auto-fix.** New routines fix a failed step and carry on.
 
-What's new: [auto-fix for routines in 1.0.81](https://trytoone.com/en/journal/toone-1-0-81-auto-fix-ai-workflows-routines) and [how Explore listings are reviewed](https://trytoone.com/en/journal/introducing-explore-reviewed-ai-routines).
+These are in the Mac app. [Read about 1.1](https://trytoone.com/en/journal/toone-1-1).
 
-## From an idea to a repeatable result
+## How a routine works
 
-The loop behind Toone:
+1. **Describe the job** in plain words: what goes in, what should come out, and when it runs.
+2. **Check the draft.** Toone lays out the steps as a graph. A step is either a script or an agent.
+3. **Watch it run.** Open any step to see what it is doing. Pause it, change it and carry on from there.
+4. **Run it again.** The next run remembers what the last one already handled.
 
-1. **Define the work.** Give a specialised agent a clear responsibility and the project context it should use.
-2. **Build the workflow together.** Discuss the intent, input, steps, approvals, and expected output. Toone turns that conversation into a draft routine you can review before publishing.
-3. **Run and observe.** Start the routine, follow its graph as steps execute, and open an agent's thread or browser session to see the work in progress.
-4. **Review and improve.** Inspect the saved result and run history, change an instruction, and run it again. Useful outputs and project knowledge remain available for the next run.
+A step that sends, posts or pays can wait for you first:
 
-## What the workspace brings together
+![A routine that looks into a bug report. Every step is done up to "Check with you", which waits before anything is answered on GitHub.](.github/images/check-with-you.webp)
 
-| | |
-| --- | --- |
-| **01 / Build** | Natural-language routines name inputs, responsible agents, steps, completion criteria, and outputs. Compose smaller routines into larger workflows. |
-| **02 / Execute** | Specialised agents work with project files, connected tools, and browser sessions. Follow and inspect runs while they happen. |
-| **03 / Govern** | Approval points and Project History help people review decisions and changes. For Claude tool results, Safe Mode can screen and redact configured topics. |
+## Your Mac can sleep
 
-Each project keeps its agents, routines, tools, files, and context together. You can start with one useful workflow, then [browse shared routines](https://trytoone.com/en/explore) or add more agents as the work grows.
+Always On puts Toone on a Linux server of your own too. You choose the projects that live there, and a chat in Toone sets it up with you.
 
-## Start with one workflow
+![A routine that starts at 07:00: it fetches 40 pages, compares them with yesterday, and three agents read the prices, the features and the words.](.github/images/always-on.webp)
 
-A complete first run takes about 15 minutes:
+## Bring your own AI
 
-1. Install Toone and connect an AI provider. Toone supports OpenAI Codex and Anthropic Claude; bring access to the provider you choose.
-2. Create a project to hold the work and its context.
-3. Create an agent with one focused responsibility.
-4. Create a routine from a useful conversation or a new draft.
-5. Run, watch, and improve it using a small, real input.
+Toone uses the account you already have, so there is no second AI plan to buy.
 
-The full product guide opens after you sign in.
+![Setup on a Mac: choose Anthropic, OpenAI, Google or Pi.](.github/images/choose-your-ai.webp)
 
-## Access
+| | Mac | Windows beta |
+| --- | --- | --- |
+| Claude Code | Yes | Yes |
+| Codex | Yes | Yes |
+| Gemini | Yes | Not yet |
+| Pi, with your own API key | Yes | Not yet |
 
-Toone requires macOS 14 or later and runs on your own Claude Code or OpenAI Codex. Anyone can [create an account](https://trytoone.com/en/create-account), [choose a plan](https://trytoone.com/en/pricing) and download Toone for Mac. Paid plans; free plan coming soon. Existing account holders can [sign in](https://trytoone.com/en/signin).
+## Start from a ready-made routine
 
-## This repository
+[Explore](https://trytoone.com/en/explore) is the library of routines people have shared. You open them in the Mac app. A few good ones:
 
-This repository contains the public website, product guide, and product introductions. The macOS application is proprietary; its implementation and installers are maintained separately.
+- [Find Funding](https://trytoone.com/en/explore/routines/find-funding-hn64ep4n) finds grants, prizes, accelerators and cloud credits that fit your startup, checked on official pages.
+- [Find and Apply to Grants](https://trytoone.com/en/explore/bundles/find-and-apply-to-grants-tf7lj72j) adds a dated plan and drafts, and submits only what you approve.
+- [Reddit Radar](https://trytoone.com/en/explore/routines/reddit-radar-rz2orlfe) watches the subreddits you choose, drafts replies in your voice and posts only the ones you approve.
+- [Product Launch Essentials](https://trytoone.com/en/explore/bundles/product-launch-essentials-trwv3k5g) prepares your launch profiles and runs launch-day outreach with your approval.
 
-### Website development
+## Get Toone
 
-Use Node.js 24. Run `npm ci`, `npm run dev`, and `npm run build`. `npm test` validates product content, Explore behavior, and types; `npm run content:check-routes` checks built routes.
+| | You need | Where |
+| --- | --- | --- |
+| **Mac** | macOS 14 or later. The Liquid Glass version needs macOS 26 or later. | [Download page](https://trytoone.com/en/downloads) |
+| **Windows, public beta** | Windows 11, 64-bit, Intel or AMD | [Windows page](https://trytoone.com/en/windows) |
 
-Production deploys from `main` through Vercel's Git integration. Merge to `main`; do not run `vercel deploy --prod` from a branch or another checkout, because the next `main` deploy replaces it.
+You need a free [Toone account](https://trytoone.com/en/create-account). With it you can create 2 routines and run them as often as you like. Toone Pro removes the limit on creating: $17 a month, $163 a year, or a [$67 lifetime code on AppSumo](https://appsumo.com/pl/dqCSEZkGYF/).
 
-Explore pages use the server-only `EXPLORE_API_BASE_URL` and signed cache revalidation. See [Explore verification](tests/explore/README.md) for the fixture API, production HTTP tests, and manual UI edge cases.
+The Windows beta runs routines with Claude Code or Codex. Always On, Toone in Claude, Explore, Auto-fix, meetings, calendar and phone are Mac only for now.
 
-### Sign in with Apple
+## Help
 
-The sign-in and invitation pages show a Sign in with Apple button (Apple JS, popup mode) only when both public variables are set for the environment:
+- Something broken, or an idea? [Open an issue](https://github.com/io-hexagonal/Toone/issues).
+- Questions: [hello@trytoone.com](mailto:hello@trytoone.com).
+- A security problem: see [SECURITY.md](SECURITY.md).
 
-| Variable | Example |
-|---|---|
-| `NEXT_PUBLIC_APPLE_SERVICES_ID` | `com.trytoone.web` (the Services ID; public, not a secret) |
-| `NEXT_PUBLIC_APPLE_REDIRECT_URI` | `https://trytoone.com/api/auth/apple/callback` (registered Return URL, exact match) |
+## What is in this repository
 
-The button also stays hidden unless the page origin equals the return URL's origin, so set these for Production only. Its visible artwork is generated by Apple's button CDN. The browser forwards only Apple's identity token (plus first-time name and any invitation code) to `POST /auth/apple`; there is no client secret, and the authorization code is discarded. `app/api/auth/apple/callback` never reads its body and redirects to `/signin`. If a Content-Security-Policy is added, allow `https://appleid.cdn-apple.com` for scripts and images and `https://appleid.apple.com` for connections and frames; do not use `Cross-Origin-Opener-Policy: same-origin` on auth pages. Both variables are inlined at build time, so a change takes effect with the next Production build of `main`. Portal and server setup: `docs/operations/sign-in-with-apple.md` in the product monorepo. `npm run test:auth` covers the flow.
+The source of [trytoone.com](https://trytoone.com/en), the release notes and the issues. The apps are proprietary and are built elsewhere. The [Toone connector](https://github.com/io-hexagonal/toone-connector) for Claude Code has its own repository.
 
-Questions and support: [hello@trytoone.com](mailto:hello@trytoone.com).
+To run the website, use Node.js 24:
+
+```sh
+npm ci
+npm run dev
+npm test
+```
+
+The website's code is under the [MIT License](LICENSE). The Toone name and logo are not covered by it.

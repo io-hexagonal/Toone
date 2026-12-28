@@ -80,7 +80,7 @@ test("the About page names the same publisher as the trader details", () => {
   const about = read("app/[locale]/about/page.tsx");
   const flat = about.replace(/\s+/g, " ");
   assert.match(flat, /Toone is an independent product published by Matheus Paranhos, a sole trader \(empresário em nome individual\) in Portugal, trading as Toone, and published under his\{` `\} <a href="https:\/\/www\.hexagonal\.io\/">Hexagonal\.io<\/a> brand\./);
-  assert.match(flat, /a macOS app published by Matheus Paranhos, a sole trader in Portugal \(Hexagonal\.io\)/);
+  assert.match(flat, /an app for Mac and Windows \(beta\) published by Matheus Paranhos, a sole trader in Portugal \(Hexagonal\.io\)/);
   assert.match(flat, /TRADER_DETAILS_COMPLETE \? <a href=\{`\/en\$\{LEGAL_NOTICE_PATH\}`\}>Legal notice<\/a> : <a href="\/en\/terms#toone-pro">Terms<\/a>\}/);
   assert.doesNotMatch(about, /macOS app by Hexagonal\.io, founded by/);
 });

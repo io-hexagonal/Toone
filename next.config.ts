@@ -191,6 +191,17 @@ const nextConfig: NextConfig = {
         destination: "/en/guides/choosing-ai-agent-organization-templates",
         permanent: true,
       },
+      // Sign-up is open: the early access form gave way to creating an account.
+      {
+        source: "/:locale(en|pt|es|fr|de|it|nl|ru)/request-access",
+        destination: "/:locale/create-account",
+        permanent: true,
+      },
+      {
+        source: "/request-access",
+        destination: "/en/create-account",
+        permanent: true,
+      },
       // Workflow library was merged into the Explore guide. How-to is
       // English-only, so every locale prefix and the bare path land on /en.
       {

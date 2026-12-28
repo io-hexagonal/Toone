@@ -43,9 +43,9 @@ run-history-completed
 When a step fails, the run doesn't have to start over. Toone fixes the routine and continues the same run from the failed step, keeping the work earlier steps already finished. Each routine has an **Auto-fix** setting in its inspector that decides how much Toone does on its own:
 
 - **Off:** the step's agent explains the failure; fixes happen only when you ask.
-- **Suggest** (the default): Toone and the step's agent propose a fix, and nothing changes until you confirm it.
+- **Suggest:** Toone and the step's agent propose a fix, and nothing changes until you confirm it.
 - **Auto safe fix:** Toone fixes the failed step's own text and continues. The issue card shows the change with **Revert**.
-- **Auto-fix:** Toone works out the fix, including changes to the routine's structure, and continues.
+- **Auto-fix:** Toone works out the fix, including changes to the routine's structure, and continues. New routines start with this setting; routines made before Toone 1.1 keep the one they had.
 
 ```toone-ui
 autofix-picker

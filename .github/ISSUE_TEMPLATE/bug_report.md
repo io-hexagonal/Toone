@@ -7,14 +7,14 @@ assignees: ''
 ---
 
 **Platform**
-- [ ] macOS Desktop
-- [ ] iOS Mobile
+- [ ] Mac
+- [ ] Windows beta
 
 **App Version**
-<!-- e.g., 0.1.0 -->
+<!-- e.g., 1.1.0, or 1.0.90 beta 2 on Windows -->
 
 **OS Version**
-<!-- e.g., macOS 15.2 / iOS 18.1 -->
+<!-- e.g., macOS 26.1 / Windows 11 25H2 -->
 
 **Describe the bug**
 <!-- Clear description of what happened -->
@@ -28,4 +28,4 @@ assignees: ''
 <!-- What should have happened -->
 
 **Screenshots**
-<!-- If applicable -->
+<!-- If they help. Check them for private data first. -->
