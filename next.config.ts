@@ -106,6 +106,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The Mac app's support link has no page of its own.
+      { source: "/support", destination: "/en/contact", permanent: false },
+      { source: "/en/support", destination: "/en/contact", permanent: false },
       // F03: `www` URLs whose apex target is itself a redirect (proxy.ts sends
       // `/` and `/explore` to `/en/…` with a 308) go straight to the final
       // URL, so `https://www…/` is one hop instead of two.
