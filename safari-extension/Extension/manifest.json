@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Toone",
+  "description": "Brings your Safari sign-ins into Toone's browser on this Mac, only when you ask from Toone.",
+  "version": "1.0.0",
+  "icons": {
+    "48": "icon-48.png",
+    "96": "icon-96.png",
+    "128": "icon-128.png",
+    "256": "icon-256.png",
+    "512": "icon-512.png"
+  },
+  "background": {
+    "scripts": ["protocol.js", "background.js"],
+    "persistent": false
+  },
+  "action": {
+    "default_title": "Toone",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "toolbar-icon-16.png",
+      "32": "toolbar-icon-32.png"
+    }
+  },
+  "permissions": ["cookies", "nativeMessaging"],
+  "optional_host_permissions": ["*://*/*"],
+  "browser_specific_settings": {
+    "safari": {
+      "strict_min_version": "18.0"
+    }
+  }
+}

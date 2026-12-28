@@ -75,7 +75,7 @@ The Windows beta runs routines with Claude Code or Codex. Always On, Toone in Cl
 
 ## What is in this repository
 
-The source of [trytoone.com](https://trytoone.com/en), the release notes and the issues. The apps are proprietary and are built elsewhere. The [Toone connector](https://github.com/io-hexagonal/toone-connector) for Claude Code has its own repository.
+The source of [trytoone.com](https://trytoone.com/en), the release notes and the issues. The [Safari extension](safari-extension) that comes with Toone for Mac is here too, so you can check what it reads and when. The apps are proprietary and are built elsewhere. The [Toone connector](https://github.com/io-hexagonal/toone-connector) for Claude Code has its own repository.
 
 To run the website, use Node.js 24:
 
@@ -85,4 +85,4 @@ npm run dev
 npm test
 ```
 
-The website's code is under the [MIT License](LICENSE). The Toone name and logo are not covered by it.
+The website's code is under the [MIT License](LICENSE). The Safari extension has [its own license](safari-extension/LICENSE): you may read and check it, but not reuse it. The Toone name and logo are not covered by it.

@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light dark;
+  font: 13px -apple-system, BlinkMacSystemFont, sans-serif;
+}
+body {
+  width: 280px;
+  margin: 0;
+  padding: 14px 16px 16px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h1 {
+  font-size: 15px;
+  margin: 0;
+}
+p {
+  margin: 10px 0 0;
+  line-height: 1.35;
+}
+.lead,
+.note {
+  color: GrayText;
+}
+.note {
+  font-size: 11px;
+}
+.manual {
+  font-size: 11.5px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.ok {
+  font-weight: 600;
+}
+button {
+  margin-top: 10px;
+  font: inherit;
+  padding: 5px 12px;
+}

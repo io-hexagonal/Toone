@@ -1,0 +1,42 @@
+Toone for Safari — Source-Available Inspection License
+All Rights Reserved
+
+Copyright (c) 2026 Hexagonal.io / Matheus Paranhos. All rights reserved.
+
+1. Purpose and Permitted Inspection
+   The source code in this directory ("Toone for Safari") is published so that
+   users, security researchers, and reviewers may read, inspect, audit, and
+   verify the behavior, permissions, and privacy guarantees of the Toone Safari
+   Web Extension (including on GitHub).
+
+   You are granted a limited, non-exclusive, revocable right solely to view and
+   read this source code for personal inspection, security auditing, and
+   verification purposes. You may run the included automated tests locally to
+   verify the extension's behavior.
+
+2. Prohibited Uses
+   Except as expressly permitted in Section 1 or required by applicable law,
+   no license or right is granted under copyright, patent, trademark, or trade
+   secret law. Without prior written permission from the copyright holder, you
+   may NOT:
+   - copy, reproduce, or redistribute the source code or compiled artifacts, in
+     whole or in part;
+   - modify, adapt, translate, or create derivative works from this source code;
+   - publish, sublicense, sell, rent, lease, or otherwise transfer the source
+     code or any portion of it;
+   - incorporate or reuse any part of this source code in any other software,
+     browser extension, product, or service (commercial or non-commercial).
+
+3. Trademarks and Ownership
+   All title, ownership rights, and intellectual property rights in and to Toone
+   for Safari remain the exclusive property of Hexagonal.io / Matheus Paranhos.
+   Nothing in this license grants permission to use the "Toone" or
+   "Hexagonal.io" names, logos, or trademarks.
+
+4. No Warranty
+   THIS SOURCE CODE IS MADE AVAILABLE FOR INSPECTION "AS IS", WITHOUT WARRANTY
+   OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+   OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+For licensing inquiries or written permission, contact Hexagonal.io / Matheus
+Paranhos.
