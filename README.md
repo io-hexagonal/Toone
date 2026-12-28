@@ -4,7 +4,7 @@
 
 Toone runs the work you repeat as routines on your own computer. You describe a job, Toone drafts the steps, and you check them. Fixed steps run as scripts and use no AI. Steps that need judgment go to AI agents, on the AI plan you already have.
 
-**[Download for Mac](https://trytoone.com/en/downloads)** · **[Windows 11 beta](https://trytoone.com/en/windows)** · [Ready-made routines](https://trytoone.com/en/explore) · [Pricing](https://trytoone.com/en/pricing) · [Toone vs n8n, Make and Zapier](https://trytoone.com/en/compare)
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/icon-mac-dark.svg"><img src=".github/images/icon-mac.svg" width="16" height="16" alt=""></picture> **[Download for Mac](https://trytoone.com/en/downloads)** · <img src=".github/images/icon-windows.svg" width="16" height="16" alt=""> **[Windows 11 beta](https://trytoone.com/en/windows)** · [Ready-made routines](https://trytoone.com/en/explore) · [Pricing](https://trytoone.com/en/pricing) · [Toone vs n8n, Make and Zapier](https://trytoone.com/en/compare)
 
 ![The Toone window on a Mac: conversations on the left, a chat that plans a bakery's holiday week in the middle, and the built-in browser on the right.](.github/images/workspace.webp)
 
@@ -16,6 +16,12 @@ Toone runs the work you repeat as routines on your own computer. You describe a 
 - **Auto-fix.** New routines fix a failed step and carry on.
 
 These are in the Mac app. [Read about 1.1](https://trytoone.com/en/journal/toone-1-1).
+
+## <img src=".github/images/icon-windows.svg" width="16" height="16" alt=""> On Windows
+
+The public beta runs your chats and routines on a Windows 11 PC, with Claude Code or Codex. Your files stay in their own folders. [Get the Windows beta](https://trytoone.com/en/windows).
+
+![The Toone beta on a Windows 11 desktop: a chat that plans a bakery's holiday week on the left, and a routine on the right with two steps done, three running at the same time and two still to come.](.github/images/windows.webp)
 
 ## How a routine works
 
@@ -40,7 +46,7 @@ Toone uses the account you already have, so there is no second AI plan to buy.
 
 ![Setup on a Mac: choose Anthropic, OpenAI, Google or Pi.](.github/images/choose-your-ai.webp)
 
-| | Mac | Windows beta |
+| | <picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/icon-mac-dark.svg"><img src=".github/images/icon-mac.svg" width="16" height="16" alt=""></picture> Mac | <img src=".github/images/icon-windows.svg" width="16" height="16" alt=""> Windows beta |
 | --- | --- | --- |
 | Claude Code | Yes | Yes |
 | Codex | Yes | Yes |
@@ -60,8 +66,8 @@ Toone uses the account you already have, so there is no second AI plan to buy.
 
 | | You need | Where |
 | --- | --- | --- |
-| **Mac** | macOS 14 or later. The Liquid Glass version needs macOS 26 or later. | [Download page](https://trytoone.com/en/downloads) |
-| **Windows, public beta** | Windows 11, 64-bit, Intel or AMD | [Windows page](https://trytoone.com/en/windows) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset=".github/images/icon-mac-dark.svg"><img src=".github/images/icon-mac.svg" width="16" height="16" alt=""></picture> **Mac** | macOS 14 or later. The Liquid Glass version needs macOS 26 or later. | [Download page](https://trytoone.com/en/downloads) |
+| <img src=".github/images/icon-windows.svg" width="16" height="16" alt=""> **Windows, public beta** | Windows 11, 64-bit, Intel or AMD | [Windows page](https://trytoone.com/en/windows) |
 
 You need a free [Toone account](https://trytoone.com/en/create-account). With it you can create 2 routines and run them as often as you like. Toone Pro removes the limit on creating: $17 a month, $163 a year, or a [$67 lifetime code on AppSumo](https://appsumo.com/pl/dqCSEZkGYF/).
 
